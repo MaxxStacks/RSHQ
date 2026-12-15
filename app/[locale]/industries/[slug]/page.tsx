@@ -35,7 +35,17 @@ export default async function IndustryPage({ params }: { params: Promise<{ local
       <section className="section" aria-labelledby="q-t">
         <div className="container split" style={{ alignItems: 'start' }}>
           <div className="reveal"><p className="eyebrow eyebrow--red">Real questions</p><h2 className="h2" id="q-t" style={{ margin: '18px 0 22px' }}>What your customers ask search and AI.</h2><p className="lede">Examples of the questions we research and build content around. Your programme starts with your own market’s data.</p></div>
-          <ul style={{ listStyle: 'none', padding: 0, margin: 0, display: 'grid', gap: 10 }}>{ind.queries.map((q) => <li key={q} className="panel reveal" style={{ padding: '16px 20px', display: 'flex', gap: 12 }}><I.Search width={18} height={18} style={{ color: 'var(--red-text)', flex: 'none', marginTop: 3 }} /><span style={{ color: '#fff' }}>{q}</span></li>)}</ul>
+          <div className="faq query-guide reveal">
+            {ind.queries.map(({ question, guide, service }) => (
+              <details key={question}>
+                <summary>{question}</summary>
+                <div className="faq-a">
+                  <p>{guide}</p>
+                  <Link href={`/services/${service}`}>Explore {serviceBySlug(service)?.name} →</Link>
+                </div>
+              </details>
+            ))}
+          </div>
         </div>
       </section>
       <section className="section" aria-labelledby="ap-t">

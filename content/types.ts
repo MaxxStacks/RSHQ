@@ -46,7 +46,7 @@ export interface Industry {
   summary: string;
   challenges: { title: string; body: string }[]; // 3–4 industry-specific discovery problems
   approach: { title: string; body: string }[]; // 3–4 how we address them
-  queries: string[]; // 4–6 example customer questions people ask search/AI in this vertical
+  queries: { question: string; service: string; guide: string }[]; // 4–6 example customer questions people ask search/AI in this vertical
   services: string[]; // relevant service slugs
   faqs: FAQ[]; // 3
 }

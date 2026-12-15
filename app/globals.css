@@ -21,9 +21,9 @@
   --red-accent: var(--red);
   --red-display: var(--red);
   --red-deep: #bb0009;
-  --red-button: #dd000c;
-  --red-hot: #f40010;
-  --red-text: #ff4750;
+  --red-button: var(--red);
+  --red-hot: var(--red);
+  --red-text: var(--red);
   --scene-grade: hue-rotate(5deg) saturate(1.24) brightness(1.055);
   --white: #e9e7e5;
   --warm: #f4f1ec;
@@ -88,9 +88,9 @@ p { margin: 0 0 1em; }
 .btn-primary { background: var(--red-button); color: #fff; border-radius: 5px; padding: 0 36px; }
 .btn-primary:hover { background: #e5000d; }
 .btn-primary:focus-visible { clip-path: none; }
-.btn-primary::after { content: ''; position: absolute; inset: 0; background: linear-gradient(180deg, rgba(255, 255, 255, 0.035), transparent 55%); pointer-events: none; }
-.btn-outline { border: 1px solid var(--line-strong); color: var(--white); background: rgba(10, 10, 10, 0.4); }
-.btn-outline:hover { border-color: var(--red); color: #fff; }
+
+.btn-outline {border:0;color:white;background:#252426}
+.btn-outline:hover {background:#373638}
 .btn-text { padding: 0; min-height: 40px; gap: 12px; color: var(--white); }
 .btn-text .u { border-bottom: 1px solid rgba(255, 255, 255, 0.55); padding-bottom: 3px; }
 .btn-text:hover .u { border-color: var(--red); }
@@ -345,14 +345,14 @@ a.card:hover { transform: translateY(-4px); }
 .ai-launcher.is-compact { padding: 7px; }
 .ai-launcher.is-compact > span:last-child { display: none; }
 .ai-launcher:hover { transform: translateY(-2px); box-shadow: 0 20px 44px rgba(0, 0, 0, 0.6), 0 0 36px rgba(240, 0, 14, 0.32); }
-.ai-launcher .ai-orb { width: 42px; height: 42px; border-radius: 50%; display: grid; place-items: center; background: radial-gradient(circle at 40% 35%, #ff3640, #dd000c 60%, #350508); box-shadow: 0 0 18px rgba(240, 0, 14, 0.6); }
+.ai-launcher .ai-orb { width: 42px; height: 42px; border-radius: 50%; display: grid; place-items: center; background: radial-gradient(circle at 40% 35%, var(--red), var(--red) 60%, #350508); box-shadow: 0 0 18px rgba(240, 0, 14, 0.6); }
 .ai-launcher .ai-orb svg { width: 20px; height: 20px; color: #fff; }
 .ai-launcher b { display: block; font: 700 15px/1.1 var(--font-display); color: #fff; text-align: left; }
 .ai-launcher small { display: block; font-size: 12.5px; color: var(--muted); text-align: left; }
 .ai-panel { position: fixed; right: clamp(12px, 2vw, 32px); bottom: clamp(12px, 2vw, 28px); z-index: 80; width: min(440px, calc(100vw - 24px)); height: min(680px, calc(100svh - 110px)); display: flex; flex-direction: column; background: #0d0d0e; border: 1px solid var(--line-strong); border-top: 2px solid var(--red-accent); box-shadow: 0 40px 90px rgba(0, 0, 0, 0.7); animation: rise 0.35s var(--ease); }
 .ai-panel.is-expanded { width: min(760px, calc(100vw - 24px)); height: min(820px, calc(100svh - 40px)); }
 .ai-head { display: flex; align-items: center; gap: 12px; padding: 14px 14px 14px 18px; border-bottom: 1px solid var(--line); }
-.ai-head .ai-orb { width: 34px; height: 34px; border-radius: 50%; display: grid; place-items: center; background: radial-gradient(circle at 40% 35%, #ff3640, #dd000c 60%, #350508); }
+.ai-head .ai-orb { width: 34px; height: 34px; border-radius: 50%; display: grid; place-items: center; background: radial-gradient(circle at 40% 35%, var(--red), var(--red) 60%, #350508); }
 .ai-head .ai-orb svg { width: 16px; height: 16px; color: #fff; }
 .ai-head b { font: 700 15px/1.1 var(--font-display); color: #fff; display: block; }
 .ai-head small { font-size: 12px; color: var(--muted); display: flex; align-items: center; gap: 6px; }
@@ -532,8 +532,8 @@ main > .section, main > section.section { content-visibility: auto; contain-intr
  --metal-edge:linear-gradient(125deg,#5a080e,#fa23398c 15%,#ffd4d580 18%,#670c1370 30%,#33151955 61%,#b5001380 82%,#ff5e6877 87%,#38070d);
 }
 .btn,.cinema .actions a:first-child{border-radius:5px}
-.btn-primary,.cinema .actions a:first-child{box-shadow:inset 0 1px #ffabab66,inset 0 -2px #73000a66,0 4px 14px #a300101a}
-.btn-primary:hover,.cinema .actions a:first-child:hover{box-shadow:inset 0 1px #ffd0d077,0 3px 22px #e300183d}
+
+
 :is(.card,.panel,.palette,.destination){position:relative}
 :is(.card,.panel,.palette,.ai-panel,.destination,.service-example,.channel-details)::after{
  content:"";position:absolute;inset:-1px;border-radius:inherit;padding:1px;pointer-events:none;
@@ -543,22 +543,22 @@ main > .section, main > section.section { content-visibility: auto; contain-intr
 a.card:is(:hover,:focus-visible)::after,.panel--accent::after{background:linear-gradient(130deg,#f00015,#ffc0bd 16%,#ab000c 26%,#430c11 62%,#f01424)}
 body .palette-backdrop{padding:clamp(24px,9vh,120px) 4vw;backdrop-filter:blur(14px);background:#040406c9}
 body .palette{width:min(1040px,100%);max-height:80dvh;background:linear-gradient(130deg,#1d1b1d,#0c0b0d 62%);border-radius:10px}
-.palette .palette-input{padding:0 23px;gap:16px;background:linear-gradient(90deg,#35070f44,transparent);border-bottom:1px solid #95111e}
+.palette .palette-input{padding:0 23px;gap:16px;background:#19191b;border:0}
 .palette-input>svg{color:var(--red-text);width:25px;height:25px}
 .palette .palette-input input{min-width:0;height:78px;font-size:clamp(16px,1.5vw,24px);box-shadow:none;outline:none}
-.palette-input:focus-within{box-shadow:inset 0 -2px #fa172b}
+.palette-input:focus-within{background:#242427}
 .finder{display:flex;min-height:0}
 .finder .palette-results{flex:1;min-width:0;scrollbar-color:#752329 transparent}
 .finder .destination{width:39%;margin:20px;min-height:0}
 .finder .destination strong{font-size:clamp(21px,1.8vw,34px)}
 .finder .destination img{object-position:center}
-.finder .palette-group{color:#ff525b;letter-spacing:.14em;padding:19px 24px 10px}
+.finder .palette-group{color:var(--red);letter-spacing:.14em;padding:19px 24px 10px}
 .finder .palette-item{padding:13px 22px;justify-content:space-between}
-.finder .palette-item svg{width:18px;height:18px;color:#ff4750;flex:none;opacity:0}
+.finder .palette-item svg{width:18px;height:18px;color:var(--red);flex:none;opacity:0}
 .finder .palette-item[aria-selected=true]{background:linear-gradient(90deg,#95051150,transparent)}
 .finder .palette-item[aria-selected=true] svg{opacity:1}
 .finder .palette-item span{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;color:#b3afb1}
-.finder .palette-item mark{color:#ff616c}
+.finder .palette-item mark{color:var(--red)}
 .palette .palette-foot{padding:15px 24px;color:#afa9ad}
 .palette-foot span:last-child{margin-left:auto}
 body .ai-panel{border-radius:12px;background:linear-gradient(155deg,#1f191c,#0e0d10 50%);border:0;box-shadow:0 25px 80px #000b}
@@ -566,13 +566,13 @@ body .ai-panel{border-radius:12px;background:linear-gradient(155deg,#1f191c,#0e0
 .ai-panel .ai-msg:not(.user){padding:5px 0;background:transparent}
 .ai-panel .ai-starters button,.ai-msg .ai-links a{border:none;background:linear-gradient(100deg,#322125,#1e1b1e);border-radius:5px}
 .ai-panel .ai-starters button:hover{background:#49131a}
-.ai-panel .ai-form{margin:10px 14px 16px;border:0;background:#080809;border-radius:7px;padding:6px;box-shadow:inset 0 -1px #82313b}
-.ai-panel .ai-form:focus-within{box-shadow:inset 0 -2px #f41426}
+.ai-panel .ai-form{margin:10px 14px 16px;border:0;background:#202022;border-radius:7px;padding:6px;box-shadow:none}
+.ai-panel .ai-form:focus-within{background:#303033}
 .ai-panel .ai-form input{border:0;outline:0;box-shadow:none;min-width:0;background:none;padding-inline:10px}
 .ai-form button{border-radius:5px;flex:none}
-body .field :is(input,textarea,select),body .newsletter-row input{border:0;border-bottom:1px solid #74686b;border-radius:4px;box-shadow:none}
-body .field :is(input,textarea,select):focus,body .newsletter-row input:focus{outline:none;border-color:#ff2334;box-shadow:inset 0 -1px #ff2334}
-body .field [aria-invalid=true]{border-color:var(--red)}
+body .field :is(input,textarea,select),body .newsletter-row input{border:0;background:#222225;border-radius:4px;box-shadow:none}
+body .field :is(input,textarea,select):focus,body .newsletter-row input:focus{outline:none;background:#343438;box-shadow:none}
+body .field [aria-invalid=true]{background:#36191c}
 @media(max-width:760px){
  body .palette-backdrop{padding:3dvh 12px}
  body .palette{max-height:92dvh}

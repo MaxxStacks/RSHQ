@@ -3,7 +3,7 @@
 .story .section:before{display:none}
 .story .section .h2{font-size:clamp(36px,3.55vw,98px);letter-spacing:-.04em;line-height:1.01;text-wrap:balance}
 .story .section .lede{font-size:clamp(16px,1.21vw,30px);line-height:1.45;color:#d2d0cf;max-width:48ch}
-.story .eyebrow--red{color:#ff3640;letter-spacing:.14em}
+.story .eyebrow--red{color:var(--red);letter-spacing:.14em}
 .story .section-head{max-width:950px;margin-bottom:clamp(24px,2.6vw,65px)}
 .story .scene-bg{left:40%;mask-image:linear-gradient(90deg,transparent,black 28%)}
 .story .scene-bg:after{background:linear-gradient(#09080966,transparent 25%,transparent 85%,#09080955)}
@@ -15,7 +15,7 @@
 .chapter-actions{display:flex;align-items:center;gap:24px;flex-wrap:wrap}
 .launch-demo{display:flex;align-items:center;gap:10px;font:500 15px Inter;color:#fff}
 .launch-demo span{display:grid;place-items:center;border:1px solid #aaa;border-radius:50%;width:34px;height:34px}
-.launch-demo:hover span{border-color:#ff3640;color:#ff3640}
+.launch-demo:hover span{border-color:var(--red);color:var(--red)}
 .service-example{width:min(840px,93vw);margin:auto;max-height:85svh;background:#131113;border:1px solid #64363b;padding:0;color:#fff}
 .service-example::backdrop{background:#060507b0;backdrop-filter:blur(7px)}
 .service-example form{display:flex;align-items:center;justify-content:space-between;padding:12px 24px}
@@ -37,7 +37,7 @@ body:has(dialog[open]){overflow:hidden}
 .story #platform .panel{box-shadow:0 0 0 7px #171617,0 0 0 8px #8a7e7d,0 22px 54px #000,0 32px 46px #f0000e2d}
 .story #platform .section-head{margin-inline:auto}
 .story #competitive .scene-bg{display:none}
-.story #competitive,.story #faq{background:linear-gradient(110deg,#131213,#070707)}
+.story #competitive{background:linear-gradient(110deg,#131213,#070707)}
 .story #industries .card{gap:0}
 .story #industries .figure-frame img,.story #insights img{transition:transform .65s}
 .story #industries .card:hover img,.story #insights .card:hover img{transform:scale(1.05)}

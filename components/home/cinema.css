@@ -9,19 +9,23 @@
   clip-path:var(--shape);
 }
 .scene .signal-label:is(:hover,:focus-visible) {
-  filter:brightness(1.26) drop-shadow(0 0 9px #ec001099);
-  translate:0 -3px; z-index:4;
+  filter:brightness(1.13) drop-shadow(0 0 7px #ec001066);
+   z-index:4;
 }
 .scene .signal-label:focus-visible {outline:3px solid white;outline-offset:4px}
 .scene .signal-paths {
   position:absolute; inset:0; width:100%; height:100%; pointer-events:none;
-  z-index:2; fill:none; stroke:#ffc6ca; stroke-width:1.3;
-  filter:drop-shadow(0 0 4px #ec0010);
+  z-index:2; fill:none; stroke-linecap:round;
 }
-.signal-paths path:first-child {stroke:#ff515b66;stroke-width:11}
-.signal-paths path:last-child {stroke:#fff;stroke-width:2;stroke-dasharray:4 16}
-.signal-paths .lit path:last-child {animation:signal-stream .6s linear infinite}
-@keyframes signal-stream { to {stroke-dashoffset:-40} }
+.signal-paths .filament{stroke:#b00010;transition:stroke .38s,filter .38s}
+.signal-paths .lit .filament{stroke:#ff7378;filter:drop-shadow(0 0 4px var(--red))}
+.signal-paths .glint{opacity:0;stroke:#fff4ee;stroke-dasharray:22 130}
+.signal-paths .lit .glint{animation:signal-stream .78s cubic-bezier(.22,.55,.32,1)}
+@keyframes signal-stream{
+ from{stroke-dashoffset:23;opacity:0}
+ 32%,66%{opacity:.94}
+ to{stroke-dashoffset:-101;opacity:0}
+}
 @media(max-width:760px) {
   .signal-left {transform-origin:left center;scale:1.16}
   .signal-right {transform-origin:right center;scale:1.08}

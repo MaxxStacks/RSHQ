@@ -28,7 +28,10 @@ main .page-hero ~ .section .steps {padding:0;border:0}
 main .page-hero ~ .section .steps li {border-top:1px solid #bb0009}
 main .page-hero ~ .section .steps li::after {border-radius:50%;box-shadow:0 0 10px #ec0010,0 0 0 5px #f0000e38}
 main .page-hero ~ .section .steps li::before {font-size:clamp(22px,2.3vw,56px);letter-spacing:-.05em}
-main .page-hero ~ .section .faq details[open] {background:linear-gradient(90deg,#47050970,transparent);padding-inline:14px}
+main .page-hero ~ .section:has(.faq),.story #faq {background:#0d0d0e}
+.faq details,.faq summary {background:none}
+.query-guide a {display:inline-block;margin-top:12px;font-weight:600;color:white}
+.query-guide a:hover {text-decoration:underline}
 main .page-hero ~ .section .figure-frame img {transition:transform .6s ease}
 @media(prefers-reduced-motion:no-preference){
   main .page-hero ~ .section a:hover .figure-frame img {transform:scale(1.05)}

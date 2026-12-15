@@ -23,7 +23,21 @@ export function Signals({copy}:{copy:HomeCopy['hero']}){
  const ref=useRef<HTMLDialogElement>(null)
  const entries=[...Object.values(copy.platforms),...Object.values(copy.entities)]
  return <>
- <svg className="signal-paths" viewBox="0 0 1672 941" aria-hidden="true">{platforms.map(([name,,,,,,,d],i)=>d&&<g key={name} className={lit===i?'lit':''}>{[0,-5,5,0].map((dy,k)=><path key={k} d={d} transform={'translate(0 '+dy+')'}/>)}</g>)}</svg>
+ <svg className="signal-paths" viewBox="0 0 1672 941" aria-hidden="true">
+   <defs>
+     <linearGradient id="signal-metal" x1="0" x2="0" y1="0" y2="1">
+       <stop stopColor="#f95559"/><stop offset=".22" stopColor="#80000c"/>
+       <stop offset=".55" stopColor="#260308"/><stop offset="1" stopColor="#ba0012"/>
+     </linearGradient>
+   </defs>
+   {platforms.map(([name,,,,,,,d],i)=>d&&
+     <g key={name} className={lit===i?'lit':''}>
+       <path d={d} stroke="#130508" strokeWidth="8"/>
+       <path d={d} stroke="url(#signal-metal)" strokeWidth="6"/>
+       <path d={d} className="filament" strokeWidth="1.6"/>
+       <path d={d} className="glint" pathLength="100" strokeWidth="2"/>
+     </g>)}
+ </svg>
  {platforms.map(([name,x,y,w,h,l,r,path],i)=>{
  const br=path?h-l:h,bl=path?h-r:h
  return <button key={name} aria-label={entries[i].name} aria-haspopup="dialog"
