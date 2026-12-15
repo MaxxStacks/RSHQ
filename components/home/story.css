@@ -51,7 +51,6 @@ body:has(dialog[open]){overflow:hidden}
 body:has(.cinema) .footer-hero{display:none}
 .site-footer{border-top:1px solid #5a3839}
 .site-footer>.container{padding-top:48px}
-.ai-panel{border-radius:12px;border-color:#733126;background:linear-gradient(135deg,#1a181a,#0c0a0c)}
 @media(min-width:1300px){
 .story #industries .grid-3{grid-template-columns:repeat(6,1fr);gap:14px}
 .story #industries .figure-frame{aspect-ratio:1.35!important}
