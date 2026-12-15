@@ -71,8 +71,13 @@ function mount(scene:HTMLElement, plate:HTMLImageElement, fr:boolean){
       vec3 rock=texture2D(plate,q).rgb;
       vec3 h=normalize(vec3(.8*sin(.48*t),-.57,1.));
       float spec=pow(max(dot(n,h),0.),40.)*.23;
-      float lava=max(0.,rock.r-rock.g)*(.13*beat+.06*sin(t*2.+src.x*12.));
-      rock+=spec*vec3(.83,.9,1.)*(.20+rock.g)+vec3(1.,.35,.23)*lava;
+      // Keep the pulse attached to red features as the surface moves.
+      float red=rock.r-max(rock.g,rock.b);
+      float emission=smoothstep(.06,.38,red);
+      float pulse=.5+.5*sin(1.74533*t+src.x*.85+src.y*.5);
+      float glow=emission*mix(-.26,.52,pulse);
+      rock+=vec3(rock.r,.085,.14)*glow;
+      rock+=spec*vec3(.83,.9,1.)*(.20+rock.g);
       gl_FragColor=vec4(mix(base,rock,visible),1.);
     }
   `
