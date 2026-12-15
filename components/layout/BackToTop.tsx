@@ -17,7 +17,14 @@ export function BackToTop() {
   const pct = Math.round(p * 100);
   return (
     <button className="to-top" hidden={!show} aria-hidden={!show} tabIndex={show ? 0 : -1}
-      onClick={() => window.scrollTo({ top: 0, behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' })}
+      type="button"
+      onClick={() => {
+        if (location.hash) {
+          history.replaceState(history.state, '', location.pathname + location.search);
+        }
+        document.getElementById('main')?.focus({ preventScroll: true });
+        window.scrollTo({ top: 0, left: 0, behavior: 'instant' });
+      }}
       aria-label={`Back to top (page ${pct}% scrolled)`}>
       <svg className="ring" viewBox="0 0 52 52" aria-hidden="true">
         <circle cx="26" cy="26" r="24" fill="none" stroke="rgba(255,255,255,.12)" strokeWidth="2" />
