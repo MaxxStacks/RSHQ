@@ -85,3 +85,11 @@ Publish measurements manually under Overview or generate a workspace key under A
 ```
 
 One accepted request creates one dated report and trend point. Use a consistent reporting interval and keyword. Scores range from 0 to 100 and the headline score is their rounded mean. The system tracks one keyword and competitor per snapshot. Replacing or disconnecting a key invalidates the old one. Never expose keys in client-side code. External providers and scheduled data collection require separate configuration.
+
+### Order processing
+
+Staff land on All orders, grouped by action and sorted by due date. Select a workspace to enter an order, or use Leads → Prepare order to prefill a client brief. Check the destination workspace before submitting. Enquiries do not automatically become orders or charges.
+
+Clients can request work in Orders. The team assigns a responsible member and due date, creates deliverables, saves private drafts and submits versions for review. Clients can approve or request revisions with feedback. Only staff can close orders, after every deliverable is approved. Use private HTTPS document links for external files. Plan & billing stores current services, agreed price, interval and renewal. Each order retains the original plan name. The Performance tab retains measurement history.
+
+The public preview allows both roles and resets on reload. Private orders persist in PostgreSQL.

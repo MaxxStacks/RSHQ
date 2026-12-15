@@ -34,8 +34,8 @@ export default async function Login({
               In focus.
             </h1>
             <p>
-              Track your rankings, see where AI mentions your business and
-              review work from your strategist.
+              Place orders, check your plan and
+              review deliverables with your strategist.
             </p>
           </div>
         </div>

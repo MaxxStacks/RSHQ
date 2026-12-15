@@ -9,6 +9,12 @@ export const metadata = {
   }),
   robots: { index: false, follow: false },
 };
-export default function Preview() {
-  return <Dashboard searchParams={Promise.resolve({ preview: "1" })} />;
+export default async function Preview({
+  searchParams,
+}: {
+  searchParams: Promise<{ tab?: string }>;
+}) {
+  const tab =
+    (await searchParams).tab === "performance" ? "performance" : "orders";
+  return <Dashboard searchParams={Promise.resolve({ preview: "1", tab })} />;
 }

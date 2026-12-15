@@ -23,6 +23,9 @@ export async function db() {
  title text not null,body text default '',url text default '',state text default '',author text not null,
  metrics jsonb,created timestamptz default now());
  create index if not exists activity_scope on activity(workspace,created desc);
+ create table if not exists service_orders(id uuid primary key,workspace uuid not null references workspaces,version integer not null,payload jsonb not null);
+ create index if not exists orders_workspace on service_orders(workspace);
+ alter table workspaces add column if not exists terms jsonb not null default '{}'::jsonb;
  `,
     )
     .catch((e) => {

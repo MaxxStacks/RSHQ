@@ -214,11 +214,19 @@ export async function POST(req: Request) {
     return back("accounts");
   }
   if (admin && action === "plan") {
-    await p.query("update workspaces set plan=$1, services=$2 where id=$3", [
-      val("plan").slice(0, 120),
-      val("services").slice(0, 500),
-      id,
-    ]);
+    await p.query(
+      "update workspaces set plan=$1, services=$2, terms=$4 where id=$3",
+      [
+        val("plan").slice(0, 120),
+        val("services").slice(0, 500),
+        id,
+        {
+          price: val("price").slice(0, 80),
+          cycle: val("cycle").slice(0, 80),
+          renewal: val("renewal").slice(0, 10),
+        },
+      ],
+    );
     return back("billing");
   }
   if (team && action === "performance") {
@@ -236,7 +244,7 @@ export async function POST(req: Request) {
     );
     if (!m.success) return invalid();
     await publish(id, member.role, m.data);
-    return back("overview");
+    return back("performance");
   }
   if (!team && action === "review" && uuid(val("item"))) {
     await p.query(

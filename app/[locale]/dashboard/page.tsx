@@ -1,3 +1,7 @@
+import { Orders } from "@/components/Orders";
+import { visible, status, type Order } from "@/lib/orders";
+import { plans } from "@/content/plans";
+import { services } from "@/content/services";
 import { cookies } from "next/headers";
 import { redirect } from "next/navigation";
 import { db, user } from "@/lib/portal";
@@ -73,19 +77,53 @@ export default async function Dashboard({
       ]
     : (
         await pool!.query(
-          "select id,name,plan,services,integration is not null as connected from workspaces where ($1::boolean or id=$2) order by name",
+          "select id,name,plan,services,terms,integration is not null as connected from workspaces where ($1::boolean or id=$2) order by name",
           [team, me.workspace],
         )
       ).rows;
   const w = spaces.find((s) => s.id === q.workspace) || spaces[0];
   const tabs = [
-    "overview",
+    ...(team ? ["queue"] : []),
+    "orders",
+    "performance",
     "reports",
     "messages",
     "billing",
     ...(admin ? ["accounts", "leads"] : []),
   ];
-  const tab = tabs.includes(q.tab) ? q.tab : "overview";
+  const tab = tabs.includes(q.tab)
+    ? q.tab
+    : team && !q.workspace
+      ? "queue"
+      : "orders";
+  const queue = team && tab === "queue";
+  const today = new Date().toISOString().slice(0, 10);
+  const work: Order[] =
+    !preview && w && (queue || tab === "orders")
+      ? (
+          await pool!.query(
+            "select payload from service_orders where ($1::boolean or workspace=$2) order by payload->>'updated' desc",
+            [queue, w.id],
+          )
+        ).rows.map((r) => visible(r.payload, team))
+      : [];
+  const owners =
+    team && tab === "orders"
+      ? (
+          await pool!.query(
+            "select email from members where role in ('admin','staff') and enabled and password is not null order by email",
+          )
+        ).rows.map((r) => r.email)
+      : [];
+  const lead =
+    admin && tab === "orders" && q.lead
+      ? (
+          await pool!.query(
+            "select data from submissions where id::text=$1 and kind in ('contact','audit')",
+            [q.lead],
+          )
+        ).rows[0]?.data
+      : null;
   const history = preview
     ? sample
     : w
@@ -160,7 +198,7 @@ export default async function Dashboard({
                     ? "Strategy team"
                     : "Client dashboard"}
             </p>
-            <h1>{w?.name || "Client workspaces"}</h1>
+            <h1>{queue ? "Order queue" : w?.name || "Client workspaces"}</h1>
           </div>
           {preview ? (
             <a className="btn btn-primary" href="/client-access">
@@ -175,8 +213,8 @@ export default async function Dashboard({
             {spaces.map((s) => (
               <a
                 key={s.id}
-                aria-current={s.id === w.id}
-                href={"/dashboard?workspace=" + s.id}
+                aria-current={!queue && s.id === w.id}
+                href={"/dashboard?tab=orders&workspace=" + s.id}
               >
                 {s.name}
               </a>
@@ -206,7 +244,11 @@ export default async function Dashboard({
                 aria-current={t === tab ? "page" : undefined}
                 href={"/dashboard?tab=" + t + "&workspace=" + (w?.id || "")}
               >
-                {t}
+                {t === "billing"
+                  ? "Plan & billing"
+                  : t === "queue"
+                    ? "All orders"
+                    : t}
               </a>
             ))}
           </nav>
@@ -218,7 +260,129 @@ export default async function Dashboard({
           </p>
         )}
         {!w && tab !== "leads" && <p>No client workspaces yet.</p>}
-        {w && tab === "overview" && (
+        {queue && w && (
+          <>
+            <div className="work-line">
+              <h2>All clients</h2>
+              <div className="row">
+                <a href="?tab=queue">All work</a>
+                <a href="?tab=queue&scope=mine">Assigned to me</a>
+                <a href="?tab=queue&scope=late">Overdue</a>
+              </div>
+            </div>
+            <p>
+              Open an order to assign work, publish a deliverable or check
+              approval.
+            </p>
+            {q.scope === "mine" && <p>Showing work assigned to {me.email}.</p>}
+            {q.scope === "late" && (
+              <p>Showing open orders past their due date.</p>
+            )}
+            {!work.length && (
+              <p>No orders yet. Select a client above to create one.</p>
+            )}
+            {[
+              "Requested",
+              "Changes requested",
+              "In progress",
+              "In review",
+              "Ready to close",
+              "Completed",
+              "Cancelled",
+            ].map((stage) => {
+              const items = work
+                .filter(
+                  (o) =>
+                    status(o) === stage &&
+                    (q.scope === "mine"
+                      ? o.owner === me.email
+                      : q.scope === "late"
+                        ? o.due &&
+                          o.due < today &&
+                          !["Completed", "Cancelled"].includes(o.phase)
+                        : true),
+                )
+                .sort((a, b) =>
+                  (a.due || "9999").localeCompare(b.due || "9999"),
+                );
+              return items.length ? (
+                <article key={stage}>
+                  <h3>
+                    {stage} · {items.length}
+                  </h3>
+                  {items.map((o) => (
+                    <a
+                      className="queue-item"
+                      href={
+                        "?tab=orders&workspace=" +
+                        o.workspace +
+                        "&order=" +
+                        o.id
+                      }
+                      key={o.id}
+                    >
+                      <b>{spaces.find((s) => s.id === o.workspace)?.name}</b>
+                      <span>
+                        #{o.number} · {o.title}
+                      </span>
+                      <span>{o.owner || "Unassigned"}</span>
+                      <span>
+                        {o.due &&
+                        o.due < today &&
+                        !["Completed", "Cancelled"].includes(o.phase)
+                          ? "Overdue · "
+                          : ""}
+                        {o.due || "Set deadline"} →
+                      </span>
+                    </a>
+                  ))}
+                </article>
+              ) : null;
+            })}
+          </>
+        )}
+        {w && tab === "orders" && (
+          <Orders
+            key={w.id}
+            orders={work}
+            space={{
+              id: w.id,
+              name: w.name,
+              plan: w.plan,
+              services: w.services,
+              terms: w.terms,
+            }}
+            services={services.map((s) => s.name)}
+            owners={owners}
+            team={team}
+            preview={preview}
+            selected={q.order}
+            lead={
+              lead
+                ? {
+                    title: lead.topic || "Visibility audit",
+                    brief: lead.message || lead.website || "",
+                  }
+                : undefined
+            }
+          />
+        )}
+
+        {preview && (
+          <a
+            className="preview-link"
+            href={
+              tab === "performance"
+                ? "/client-access/preview"
+                : "/client-access/preview?tab=performance"
+            }
+          >
+            {tab === "performance"
+              ? "← Sample orders"
+              : "See sample performance metrics →"}
+          </a>
+        )}
+        {w && tab === "performance" && (
           <>
             <div className="desk-grid">
               <article className="chart">
@@ -458,6 +622,23 @@ export default async function Dashboard({
                     </p>
                   ) : null,
                 )}
+                {w && (
+                  <form method="get" action="/dashboard">
+                    <input type="hidden" name="tab" value="orders" />
+                    <input type="hidden" name="lead" value={l.id} />
+                    <label>
+                      Client workspace
+                      <select name="workspace" defaultValue={w.id}>
+                        {spaces.map((s) => (
+                          <option key={s.id} value={s.id}>
+                            {s.name}
+                          </option>
+                        ))}
+                      </select>
+                    </label>
+                    <button className="btn btn-outline">Prepare order →</button>
+                  </form>
+                )}
                 {form(
                   "lead",
                   <button>
@@ -475,6 +656,23 @@ export default async function Dashboard({
               <article>
                 <h2>{w.plan || "Subscription"}</h2>
                 <p>{w.services || "No services assigned yet."}</p>
+                <p>
+                  {w.terms?.price} {w.terms?.cycle}{" "}
+                  {w.terms?.renewal && " · Renewal " + w.terms.renewal}
+                </p>
+                {plans
+                  .filter((p) => p.name === w.plan || p.id === w.plan)
+                  .map((p) => (
+                    <div key={p.id}>
+                      <h3>{p.cadence}</h3>
+                      <ul>
+                        {p.includes.map((t) => (
+                          <li key={t}>{t}</li>
+                        ))}
+                      </ul>
+                      <p>Outside scope · {p.notIncluded.join(", ")}</p>
+                    </div>
+                  ))}
                 {admin ? (
                   <details>
                     <summary>Edit subscription</summary>
@@ -482,8 +680,33 @@ export default async function Dashboard({
                       "plan",
                       <>
                         <label>
-                          Plan and renewal terms
-                          <input name="plan" defaultValue={w.plan} />
+                          Plan name
+                          <input
+                            name="plan"
+                            list="plans"
+                            defaultValue={w.plan}
+                          />
+                          <datalist id="plans">
+                            {plans.map((p) => (
+                              <option key={p.id} value={p.name} />
+                            ))}
+                          </datalist>
+                        </label>
+                        <label>
+                          Agreed price and currency
+                          <input name="price" defaultValue={w.terms?.price} />
+                        </label>
+                        <label>
+                          Billing frequency
+                          <input name="cycle" defaultValue={w.terms?.cycle} />
+                        </label>
+                        <label>
+                          Next renewal
+                          <input
+                            type="date"
+                            name="renewal"
+                            defaultValue={w.terms?.renewal}
+                          />
                         </label>
                         <label>
                           Services
