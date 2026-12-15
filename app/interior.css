@@ -1,0 +1,49 @@
+/* Inner routes share the photography and typography of the main stage. */
+main .page-hero {
+  background:radial-gradient(ellipse at 50% 72%,#211519,transparent 62%),#0b0a0b;
+  padding:calc(var(--header-h) + clamp(44px,5vw,100px)) 0 clamp(50px,6vw,110px);
+  min-height:clamp(540px,44vw,1050px); align-items:center;
+  border-bottom:1px solid #ffffff30;
+}
+main .page-hero--short {min-height:0; padding-block:calc(var(--header-h) + 42px) 52px}
+main .page-hero .scene-bg,main .section[aria-label="Next step"] .scene-bg {left:40%;mask-image:linear-gradient(90deg,transparent,#000 37%)}
+main .page-hero .scene-bg::after {background:linear-gradient(#080808ed,transparent 30%,transparent 78%,#080808b0)}
+main .page-hero--short .scene-bg {opacity:.66}
+main .page-hero .display {font-size:clamp(40px,4.6vw,150px);max-width:55%;text-wrap:balance;line-height:.99;letter-spacing:-.045em;overflow-wrap:anywhere}
+main .page-hero .lede {max-width:min(49%,54ch);font-size:clamp(16px,1.22vw,32px);color:#e4dfe0}
+main .page-hero .breadcrumbs {margin-bottom:clamp(26px,3vw,68px);color:#c8c3c5}
+main .page-hero::after {content:'';position:absolute;bottom:0;height:2px;width:58%;left:36%;background:linear-gradient(90deg,transparent,#ec0010,#ffddd9,#ec0010,transparent);filter:drop-shadow(0 0 7px red)}
+main .page-hero ~ .section {padding-block:clamp(48px,5.2vw,116px);background:radial-gradient(ellipse at 84% 0%,#ffffff06,transparent 60%)}
+main .page-hero ~ .section--tight {padding-block:clamp(36px,4vw,86px)}
+main .page-hero ~ .section .h2 {font-size:clamp(31px,3.2vw,90px);text-wrap:balance}
+main .page-hero ~ .section .section-head {margin-bottom:clamp(30px,3vw,68px)}
+main .page-hero ~ .section :is(.panel,.card) {
+  border-radius:6px;background:linear-gradient(130deg,#292729dc,#100f11f5 66%);
+  border-color:#ffffff29;box-shadow:inset 0 1px #ffffff10,0 14px 35px #0002;
+}
+main .page-hero ~ .section .panel--accent,main .page-hero ~ .section a.card:is(:hover,:focus-visible) {
+  border-color:#ff3640cc;background:radial-gradient(ellipse at top right,#733126,#151315 75%);
+}
+main .page-hero ~ .section .steps {padding:0;border:0}
+main .page-hero ~ .section .steps li {border-top:1px solid #bb0009}
+main .page-hero ~ .section .steps li::after {border-radius:50%;box-shadow:0 0 10px #ec0010,0 0 0 5px #f0000e38}
+main .page-hero ~ .section .steps li::before {font-size:clamp(22px,2.3vw,56px);letter-spacing:-.05em}
+main .page-hero ~ .section .faq details[open] {background:linear-gradient(90deg,#47050970,transparent);padding-inline:14px}
+main .page-hero ~ .section .figure-frame img {transition:transform .6s ease}
+@media(prefers-reduced-motion:no-preference){
+  main .page-hero ~ .section a:hover .figure-frame img {transform:scale(1.05)}
+  main .page-hero .scene-bg img {animation:sceneArrival 1.65s ease-out}
+  @keyframes sceneArrival {from{transform:scale(1.045);filter:brightness(.68)}}
+}
+@media(max-width:900px){
+  main .page-hero {padding:calc(var(--header-h) + 32px) 0 54vw;min-height:0}
+  main .page-hero--short {padding-bottom:36px}
+  main .page-hero :is(.display,.lede) {max-width:100%}
+  main .page-hero .display {font-size:clamp(32px,7.7vw,56px)}
+  main .page-hero .scene-bg {inset:auto 0 0;height:60vw;mask-image:linear-gradient(transparent,#000 23%)}
+  main .page-hero--short .scene-bg {inset:0;height:auto;opacity:.24}
+  main .section[aria-label="Next step"] .scene-bg {left:0;filter:brightness(.45)}
+  main .page-hero ~ .section .split > div[style*="sticky"] {position:static!important}
+  main .page-hero ~ .section .steps {row-gap:26px}
+  main .page-hero .btn,main .page-hero ~ .section .btn {max-width:100%;white-space:normal;text-align:center;line-height:1.25}
+}

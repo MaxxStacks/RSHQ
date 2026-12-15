@@ -1,0 +1,33 @@
+.mega[role=dialog]{background:radial-gradient(ellipse at 76% 0,#1c1b1d,transparent 67%),#09090a;overscroll-behavior:contain}
+.mega .mega-body{grid-template-columns:clamp(226px,19vw,320px) minmax(0,1fr);grid-template-rows:auto minmax(178px,1fr);gap:25px 4vw;padding-block:clamp(22px,3vw,56px)}
+.mega .mega-cats{grid-row:span 2;border-right:1px solid var(--line);padding-right:22px}
+.mega .mega-cats button{border-bottom:1px solid var(--line);font-size:clamp(20px,1.75vw,33px);padding:20px 14px}
+.mega .mega-cats button[aria-selected=true]{background:linear-gradient(90deg,#f0000e66,transparent);color:white}
+.mega .mega-col h3{color:#ff3640;letter-spacing:.15em}
+.mega .mega-col a:hover{color:#ff3640}
+.mega .mega-feature{grid-column:2;min-height:178px;background:linear-gradient(90deg,#0c0b0e 4%,#0c0b0ebb 42%,#0c0b0e11),url(/art/geo.webp) center 46% / cover;justify-content:center;padding:22px 30px}
+.mega .mega-feature .h3{margin:10px 0 17px;font-size:clamp(25px,2vw,38px)}
+@media(max-width:980px){
+ .mega .mega-body{display:flex;flex-direction:column}
+ .mega .mega-cats{display:flex;flex-wrap:wrap;border:none;padding:0}
+ .mega .mega-cats button{font-size:16px;padding:12px 8px}
+ .mega .mega-cats svg{display:none}
+ .mega .mega-feature{margin-top:auto}
+}
+.site-header:not(.is-solid){background:linear-gradient(#06060880,transparent)}
+@media(max-width:1510px){
+.site-header .main-nav>ul{gap:2.1vw}
+.site-header .header-inner{gap:16px;padding-inline:2.6vw}
+.site-header .header-tools{gap:10px}
+.site-header .brand{width:18.5vw}
+.site-header .header-cta{padding-inline:22px;font-size:13px}
+}
+@media(max-width:1280px){
+.site-header .header-inner{justify-content:space-between;padding-inline:4vw}
+.site-header .brand{width:clamp(165px,26vw,270px)}
+}
+@media(max-width:720px){
+.site-header .header-inner{gap:6px}
+.site-header .header-tools{gap:1px}
+.site-header .brand{width:min(56vw,236px)}
+}

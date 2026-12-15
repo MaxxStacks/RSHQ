@@ -1,0 +1,16 @@
+node_modules
+.next
+out
+.data
+.env
+.env.*
+!.env.example
+*.tsbuildinfo
+next-env.d.ts
+qa/scene-iter
+assets/masters/*.png
+!assets/masters/.keep
+.dev.log
+*.log
+.prod.log
+.data

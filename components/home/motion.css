@@ -1,0 +1,16 @@
+.scene .earth-light {
+ position:absolute; left:840px; top:60px; width:620px; height:735px;
+ pointer-events:none; filter:var(--scene-grade);
+}
+.stage .earth-control {
+ background-color:transparent; color:white; padding:0; cursor:pointer; position:absolute; right:24px; bottom:148px; z-index:4;
+ width:42px; height:42px; border-radius:50%; background:#100e1099;
+ border:1px solid #ffffff66; display:grid; place-items:center;
+}
+.earth-control:hover,.earth-control:focus-visible {border-color:#fff}
+.earth-control::before {content:'';width:5px;height:12px;border-inline:3px solid white}
+.earth-control[data-still]::before {border:7px solid transparent;border-left:11px solid white;width:0;height:0;transform:translateX(5px)}
+.stage:has(.earth-control[data-still]) .signal-paths path {animation-play-state:paused}
+@media(max-width:760px){
+ .stage .earth-control{width:34px;height:34px;right:10px;bottom:158px}
+}
