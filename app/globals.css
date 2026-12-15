@@ -38,7 +38,7 @@
   --gutter: clamp(20px, 4.2vw, 72px);
   --header-h: 76px;
   --ease: cubic-bezier(0.2, 0.7, 0.1, 1);
-  --clip: polygon(14px 0, 100% 0, calc(100% - 14px) 100%, 0 100%);
+
   --focus: 0 0 0 2px var(--obsidian), 0 0 0 4px #ff5a6a;
   color-scheme: dark;
 }
@@ -56,7 +56,7 @@ img, svg, video, canvas { display: block; max-width: 100%; }
 a { color: inherit; text-decoration: none; }
 button { font: inherit; color: inherit; background: none; border: 0; padding: 0; cursor: pointer; }
 input, select, textarea { font: inherit; color: inherit; }
-:focus-visible { outline: none; box-shadow: var(--focus); border-radius: 1px; }
+:focus-visible { outline: 2px solid #ff515b; outline-offset: 3px; }
 ::selection { background: var(--red-button); color: #fff; }
 h1, h2, h3, h4 { font-family: var(--font-display); color: var(--white); margin: 0; letter-spacing: -0.02em; line-height: 1.02; font-weight: 800; }
 p { margin: 0 0 1em; }
@@ -85,7 +85,7 @@ p { margin: 0 0 1em; }
 .btn { --bh: 48px; display: inline-flex; align-items: center; justify-content: center; gap: 14px; min-height: var(--bh); padding: 0 30px; font: 600 15px/1 var(--font-body); letter-spacing: 0.005em; white-space: nowrap; transition: background 0.25s var(--ease), color 0.25s, transform 0.25s var(--ease), box-shadow 0.25s; position: relative; }
 .btn svg { width: 16px; height: 16px; flex: none; transition: transform 0.3s var(--ease); }
 .btn:hover svg { transform: translateX(4px); }
-.btn-primary { background: var(--red-button); color: #fff; clip-path: var(--clip); padding: 0 36px; }
+.btn-primary { background: var(--red-button); color: #fff; border-radius: 5px; padding: 0 36px; }
 .btn-primary:hover { background: #e5000d; }
 .btn-primary:focus-visible { clip-path: none; }
 .btn-primary::after { content: ''; position: absolute; inset: 0; background: linear-gradient(180deg, rgba(255, 255, 255, 0.035), transparent 55%); pointer-events: none; }
@@ -526,3 +526,60 @@ main > .section, main > section.section { content-visibility: auto; contain-intr
 @media(min-width:721px) and (max-width:760px){body:has(.cinema) .header-cta{display:none}}
 
 .scene-bg img, .figure-frame img { filter:var(--scene-grade) }
+
+/* Machined edges belong to the outer surface, never to nested input text. */
+:root {
+ --metal-edge:linear-gradient(125deg,#5a080e,#fa23398c 15%,#ffd4d580 18%,#670c1370 30%,#33151955 61%,#b5001380 82%,#ff5e6877 87%,#38070d);
+}
+.btn,.cinema .actions a:first-child{border-radius:5px}
+.btn-primary,.cinema .actions a:first-child{box-shadow:inset 0 1px #ffabab66,inset 0 -2px #73000a66,0 4px 14px #a300101a}
+.btn-primary:hover,.cinema .actions a:first-child:hover{box-shadow:inset 0 1px #ffd0d077,0 3px 22px #e300183d}
+:is(.card,.panel,.palette,.destination){position:relative}
+:is(.card,.panel,.palette,.ai-panel,.destination,.service-example,.channel-details)::after{
+ content:"";position:absolute;inset:-1px;border-radius:inherit;padding:1px;pointer-events:none;
+ background:var(--metal-edge);mask:linear-gradient(#fff 0 0) content-box,linear-gradient(#fff 0 0);mask-composite:exclude;
+}
+:is(.story,main .page-hero ~ .section,body) :is(.card,.panel,.ai-panel,.palette){border-color:transparent}
+a.card:is(:hover,:focus-visible)::after,.panel--accent::after{background:linear-gradient(130deg,#f00015,#ffc0bd 16%,#ab000c 26%,#430c11 62%,#f01424)}
+body .palette-backdrop{padding:clamp(24px,9vh,120px) 4vw;backdrop-filter:blur(14px);background:#040406c9}
+body .palette{width:min(1040px,100%);max-height:80dvh;background:linear-gradient(130deg,#1d1b1d,#0c0b0d 62%);border-radius:10px}
+.palette .palette-input{padding:0 23px;gap:16px;background:linear-gradient(90deg,#35070f44,transparent);border-bottom:1px solid #95111e}
+.palette-input>svg{color:var(--red-text);width:25px;height:25px}
+.palette .palette-input input{min-width:0;height:78px;font-size:clamp(16px,1.5vw,24px);box-shadow:none;outline:none}
+.palette-input:focus-within{box-shadow:inset 0 -2px #fa172b}
+.finder{display:flex;min-height:0}
+.finder .palette-results{flex:1;min-width:0;scrollbar-color:#752329 transparent}
+.finder .destination{width:39%;margin:20px;min-height:0}
+.finder .destination strong{font-size:clamp(21px,1.8vw,34px)}
+.finder .destination img{object-position:center}
+.finder .palette-group{color:#ff525b;letter-spacing:.14em;padding:19px 24px 10px}
+.finder .palette-item{padding:13px 22px;justify-content:space-between}
+.finder .palette-item svg{width:18px;height:18px;color:#ff4750;flex:none;opacity:0}
+.finder .palette-item[aria-selected=true]{background:linear-gradient(90deg,#95051150,transparent)}
+.finder .palette-item[aria-selected=true] svg{opacity:1}
+.finder .palette-item span{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;color:#b3afb1}
+.finder .palette-item mark{color:#ff616c}
+.palette .palette-foot{padding:15px 24px;color:#afa9ad}
+.palette-foot span:last-child{margin-left:auto}
+body .ai-panel{border-radius:12px;background:linear-gradient(155deg,#1f191c,#0e0d10 50%);border:0;box-shadow:0 25px 80px #000b}
+.ai-panel .ai-msg,.ai-panel .ai-msg.user{border:none;border-radius:9px}
+.ai-panel .ai-msg:not(.user){padding:5px 0;background:transparent}
+.ai-panel .ai-starters button,.ai-msg .ai-links a{border:none;background:linear-gradient(100deg,#322125,#1e1b1e);border-radius:5px}
+.ai-panel .ai-starters button:hover{background:#49131a}
+.ai-panel .ai-form{margin:10px 14px 16px;border:0;background:#080809;border-radius:7px;padding:6px;box-shadow:inset 0 -1px #82313b}
+.ai-panel .ai-form:focus-within{box-shadow:inset 0 -2px #f41426}
+.ai-panel .ai-form input{border:0;outline:0;box-shadow:none;min-width:0;background:none;padding-inline:10px}
+.ai-form button{border-radius:5px;flex:none}
+body .field :is(input,textarea,select),body .newsletter-row input{border:0;border-bottom:1px solid #74686b;border-radius:4px;box-shadow:none}
+body .field :is(input,textarea,select):focus,body .newsletter-row input:focus{outline:none;border-color:#ff2334;box-shadow:inset 0 -1px #ff2334}
+body .field [aria-invalid=true]{border-color:var(--red)}
+@media(max-width:760px){
+ body .palette-backdrop{padding:3dvh 12px}
+ body .palette{max-height:92dvh}
+ .palette .palette-input{gap:8px;padding-inline:12px}
+ .palette .palette-input input{height:62px}
+ .finder .destination,.palette-foot span:not(:last-child){display:none}
+ .finder .palette-item{padding:12px 16px}
+ .palette .palette-foot{padding:9px 16px}
+}
+@media(min-width:761px){.finder:has(.destination){height:min(500px,calc(80dvh - 135px))}}

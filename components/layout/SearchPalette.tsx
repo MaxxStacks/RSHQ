@@ -1,7 +1,8 @@
 'use client';
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { useRouter } from 'next/navigation';
-import { Search } from '@/components/icons';
+import {sceneFor} from './sceneFor';
+import { Search, Arrow, Close } from '@/components/icons';
 import { useGlobalUI } from '@/components/ui/GlobalUI';
 import { useDialog } from '@/components/ui/useDialog';
 import type { SearchDoc } from '@/lib/search-index';
@@ -63,10 +64,11 @@ export function SearchPalette() {
   if (!open) return null;
   const go = (d?: SearchDoc) => { if (!d) return; close(); router.push(d.href); };
   const onKey = (e: React.KeyboardEvent) => {
-    if (e.key === 'ArrowDown') { e.preventDefault(); setActive((a) => Math.min(flat.length - 1, a + 1)); }
+    if (e.key === 'ArrowDown') { e.preventDefault(); setActive((a) => Math.max(0, Math.min(flat.length - 1, a + 1))); }
     if (e.key === 'ArrowUp') { e.preventDefault(); setActive((a) => Math.max(0, a - 1)); }
     if (e.key === 'Enter') { e.preventDefault(); go(flat[active]); }
   };
+  const selected=flat[active];
   let idx = -1;
   return (
     <div className="palette-backdrop" onMouseDown={(e) => { if (e.target === e.currentTarget) close(); }}>
@@ -78,8 +80,9 @@ export function SearchPalette() {
             placeholder="Search services, industries, guides, tools…" aria-label="Search the site"
             role="combobox" aria-expanded="true" aria-controls="sr-list" aria-activedescendant={flat.length ? `sr-${active}` : undefined} aria-autocomplete="list"
           />
-          <kbd>Esc</kbd>
+          <button className="icon-btn" aria-label="Close search" onClick={close}><Close/></button>
         </div>
+        <div className="finder">
         <div className="palette-results" id="sr-list" role="listbox" aria-label="Results">
           {!docs && !failed && <div className="palette-empty">Loading index…</div>}
           {failed && <div className="palette-empty">The search index could not be loaded. Try the <a href="/sitemap" style={{ textDecoration: 'underline' }}>HTML sitemap</a>.</div>}
@@ -101,12 +104,17 @@ export function SearchPalette() {
                 return (
                   <a key={d.href} id={`sr-${i}`} href={d.href} role="option" aria-selected={i === active} className="palette-item"
                     onMouseMove={() => setActive(i)} onClick={(e) => { e.preventDefault(); go(d); }}>
-                    <div><b>{hl(d.title, terms)}</b><span>{d.description}</span></div>
+                    <div><b>{hl(d.title, terms)}</b><span>{d.description}</span></div><Arrow/>
                   </a>
                 );
               })}
             </div>
           ))}
+        </div>
+        {selected && <a className="destination" href={selected.href} onClick={e=>{e.preventDefault();go(selected)}}>
+          <img key={sceneFor(selected.href)} src={sceneFor(selected.href)} alt=""/>
+          <div><span>{selected.category}</span><strong>{selected.title}</strong></div><Arrow/>
+        </a>}
         </div>
         <div className="palette-foot"><span><kbd className="kbd">↑</kbd> <kbd className="kbd">↓</kbd> navigate</span><span><kbd className="kbd">Enter</kbd> open</span><span>{docs ? `${docs.length} pages indexed` : ''}</span></div>
       </div>

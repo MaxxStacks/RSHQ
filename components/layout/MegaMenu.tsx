@@ -3,6 +3,7 @@ import { usePathname } from 'next/navigation';
 import { frenchRoutes } from '@/lib/i18n';
 import { ui } from '@/content/ui';
 import './nav.css';
+import {sceneFor} from './sceneFor';
 import Link from 'next/link';
 import { useCallback, useRef, useState } from 'react';
 import { Logo } from '@/components/brand/Logo';
@@ -11,7 +12,7 @@ import { useGlobalUI } from '@/components/ui/GlobalUI';
 import { useDialog } from '@/components/ui/useDialog';
 import { serviceGroups, solutionLinks, industryLinks, resourceLinks, companyLinks, type NavGroup } from '@/content/nav';
 
-const CATS = ['Services', 'Solutions', 'Industries', 'Resources', 'About'] as const;
+export const CATS = ['Services', 'Solutions', 'Industries', 'Resources', 'About'] as const;
 type Cat = (typeof CATS)[number];
 
 const panels: Record<Cat, NavGroup[]> = {
@@ -23,7 +24,7 @@ const panels: Record<Cat, NavGroup[]> = {
   ],
   Industries: [
     { title: 'Industries we serve', links: industryLinks.slice(0, 3) },
-    { title: ' ', links: industryLinks.slice(3) },
+    { title: 'Professional & industrial', links: industryLinks.slice(3) },
     { title: 'Overview', links: [{ label: 'All industries', href: '/industries' }, { label: 'Local SEO', href: '/services/local-seo' }, { label: 'Competitive Intelligence', href: '/services/competitive-intelligence' }] },
   ],
   Resources: [
@@ -96,10 +97,51 @@ const frHeadings: Record<Cat,string[]> = {
 export function navLabel(href:string, fallback:string) {
   return frLabels[href] || fallback;
 }
+const featured = {
+  Services: {href:'/services/geo', label:'Get cited in AI answers', fr:'Apparaissez dans les réponses de l’IA'},
+  Solutions: {href:'/solutions', label:'Find your visibility strategy', fr:'Votre stratégie de visibilité'},
+  Industries: {href:'/industries', label:'Explore our industries', fr:'Découvrez nos secteurs'},
+  Resources: {href:'/insights', label:'Search and AI guides', fr:'Guides sur la recherche et l’IA'},
+  About: {href:'/about', label:'Meet Rank Sniper HQ', fr:'Découvrez Rank Sniper HQ'}
+}
+export function Directory({cat,fr,close,dropdown=false}:{cat:Cat;fr:boolean;close:()=>void;dropdown?:boolean}) {
+ const {open}=useGlobalUI()
+ const t=ui[fr?'fr':'en']
+ const L=(path:string)=>fr && frenchRoutes.has(path.split('#')[0])?'/fr'+path:path
+ const [item,setItem]=useState<{href:string;label:string}|null>(null)
+ const preview=(link:{href:string;label:string})=>setItem(link.href==='#search'?null:link)
+ const feature=item??featured[cat]
+ const title=fr?(item?navLabel(item.href,item.label):featured[cat].fr):feature.label
+ return <div className="directory">
+        <div id={dropdown?undefined:'mega-panel'} role={dropdown?'group':'tabpanel'} aria-labelledby={dropdown?undefined:`mega-tab-${cat}`} className="mega-panel" key={cat}>
+          {panels[cat].map((g, gi) => (
+            <div className="mega-col" key={gi}>
+              <h3>{fr ? frHeadings[cat][gi] : g.title}</h3>
+              <ul>
+                {g.links.map((l) => (
+                  <li key={l.href + l.label} onMouseEnter={()=>preview(l)} onFocus={()=>preview(l)}>
+                    {l.href === '#search'
+                      ? <a href="#" onClick={(e) => { e.preventDefault(); open('search'); }}>{fr ? navLabel(l.href,l.label) : l.label}</a>
+                      : <Link href={L(l.href)} onClick={close}>{fr ? navLabel(l.href,l.label) : l.label}</Link>}
+                  </li>
+                ))}
+              </ul>
+            </div>
+          ))}
+          {cat === 'Services' && <div className="mega-col" style={{ gridColumn: '1 / -1' }}><Link className="all" href={L('/services')} onClick={close} style={{ color: 'var(--red-text)', fontWeight: 600 }}>{t.allServices} →</Link></div>}
+        </div>
+
+ <Link className="destination" href={L(feature.href)} onClick={close}>
+  <img key={sceneFor(feature.href)} src={sceneFor(feature.href)} alt=""/>
+  <div><span>{fr? 'Découvrir':'Explore'} / {Object.values(t.nav)[CATS.indexOf(cat)]}</span>
+  <strong>{title}</strong></div><Arrow/>
+ </Link>
+ </div>
+}
 export function MegaMenu(_props: { menuImage: React.ReactNode }) {
   const fr = /^\/fr(\/|$)/.test(usePathname() || '/');
   const t = ui[fr ? 'fr' : 'en'];
-  const L = (path:string) => fr && frenchRoutes.has(path.split('#')[0]) ? '/fr'+path : path;
+
   const { surface, close, open } = useGlobalUI();
   const isOpen = surface === 'menu';
   const ref = useRef<HTMLDivElement>(null);
@@ -129,7 +171,7 @@ export function MegaMenu(_props: { menuImage: React.ReactNode }) {
         <Link href={fr?'/fr':'/'} className="brand" onClick={close} aria-label="Rank Sniper HQ — home"><Logo /></Link>
         <div style={{ display: 'flex', gap: 12, alignItems: 'center' }}>
           <button className="icon-btn" onClick={() => open('search')} aria-label={t.search}><Search /></button>
-          <Link href={L('/visibility-audit')} className="btn btn-primary btn-sm header-cta" onClick={close}>{t.auditCta} <Arrow /></Link>
+          <Link href={fr?'/fr/visibility-audit':'/visibility-audit'} className="btn btn-primary btn-sm header-cta" onClick={close}>{t.auditCta} <Arrow /></Link>
           <button className="icon-btn" onClick={doClose} aria-label={t.closeMenu}><Close /></button>
         </div>
       </div>
@@ -138,38 +180,17 @@ export function MegaMenu(_props: { menuImage: React.ReactNode }) {
           {CATS.map((c, i) => (
             <li key={c} role="presentation">
               <button id={`mega-tab-${c}`} role="tab" aria-selected={cat === c} aria-controls="mega-panel" tabIndex={cat === c ? 0 : -1} onClick={() => setCat(c)} onMouseEnter={() => setCat(c)} onKeyDown={(e) => onTabKey(e, i)}>
-                {Object.values(t.nav)[i]} <ChevronRight />
+                <small aria-hidden="true">0{i+1}</small>{Object.values(t.nav)[i]} <ChevronRight />
               </button>
             </li>
           ))}
         </ul>
-        <div id="mega-panel" role="tabpanel" aria-labelledby={`mega-tab-${cat}`} className="mega-panel" key={cat}>
-          {panels[cat].map((g, gi) => (
-            <div className="mega-col" key={gi}>
-              <h3>{fr ? frHeadings[cat][gi] : g.title}</h3>
-              <ul>
-                {g.links.map((l) => (
-                  <li key={l.href + l.label}>
-                    {l.href === '#search'
-                      ? <a href="#" onClick={(e) => { e.preventDefault(); open('search'); }}>{fr ? navLabel(l.href,l.label) : l.label}</a>
-                      : <Link href={L(l.href)} onClick={close}>{fr ? navLabel(l.href,l.label) : l.label}</Link>}
-                  </li>
-                ))}
-              </ul>
-            </div>
-          ))}
-          {cat === 'Services' && <div className="mega-col" style={{ gridColumn: '1 / -1' }}><Link className="all" href={L('/services')} onClick={close} style={{ color: 'var(--red-text)', fontWeight: 600 }}>{t.allServices} →</Link></div>}
-        </div>
-        <aside className="mega-feature" aria-label={fr?'À découvrir':'Featured'}>
-          <p className="eyebrow eyebrow--red">{fr?'Service en vedette':'Featured service'}</p>
-          <p className="h3">{fr?'Apparaissez dans les réponses de l’IA':'Get cited in AI answers'}</p>
-          <div><Link href={L('/services/geo')} className="btn btn-primary btn-sm" onClick={close}>{fr?'Découvrir le GEO':'Explore GEO'} <Arrow /></Link></div>
-        </aside>
+        <Directory key={cat} cat={cat} fr={fr} close={close}/>
       </div>
       <div className="mega-foot">
         <div style={{ display: 'flex', gap: 28, flexWrap: 'wrap' }}>
           <Link href="/client-access" onClick={close} style={{ display: 'flex', gap: 8, alignItems: 'center' }}><User width={16} height={16} /> {t.clientAccess}</Link>
-          <Link href={L('/contact')} onClick={close}>Contact</Link>
+          <Link href={fr?'/fr/contact':'/contact'} onClick={close}>Contact</Link>
           <span style={{ display: 'flex', gap: 8, alignItems: 'center' }}><Globe width={16} height={16} /> <a href="/" lang="en">English</a> · <a href="/fr" lang="fr">Français</a></span>
         </div>
         <span>{fr?'Appuyez sur ':'Press '}<kbd className="kbd">Esc</kbd>{fr?' pour fermer':' to close'} · <kbd className="kbd">Ctrl</kbd> + <kbd className="kbd">K</kbd>{fr?' pour rechercher':' to search'}</span>

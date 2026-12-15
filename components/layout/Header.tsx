@@ -1,12 +1,12 @@
 'use client';
-import { navLabel } from './MegaMenu';
+import { Directory,CATS } from './MegaMenu';
 import Link from 'next/link';
 import { useEffect, useRef, useState } from 'react';
 import { usePathname } from 'next/navigation';
 import { Logo } from '@/components/brand/Logo';
 import { Arrow, Chevron, Search } from '@/components/icons';
 import { useGlobalUI } from '@/components/ui/GlobalUI';
-import { serviceGroups, solutionLinks, industryLinks, resourceLinks, primaryNav, type NavLink } from '@/content/nav';
+import { primaryNav } from '@/content/nav';
 import { ui } from '@/content/ui';
 import { frenchRoutes, publicPath, type Locale } from '@/lib/i18n';
 
@@ -41,32 +41,21 @@ export function Header({ locale }: { locale: Locale }) {
 
   const enter = (k: Key) => { window.clearTimeout(hoverT.current); hoverT.current = window.setTimeout(() => setDd(k), 90); };
   const leave = () => { window.clearTimeout(hoverT.current); hoverT.current = window.setTimeout(() => setDd(null), 180); };
-  const list = (links: NavLink[]) => links.map((l) => <li key={l.href}><Link href={L(l.href)}>{locale==='fr'?navLabel(l.href,l.label):l.label}{locale==='en' && l.note && <small>{l.note}</small>}</Link></li>);
-
-  const panel = (k: Key) => {
-    if (k === 'services') return (
-      <ul className="dropdown dropdown--wide" role="list" style={{ listStyle: 'none', margin: 0 }}>
-        {serviceGroups.slice(0, 2).flatMap((g) => g.links).slice(0, 10).map((l) => <li key={l.href}><Link href={L(l.href)}>{locale==='fr'?navLabel(l.href,l.label):l.label}</Link></li>)}
-        <li className="dd-all"><Link href={L('/services')} style={{ color: 'var(--red-text)' }}>{t.allServices} →</Link></li>
-      </ul>
-    );
-    const links = k === 'solutions' ? solutionLinks : k === 'industries' ? industryLinks : resourceLinks;
-    return <ul className="dropdown" role="list" style={{ listStyle: 'none', margin: 0 }}>{list(links)}{k === 'industries' && <li><Link href={L('/industries')} style={{ color: 'var(--red-text)' }}>{t.allIndustries} →</Link></li>}</ul>;
-  };
-
   const frAvailable = frenchRoutes.has(base);
   return (
     <header className={`site-header${solid ? ' is-solid' : ''}`}>
       <div className="header-inner">
         <Link href={locale === 'fr' ? '/fr' : '/'} className="brand" aria-label="Rank Sniper HQ — home"><Logo /></Link>
-        <nav className="main-nav" aria-label="Primary" ref={navRef}>
+        <nav className="main-nav" aria-label="Primary" ref={navRef} onBlur={e=>{if(e.relatedTarget&&!e.currentTarget.contains(e.relatedTarget))setDd(null)}}>
           <ul>
             {primaryNav.map((n) => 'key' in n && n.key ? (
               <li key={n.key} className="nav-item" onMouseEnter={() => enter(n.key)} onMouseLeave={leave}>
-                <button id={`dd-btn-${n.key}`} className="nav-trigger" aria-expanded={dd === n.key} aria-controls={`dd-${n.key}`} onClick={() => setDd(dd === n.key ? null : n.key)}>
+                <button id={`dd-btn-${n.key}`} className="nav-trigger" aria-expanded={dd === n.key} aria-controls={`dd-${n.key}`} onClick={() => {window.clearTimeout(hoverT.current);setDd(dd === n.key ? null : n.key)}}>
                   {t.nav[n.key]} <Chevron />
                 </button>
-                {dd === n.key && <div id={`dd-${n.key}`}>{panel(n.key)}</div>}
+                {dd === n.key && <div className="nav-flyout" id={`dd-${n.key}`}>
+                  <Directory cat={CATS.find(c=>c.toLowerCase()===n.key)!} fr={locale==='fr'} close={()=>setDd(null)} dropdown/>
+                </div>}
               </li>
             ) : (
               <li key="about"><a className="nav-link" href="/about">{t.nav.about}</a></li>

@@ -45,7 +45,7 @@ h1 span:last-child{background-image:none;color:var(--red-display)}
 .copy p{margin:0 0 34px 6px;border-left:4px solid #ec0010;padding-left:25px;width:507px;font-size:17.6px;line-height:25.5px}
 .actions,.actions>*{display:flex;align-items:center;pointer-events:auto;width:max-content;font-size:15px;font-weight:600;gap:15px}
 .actions{gap:36px}
-.actions a:first-child{color:#fff;background:var(--red-button);clip-path:polygon(8% 0,100% 0,92% 100%,0 100%);justify-content:center;width:246px;height:47px}
+.actions a:first-child{color:#fff;background:var(--red-button);border-radius:5px;justify-content:center;width:246px;height:47px}
 .actions a:first-child span{font:21px Inter}
 .actions b{border:1px solid #eee;border-radius:50%;width:33px;line-height:31px;text-align:center}
 .actions .watch span{border-bottom:1px solid #aaa;padding:5px 0}
