@@ -518,7 +518,7 @@ main > .section, main > section.section { content-visibility: auto; contain-intr
 }
 /* The hero has its own interactive layer. Keep the assistant clear of the service strip. */
 @media(max-width:760px){
- body:has(.cinema) .ai-launcher.is-compact{bottom:auto;top:13px;right:calc(4vw + 91px);width:36px;height:36px;padding:2px}
+ body:has(.cinema) .ai-launcher.is-compact{bottom:10px;top:auto;right:10px;width:36px;height:36px;padding:2px}
  body:has(.cinema) .ai-launcher.is-compact .ai-orb{width:30px;height:30px}
  body:has(.cinema) .header-inner .brand{width:min(49vw,225px)}
  body:has(.cinema) .ai-launcher:has(.ai-orb){z-index:70}

@@ -8,7 +8,7 @@ export type Kind = 'audit' | 'contact' | 'newsletter';
 let pool: import('pg').Pool | null = null;
 let ready: Promise<void> | null = null;
 
-async function pg() {
+export async function pg() {
   if (!process.env.DATABASE_URL) return null;
   if (!pool) {
     const { Pool } = await import('pg');

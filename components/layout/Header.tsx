@@ -4,7 +4,7 @@ import Link from 'next/link';
 import { useEffect, useRef, useState } from 'react';
 import { usePathname } from 'next/navigation';
 import { Logo } from '@/components/brand/Logo';
-import { Arrow, Chevron, Search } from '@/components/icons';
+import { Arrow, Chevron, Search, User } from '@/components/icons';
 import { useGlobalUI } from '@/components/ui/GlobalUI';
 import { primaryNav } from '@/content/nav';
 import { ui } from '@/content/ui';
@@ -63,6 +63,7 @@ export function Header({ locale }: { locale: Locale }) {
           </ul>
         </nav>
         <div className="header-tools">
+          <Link className="client-entry" href="/client-access" aria-label={locale==="fr"?"Connexion client":"Client login"}><User width={19} height={19}/><span>{locale==="fr"?"Connexion":"Client login"}</span></Link>
           <button className="icon-btn" onClick={() => open('search')} aria-label={`${t.search} (Ctrl+K)`} aria-keyshortcuts="Control+K Meta+K"><Search /></button>
           <div className="lang-switch" aria-label={t.language}>
             <a href={base === '/' ? '/' : base} lang="en" hrefLang="en-CA" aria-current={locale === 'en'}>EN</a>

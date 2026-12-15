@@ -65,3 +65,19 @@
 .destination img{animation:gallery-in .42s ease-out both}
 @keyframes gallery-in{from{opacity:.55;transform:scale(1.04)}}
 }
+.header-tools .client-entry{display:flex;align-items:center;gap:7px;color:white;font-size:14px;font-weight:600;white-space:nowrap;padding:8px}
+.client-entry:hover svg{color:var(--red)}
+@media(min-width:1281px) and (max-width:1820px){
+ .site-header .main-nav>ul{gap:1.55vw}
+ .site-header .header-inner{gap:12px;padding-inline:2.4vw}
+ .site-header .header-tools{gap:7px}
+ .site-header .brand{width:17vw}
+ .site-header .header-cta{padding-inline:18px;font-size:13px}
+}
+@media(max-width:810px){.client-entry span{display:none}}
+@media(max-width:1340px){.site-header .header-tools .lang-switch{display:none}}
+@media(max-width:720px){
+ .site-header .header-tools .client-entry{padding:5px}
+ body:has(.cinema) .header-tools{gap:0}
+ body .site-header .header-inner .brand{width:min(46vw,220px)}
+}

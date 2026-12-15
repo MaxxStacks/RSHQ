@@ -53,7 +53,7 @@ export function Footer({ locale }: { locale: Locale }) {
           <div>
             <h2 style={{ display: 'flex', gap: 10, alignItems: 'center' }}><User width={18} height={18} /> Client access</h2>
             <p className="small muted">Reports, approvals and shared workspaces for active clients.</p>
-            {site.clientPortalUrl ? <a className="btn btn-outline btn-sm" href={site.clientPortalUrl} rel="noopener">Client portal</a> : <Link className="btn btn-outline btn-sm" href="/client-access">How client access works</Link>}
+            <Link className="btn btn-outline btn-sm" href="/client-access">Client login</Link>
           </div>
           <div>
             <h2 style={{ display: 'flex', gap: 10, alignItems: 'center' }}><Globe width={18} height={18} /> Language / Langue</h2>

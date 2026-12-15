@@ -18,7 +18,7 @@ export function ContactForm({ labels = contactLabelsEn, locale = 'en' }: { label
   const id = useId();
   const pre = sp.get('topic') === 'plans' ? 'Plans and pricing' : sp.get('topic') === 'service' ? 'Service enquiry' : sp.get('topic') === 'audit' ? 'Visibility audit follow-up' : '';
   const plan = sp.get('plan'); const service = sp.get('service');
-  const preMsg = plan ? `I’d like a proposal for the ${plan} plan.` : service ? `I’d like to discuss ${service.replace(/-/g, ' ')}.` : '';
+  const preMsg = sp.get('topic') === 'access' ? 'I need help recovering access to my client portal.' : plan ? `I’d like a proposal for the ${plan} plan.` : service ? `I’d like to discuss ${service.replace(/-/g, ' ')}.` : '';
   if (state.status === 'ok') return <p className="form-status form-status--ok" role="status" style={{ fontSize: 16 }}>{labels.success}</p>;
   const f = state.fields;
   const inv = (k: string) => ({ 'aria-invalid': !!f[k], 'aria-describedby': f[k] ? `${id}-${k}-e` : undefined });

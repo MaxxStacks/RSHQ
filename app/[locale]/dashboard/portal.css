@@ -1,0 +1,270 @@
+.portal {
+  background: #09090a;
+  padding: calc(var(--header-h) + 60px) 0 100px;
+  color: #c8c8ca;
+  min-height: 95svh;
+  overflow-wrap: anywhere;
+}
+.portal :is(h1, h2, h3, strong, button, a) {
+  color: white;
+}
+.portal h1 {
+  font: 800 clamp(40px, 4.5vw, 88px)/0.98 var(--font-display);
+  letter-spacing: -0.045em;
+  text-transform: uppercase;
+  margin: 14px 0;
+}
+.portal h2 {
+  font: 700 clamp(24px, 2.05vw, 40px)/1.12 var(--font-display);
+  letter-spacing: -0.035em;
+  margin: 10px 0;
+}
+.portal a:not(.btn):hover,
+.portal button:not(.btn):hover,
+.portal [role="alert"] {
+  color: #ff4351;
+}
+.gate-grid {
+  display: grid;
+  grid-template-columns: 1.25fr 1fr;
+  align-items: center;
+  gap: 6vw;
+}
+.gate-art {
+  background: #09090a url(/art/eco.webp) center bottom/100% auto no-repeat;
+  padding-bottom: 57%;
+}
+.gate-art p:not(.eyebrow) {
+  max-width: 45ch;
+  font-size: 17px;
+}
+.gate-form {
+  width: min(100%, 455px);
+  display: grid;
+  gap: 18px;
+}
+.gate-form h2 {
+  font-size: clamp(32px, 3.4vw, 67px);
+  margin: 0 0 12px;
+}
+.portal form {
+  display: grid;
+  gap: 18px;
+}
+.portal label {
+  display: grid;
+  gap: 7px;
+  font-size: 14px;
+  font-weight: 600;
+}
+.portal :is(input, select, textarea) {
+  background: #212123;
+  border: none;
+  border-radius: 5px;
+  width: 100%;
+  min-width: 0;
+  color: white;
+  padding: 14px;
+  font-size: 16px;
+  font-weight: 400;
+}
+.portal :is(input, select, textarea):focus {
+  background: #323234;
+  outline: none;
+}
+.portal textarea {
+  min-height: 100px;
+}
+.portal .btn {
+  min-height: 50px;
+}
+.gate-form a {
+  font-size: 14px;
+  font-weight: 600;
+}
+.gate-form form a {
+  justify-self: end;
+}
+.gate-form p a,
+.portal .preview-link {
+  color: white;
+  text-decoration: underline;
+  text-underline-offset: 4px;
+  text-decoration-color: var(--red);
+}
+.desk-head,
+.desk .row,
+.desk nav,
+.switcher {
+  display: flex;
+  align-items: center;
+  gap: 22px;
+  flex-wrap: wrap;
+}
+.desk-head {
+  justify-content: space-between;
+}
+.desk nav,
+.switcher {
+  margin: 22px 0;
+}
+.desk nav a,
+.switcher a {
+  text-transform: capitalize;
+  color: #aaa;
+  font-weight: 600;
+  padding: 8px 0;
+}
+.desk nav a[aria-current],
+.switcher a[aria-current="true"] {
+  color: white;
+  box-shadow: inset 0 -2px var(--red);
+}
+.desk-grid,
+.tiles {
+  display: grid;
+  grid-template-columns: 1.35fr 1fr;
+  gap: 18px;
+  margin: 18px 0;
+}
+.tiles {
+  grid-template-columns: repeat(4, 1fr);
+}
+.desk article,
+.desk details {
+  padding: clamp(18px, 2.2vw, 48px);
+  background: #151516;
+  border-radius: 7px;
+  min-width: 0;
+}
+.desk .container > article {
+  margin: 18px 0;
+}
+.desk .chart {
+  background: #121213 url(/art/comp.webp) right top/56% auto no-repeat;
+  background-blend-mode: lighten;
+  position: relative;
+  isolation: isolate;
+}
+.chart:before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background:
+    linear-gradient(100deg, #121213 33%, transparent 92%),
+    linear-gradient(transparent, #121213 82%);
+  z-index: -1;
+}
+.chart strong {
+  font: 800 clamp(50px, 5vw, 95px)/1.3 var(--font-display);
+}
+.chart strong small {
+  font-size: 22px;
+  color: #ccc;
+}
+.chart svg {
+  width: 100%;
+  margin-top: 12px;
+  filter: drop-shadow(0 4px 9px #ec001044);
+}
+.channel {
+  display: grid;
+  grid-template-columns: 46px 1fr 32px;
+  align-items: center;
+  gap: 16px;
+  margin-top: 24px;
+}
+.channel span,
+.channel i {
+  height: 7px;
+  border-radius: 6px;
+  display: block;
+  background: #363637;
+}
+.channel i {
+  background: var(--red);
+  box-shadow: 0 0 12px #ec001055;
+}
+.tiles h2 {
+  font-size: 38px;
+}
+.desk summary {
+  cursor: pointer;
+  color: white;
+  font-weight: 600;
+}
+.desk form,
+.desk details,
+.desk article > a,
+.desk code {
+  margin-top: 15px;
+}
+.desk form {
+  justify-items: start;
+}
+.desk form label {
+  width: min(100%, 640px);
+}
+.desk .tiles label,
+.desk .tiles {
+  width: 100%;
+  min-width: 0;
+}
+.desk article > a,
+.desk code {
+  display: inline-block;
+}
+.desk article p {
+  white-space: pre-wrap;
+}
+.desk code {
+  user-select: all;
+  background: #080808;
+  color: white;
+  padding: 12px;
+}
+.desk small {
+  color: #bcbcbf;
+}
+body:has(.desk) :is(.ai-launcher, .context-cta, .site-footer) {
+  display: none;
+}
+@media (max-width: 950px) {
+  .tiles {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .desk-grid,
+  .gate-grid {
+    grid-template-columns: 100%;
+  }
+  .gate-form {
+    margin: auto;
+  }
+  .gate-art {
+    display: none;
+  }
+  .portal {
+    padding-top: calc(var(--header-h) + 32px);
+  }
+  .gate-form:before {
+    content: "";
+    height: clamp(100px, 18vh, 190px);
+    background: url(/art/eco.webp) center 64% / cover;
+  }
+  .desk nav {
+    gap: 14px;
+    font-size: 14px;
+  }
+  .desk-head h1 {
+    font-size: 36px;
+  }
+  .tiles {
+    gap: 10px;
+  }
+  .tiles article {
+    padding: 14px;
+  }
+  .chart p {
+    font-size: 14px;
+  }
+}

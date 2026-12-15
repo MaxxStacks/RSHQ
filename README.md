@@ -28,7 +28,7 @@ On Windows, `npm start` reads `PORT` from the environment.
 | SEO | Per-page metadata, canonical URLs, Organization/WebSite/Service/FAQPage/Article/Breadcrumb JSON-LD, `sitemap.xml` with alternates, HTML sitemap, and redirects for legacy-style paths. Pages are indexable only when `SITE_INDEXABLE=true`. |
 
 ## Environment
-See `.env.example`. **`SITE_URL` and `SITE_INDEXABLE` are baked in at build time**, so set them before building. Contact details, socials, the client-portal URL and the status-page URL stay hidden until they are set with verified values.
+See `.env.example`. **`SITE_URL` and `SITE_INDEXABLE` are baked in at build time**, so set them before building. Contact details, socials and the status-page URL stay hidden until they are set with verified values.
 
 ## Status
 
@@ -58,3 +58,30 @@ See `.env.example`. **`SITE_URL` and `SITE_INDEXABLE` are baked in at build time
 5. Verify HTTPS, all routes (`node scripts/crawl.mjs` with `BASE`), forms (`npm test` against production with throwaway data), assistant, canonical URLs, sitemap, robots, logs, and 301s from legacy URLs (add mappings to `next.config.ts → redirects`).
 6. **Rollback:** restore the recorded legacy DNS records. The legacy hosting stays untouched until the new site has been accepted.
 
+
+## Client and administrator portal
+
+Use a private PostgreSQL database via DATABASE_URL. For local PostgreSQL without TLS only, set PGSSLMODE=disable. The first portal request creates its tables. Keep the production database and backups private. The file fallback for public submissions does not support portal accounts. Existing JSONL submissions are not imported automatically.
+
+### First administrator
+
+Set PORTAL_OWNER_CODE to a private random 32-byte token in the hosting environment. Visit /client-access?mode=owner and enter the code, your email and a unique password of at least 12 characters. Setup works only while the members table is empty. Remove the environment variable after setup. Keep the owner password in a password manager. Clients and staff cannot reset the owner account.
+
+### Access
+
+- Sign in at /client-access. The server selects the dashboard by role. Sessions expire after 12 hours. Sign out on shared devices.
+- Create a workspace for each client. In Accounts, issue a code for the exact email address. Verify the recipient before sharing it privately. The recipient selects Activate your account at /client-access and sets their password within 24 hours. Codes are single use.
+- Password recovery is assisted. Verify identity before using Reset password in Accounts. This invalidates the previous password and sessions. Account disabling also ends sessions.
+- A client can see only their workspace. Staff can see all workspaces and manage reports, measurements and messages. Only the owner manages accounts, keys, leads, plans and invoice records.
+- Use private, access-controlled HTTPS document links. The dashboard tracks approvals and invoice status. No card details are collected and payments are handled separately.
+- The public /client-access/preview page always uses fictional data. Real workspaces start empty.
+
+### Reporting
+
+Publish measurements manually under Overview or generate a workspace key under Accounts. In your reporting platform, schedule an HTTPS POST to /api/portal with an Authorization header containing Bearer followed by a space and the key. Send application/json in this format.
+
+```json
+{"seo":84,"geo":71,"aeo":78,"aio":76,"mentions":142,"citations":87,"keyword":"RV dealers","rank":2,"competitor":"Example dealer","competitorRank":5}
+```
+
+One accepted request creates one dated report and trend point. Use a consistent reporting interval and keyword. Scores range from 0 to 100 and the headline score is their rounded mean. The system tracks one keyword and competitor per snapshot. Replacing or disconnecting a key invalidates the old one. Never expose keys in client-side code. External providers and scheduled data collection require separate configuration.
