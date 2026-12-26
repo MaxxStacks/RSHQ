@@ -31,6 +31,22 @@ export function Header({ locale }: { locale: Locale }) {
     return () => window.removeEventListener('scroll', on);
   }, []);
   useEffect(() => { setDd(null); }, [pathname, surface]);
+  // Two header buttons only fit on wider screens. Show the secondary audit button,
+  // and hide it only when the header row would overflow (checked before paint).
+  const innerRef = useRef<HTMLDivElement>(null);
+  useEffect(() => {
+    const inner = innerRef.current, header = inner?.parentElement;
+    if (!inner || !header) return;
+    const fit = () => {
+      header.removeAttribute('data-tight');
+      if (inner.scrollWidth > inner.clientWidth + 1) header.setAttribute('data-tight', '');
+    };
+    fit();
+    const ro = new ResizeObserver(fit); ro.observe(inner);
+    window.addEventListener('resize', fit);
+    document.fonts?.ready.then(fit).catch(() => {});
+    return () => { ro.disconnect(); window.removeEventListener('resize', fit); };
+  }, [locale]);
   useEffect(() => {
     if (!dd) return;
     const onDoc = (e: MouseEvent) => { if (!navRef.current?.contains(e.target as Node)) setDd(null); };
@@ -44,7 +60,7 @@ export function Header({ locale }: { locale: Locale }) {
   const frAvailable = frenchRoutes.has(base);
   return (
     <header className={`site-header${solid ? ' is-solid' : ''}`}>
-      <div className="header-inner">
+      <div className="header-inner" ref={innerRef}>
         <Link href={locale === 'fr' ? '/fr' : '/'} className="brand" aria-label="Rank Sniper HQ — home"><Logo /></Link>
         <nav className="main-nav" aria-label="Primary" ref={navRef} onBlur={e=>{if(e.relatedTarget&&!e.currentTarget.contains(e.relatedTarget))setDd(null)}}>
           <ul>
@@ -72,7 +88,8 @@ export function Header({ locale }: { locale: Locale }) {
               ? <a href={`/fr${base === '/' ? '' : base}`} lang="fr" hrefLang="fr-CA" aria-current={locale === 'fr'}>FR</a>
               : <a href="/fr" lang="fr" hrefLang="fr-CA" title={t.frUnavailable}>FR</a>}
           </div>
-          <Link href={L('/visibility-audit')} className="btn btn-primary header-cta">{t.auditCta} <Arrow /></Link>
+          <Link href={L('/visibility-audit')} className="btn btn-outline header-cta header-cta--audit">{t.auditCta}</Link>
+          <Link href={locale === 'fr' ? '/fr/contact' : '/book'} className="btn btn-primary header-cta">{t.bookCta} <Arrow /></Link>
           <button className="burger" onClick={() => open('menu')} aria-label={t.menu} aria-haspopup="dialog" aria-expanded={surface === 'menu'}><span /></button>
         </div>
       </div>

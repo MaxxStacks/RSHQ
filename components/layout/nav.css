@@ -81,3 +81,7 @@
  body:has(.cinema) .header-tools{gap:0}
  body .site-header .header-inner .brand{width:min(46vw,220px)}
 }
+
+/* Secondary header button: hidden when the row lacks room (see Header.tsx) */
+.site-header[data-tight] .header-cta--audit{display:none}
+@media(max-width:900px){.mega-top .header-cta--audit{display:none}}

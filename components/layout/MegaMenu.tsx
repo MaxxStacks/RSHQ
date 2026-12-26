@@ -171,7 +171,8 @@ export function MegaMenu(_props: { menuImage: React.ReactNode }) {
         <Link href={fr?'/fr':'/'} className="brand" onClick={close} aria-label="Rank Sniper HQ — home"><Logo /></Link>
         <div style={{ display: 'flex', gap: 12, alignItems: 'center' }}>
           <button className="icon-btn" onClick={() => open('search')} aria-label={t.search}><Search /></button>
-          <Link href={fr?'/fr/visibility-audit':'/visibility-audit'} className="btn btn-primary btn-sm header-cta" onClick={close}>{t.auditCta} <Arrow /></Link>
+          <Link href={fr?'/fr/visibility-audit':'/visibility-audit'} className="btn btn-outline btn-sm header-cta header-cta--audit" onClick={close}>{t.auditCta}</Link>
+          <Link href={fr?'/fr/contact':'/book'} className="btn btn-primary btn-sm header-cta" onClick={close}>{t.bookCta} <Arrow /></Link>
           <button className="icon-btn" onClick={doClose} aria-label={t.closeMenu}><Close /></button>
         </div>
       </div>
