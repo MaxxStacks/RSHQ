@@ -4,7 +4,7 @@ import fs from 'node:fs/promises';
 import path from 'node:path';
 import { randomUUID } from 'node:crypto';
 
-export type Kind = 'audit' | 'contact' | 'newsletter';
+export type Kind = 'audit' | 'contact' | 'newsletter' | 'booking';
 let pool: import('pg').Pool | null = null;
 let ready: Promise<void> | null = null;
 

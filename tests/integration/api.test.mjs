@@ -4,7 +4,7 @@ import { test } from 'node:test';
 import assert from 'node:assert/strict';
 const BASE = process.env.BASE || 'http://localhost:3100';
 const post = (path, body, headers = {}) => fetch(BASE + path, { method: 'POST', headers: { 'content-type': 'application/json', origin: BASE, ...headers }, body: JSON.stringify(body) });
-const audit = (website, extra = {}) => post('/api/audit', { businessName: 'Test Co', website, industry: 'Other', market: 'Québec', t: Date.now() - 10000, ...extra });
+const audit = (website, extra = {}) => post('/api/audit', { businessName: 'Test Co', website, industry: 'Other', market: 'Québec', email: 'qa@example.com', t: Date.now() - 10000, ...extra });
 
 test('audit: public site returns factual checks', async () => {
   const r = await audit('www.w3.org');
@@ -36,9 +36,23 @@ test('audit: validation errors are field-specific', async () => {
   assert.ok(d.fields.businessName && d.fields.website && d.fields.industry && d.fields.market);
 });
 
-test('audit: review request requires email', async () => {
-  const r = await audit('example.com', { reviewConsent: true, email: '' });
+test('audit: email is required', async () => {
+  const r = await audit('example.com', { email: '' });
   assert.equal(r.status, 422);
+  assert.ok((await r.json()).fields.email);
+});
+
+test('booking: validates, rejects bots and stores a valid request with its context', async () => {
+  const base = { name: 'QA Tester', email: 'qa@example.com', company: 'QA Co', website: 'example.com', industry: 'Other', locations: '1', languages: 'English', interest: 'Local SEO', budget: 'Not sure yet', preferredTime: 'Any time', preferredDate: '', context: { service: 'local-seo', tier: 'essentials', addons: 'location,grid' }, t: Date.now() - 10000 };
+  const none = await post('/api/booking', { t: Date.now() - 10000 });
+  assert.equal(none.status, 422);
+  assert.ok((await none.json()).fields.email);
+  assert.equal((await post('/api/booking', { ...base })).status, 422, 'no consent');
+  assert.equal((await post('/api/booking', { ...base, consent: true, locations: '3' })).status, 422, 'unknown option');
+  assert.equal((await post('/api/booking', { ...base, consent: true, company_website: 'spam' })).status, 400, 'honeypot');
+  const ok = await post('/api/booking', { ...base, consent: true });
+  assert.equal(ok.status, 200);
+  assert.ok((await ok.json()).id);
 });
 
 test('cross-origin POST is rejected', async () => {

@@ -205,10 +205,10 @@ export const homeEn = {
   plans: {
     eyebrow: 'Managed visibility plans',
     title: 'The right plan for your business.',
-    body: 'Four programmes with clear scope. Every engagement starts with discovery, and pricing is confirmed in a written proposal for your market and number of locations.',
+    body: 'Four programmes with clear scope and public starting prices. Every engagement starts with a strategy call, and the final price is confirmed in a written proposal for your market and number of locations.',
     priceNote: 'Scoped to your market',
-    from: 'From', perMonth: '/month', provisional: 'Provisional pricing, subject to confirmation',
-    includes: 'Includes', notIncluded: 'Not included', popular: 'Most chosen', cta: 'Request a proposal', compare: 'Compare plans in detail',
+    from: 'From', perMonth: '/month', setup: 'one-time setup', noSetup: 'No setup fee', provisional: 'Provisional pricing, subject to confirmation',
+    includes: 'Includes', notIncluded: 'Not included', popular: 'Most chosen', cta: 'Book a call about this plan', compare: 'Compare plans in detail',
   },
   insights: { eyebrow: 'Intelligence centre', title: 'Expert insights and resources.', body: 'Practical guides written by our strategists. No fluff, no invented statistics.', all: 'All insights', read: 'Read' },
   faq: { eyebrow: 'FAQ', title: 'Questions, answered honestly.' },

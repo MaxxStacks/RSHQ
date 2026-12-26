@@ -24,7 +24,7 @@ export function Footer({ locale }: { locale: Locale }) {
           </div>
           <div style={{ display: 'flex', gap: 16, flexWrap: 'wrap', justifyContent: 'flex-end' }}>
             <Link href="/visibility-audit" className="btn btn-primary">Request a Visibility Audit <Arrow /></Link>
-            <Link href="/contact" className="btn btn-outline">Book a strategy conversation</Link>
+            <Link href="/book" className="btn btn-outline">Book a strategy call</Link>
           </div>
         </div>
       </section>

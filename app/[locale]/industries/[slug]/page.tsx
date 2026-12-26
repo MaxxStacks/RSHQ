@@ -7,6 +7,7 @@ import { CtaBand, JsonLd, PageHero, englishOnly } from '@/components/ui/Page';
 import * as I from '@/components/icons';
 import { graph, pageMeta } from '@/lib/seo';
 import { site } from '@/lib/site';
+import { starterForIndustry } from '@/content/starters';
 
 export function generateStaticParams() { return industries.map((i) => ({ locale: 'en', slug: i.slug })); }
 export const dynamicParams = false;
@@ -20,11 +21,12 @@ export default async function IndustryPage({ params }: { params: Promise<{ local
   const ind = industryBySlug((await params).slug);
   if (!ind) notFound();
   const url = `${site.url}/industries/${ind.slug}`;
+  const st = starterForIndustry(ind.slug);
   return (
     <>
-      <JsonLd data={graph({ '@type': 'WebPage', '@id': `${url}#webpage`, url, name: ind.metaTitle, description: ind.metaDescription, about: { '@type': 'Thing', name: ind.name }, publisher: { '@id': `${site.url}/#organization` } }, { '@type': 'FAQPage', mainEntity: ind.faqs.map((f) => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a } })) })} />
+      <JsonLd data={graph({ '@type': 'WebPage', '@id': `${url}#webpage`, url, name: ind.metaTitle, description: ind.metaDescription, about: { '@type': 'Thing', name: ind.name }, publisher: { '@id': `${site.url}/#organization` }, ...(st ? { offers: { '@type': 'Offer', name: st.name, description: st.summary, url: `${url}#starter`, price: st.price, priceCurrency: 'CAD', priceSpecification: { '@type': 'PriceSpecification', price: st.price, priceCurrency: 'CAD', valueAddedTaxIncluded: false }, seller: { '@id': `${site.url}/#organization` } } } : {}) }, { '@type': 'FAQPage', mainEntity: ind.faqs.map((f) => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a } })) })} />
       <PageHero eyebrow={`Industry solutions · ${ind.name}`} title={ind.headline} lede={ind.summary} media={ind.media} crumbs={[{ name: 'Home', path: '/' }, { name: 'Industries', path: '/industries' }, { name: ind.name, path: `/industries/${ind.slug}` }]}>
-        <div style={{ display: 'flex', gap: 16, flexWrap: 'wrap', marginTop: 30 }}><Link href="/visibility-audit" className="btn btn-primary">Request a Visibility Audit <I.Arrow /></Link></div>
+        <div style={{ display: 'flex', gap: 16, flexWrap: 'wrap', marginTop: 30 }}><Link href="/visibility-audit" className="btn btn-primary">Request a Visibility Audit <I.Arrow /></Link>{st && <Link href="#starter" className="btn btn-outline">See the {st.name}</Link>}</div>
       </PageHero>
       <section className="section" aria-labelledby="ch-t">
         <div className="container">
@@ -56,6 +58,26 @@ export default async function IndustryPage({ params }: { params: Promise<{ local
           <div style={{ display: 'flex', gap: 10, flexWrap: 'wrap' }}>{ind.services.map((s) => { const sv = serviceBySlug(s); return sv && <Link key={s} href={`/services/${s}`} className="btn btn-outline btn-sm">{sv.name}</Link>; })}</div>
         </div>
       </section>
+      {st && (
+        <section className="section section--tight" id="starter" aria-labelledby="st-t">
+          <div className="container split" style={{ alignItems: 'start' }}>
+            <div className="reveal">
+              <p className="eyebrow eyebrow--red">Starter package · fixed price</p>
+              <h2 className="h2" id="st-t" style={{ margin: '18px 0 22px' }}>{st.name}.</h2>
+              <p className="lede">{st.summary} A one-time package with a fixed scope, so you can start small and see the work before committing to a plan.</p>
+            </div>
+            <div className="panel panel--accent reveal">
+              <p style={{ font: '800 28px/1.1 var(--font-display)', color: '#fff', margin: 0 }}>${st.price.toLocaleString('en-CA')}<span className="small muted"> one-time</span></p>
+              <ul className="checklist" style={{ margin: '16px 0' }}>{st.includes.map((x) => <li key={x}>{x}</li>)}</ul>
+              <p className="small muted">CAD, before tax. Scope confirmed on a short call. No guaranteed rankings or placements.</p>
+              <div style={{ display: 'flex', gap: 14, flexWrap: 'wrap', marginTop: 8 }}>
+                <Link href={`/book?plan=${st.id}`} className="btn btn-primary btn-sm">Book a call about this package <I.Arrow /></Link>
+                <Link href="/plans" className="btn btn-outline btn-sm">Compare monthly plans</Link>
+              </div>
+            </div>
+          </div>
+        </section>
+      )}
       <section className="section" aria-labelledby="ifaq-t">
         <div className="container split" style={{ alignItems: 'start' }}>
           <div><p className="eyebrow eyebrow--red">FAQ</p><h2 className="h2" id="ifaq-t" style={{ marginTop: 18 }}>Common questions.</h2></div>

@@ -56,7 +56,9 @@ export function CtaBand({ title = 'See where your business stands today.', body 
           <p className="lede">{body}</p>
           <div style={{ display: 'flex', gap: 16, flexWrap: 'wrap', marginTop: 26 }}>
             <Link href={`${p}/visibility-audit`} className="btn btn-primary">{locale === 'fr' ? 'Demander un audit de visibilité' : 'Request a Visibility Audit'} <Arrow /></Link>
-            <Link href={`${p}/contact`} className="btn btn-outline">{locale === 'fr' ? 'Parler à un stratège' : 'Talk to a strategist'}</Link>
+            {locale === 'fr'
+              ? <Link href={`${p}/contact`} className="btn btn-outline">Parler à un stratège</Link>
+              : <Link href="/book" className="btn btn-outline">Book a strategy call</Link>}
           </div>
         </div>
       </div>

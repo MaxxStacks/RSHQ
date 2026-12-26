@@ -7,6 +7,8 @@ import { Media } from '@/components/ui/Media';
 import * as I from '@/components/icons';
 import { graph, pageMeta } from '@/lib/seo';
 import { site } from '@/lib/site';
+import { pricingBySlug } from '@/content/pricing';
+import { ServicePricingSection } from '@/components/ui/Pricing';
 
 export function generateStaticParams() { return services.map((s) => ({ locale: 'en', slug: s.slug })); }
 export const dynamicParams = false;
@@ -27,8 +29,10 @@ export default async function ServicePage({ params }: { params: Promise<{ locale
   if (!s) notFound();
   const url = `${site.url}/services/${s.slug}`;
   const related = s.related.map(serviceBySlug).filter(Boolean);
+  const pr = pricingBySlug(s.slug);
+  const offers = pr?.tiers.map((t) => ({ '@type': 'Offer', name: `${s.name}: ${t.name}`, url: `${url}#pricing`, priceCurrency: 'CAD', price: t.price, priceSpecification: { '@type': 'UnitPriceSpecification', price: t.price, priceCurrency: 'CAD', valueAddedTaxIncluded: false, ...(t.unit === 'month' ? { unitText: 'MONTH', billingDuration: 'P1M' } : {}) }, availability: 'https://schema.org/InStock', seller: { '@id': `${site.url}/#organization` } }));
   const ld = graph(
-    { '@type': 'Service', '@id': `${url}#service`, name: s.name, alternateName: s.short, serviceType: s.name, description: s.summary, url, provider: { '@id': `${site.url}/#organization` }, areaServed: site.areaServed.map((name) => ({ '@type': 'Place', name })), availableLanguage: ['English', 'French'] },
+    { '@type': 'Service', '@id': `${url}#service`, name: s.name, alternateName: s.short, serviceType: s.name, description: s.summary, url, provider: { '@id': `${site.url}/#organization` }, areaServed: site.areaServed.map((name) => ({ '@type': 'Place', name })), availableLanguage: ['English', 'French'], ...(offers ? { offers } : {}) },
     { '@type': 'FAQPage', '@id': `${url}#faq`, mainEntity: s.faqs.map((f) => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a } })) },
   );
   return (
@@ -37,7 +41,7 @@ export default async function ServicePage({ params }: { params: Promise<{ locale
       <PageHero eyebrow={s.eyebrow} title={s.headline} lede={s.summary} media={s.media} crumbs={[{ name: 'Home', path: '/' }, { name: 'Services', path: '/services' }, { name: s.name, path: `/services/${s.slug}` }]}>
         <div style={{ display: 'flex', gap: 16, flexWrap: 'wrap', marginTop: 30 }}>
           <Link href="/visibility-audit" className="btn btn-primary">Request a Visibility Audit <I.Arrow /></Link>
-          <Link href={`/contact?topic=service&service=${s.slug}`} className="btn btn-outline">Discuss {s.short}</Link>
+          <Link href={pr ? '#pricing' : `/contact?topic=service&service=${s.slug}`} className="btn btn-outline">{pr ? `See ${s.short} pricing` : `Discuss ${s.short}`}</Link>
         </div>
       </PageHero>
 
@@ -75,6 +79,8 @@ export default async function ServicePage({ params }: { params: Promise<{ locale
           <div className="panel reveal"><p className="eyebrow">Honest limits</p><h2 className="h3" style={{ margin: '12px 0 8px' }}>What we can’t promise</h2><p className="muted">{s.limits}</p></div>
         </div>
       </section>
+
+      {pr && <ServicePricingSection p={pr} serviceName={s.name} short={s.short} />}
 
       <section className="section" aria-labelledby="faq-t">
         <div className="container split" style={{ alignItems: 'start' }}>

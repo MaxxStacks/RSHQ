@@ -1,0 +1,16 @@
+// Fixed-scope, one-time starter packages: the entry offer on each industry page.
+// CAD, before tax. Each ends with a 30-day review call. No guaranteed outcomes.
+export interface Starter { id: string; industry: string | null; name: string; price: number; summary: string; includes: string[] }
+
+export const starters: Starter[] = [
+  { id: 'map-pack-starter', industry: 'home-services', name: 'Map Pack Starter', price: 1190, summary: 'The local fundamentals for a contractor serving several towns, done properly once.', includes: ['Google Business Profile optimization and category review', 'Clean-up of up to 40 core listings', 'Review-request process set up within platform rules', '1 service-area page', '30-day review call'] },
+  { id: 'inventory-visibility-starter', industry: 'rv-dealerships', name: 'Inventory Visibility Starter', price: 1890, summary: 'Make your inventory and showroom easier for search engines and AI tools to understand.', includes: ['Vehicle and inventory markup from your feed', 'Google Business Profile optimization', 'Technical review of inventory and model pages', 'Prioritized fix list for your web provider', '30-day review call'] },
+  { id: 'dealer-visibility-starter', industry: 'automotive', name: 'Dealer Visibility Starter', price: 1890, summary: 'Stand out from marketplaces and neighbouring stores for sales and service searches.', includes: ['Vehicle and inventory markup from your feed', 'Sales and service Google Business Profiles optimized', 'Technical review of inventory and service pages', 'Prioritized fix list for your web provider', '30-day review call'] },
+  { id: 'patient-discovery-starter', industry: 'healthcare', name: 'Patient Discovery Starter', price: 1490, summary: 'Accurate, easy-to-find clinic and practitioner information.', includes: ['Google Business Profile optimization per location', 'Clinic and practitioner markup', '2 practitioner profile pages', 'Advertising-rule review checklist', '30-day review call'] },
+  { id: 'practice-clarity-starter', industry: 'legal', name: 'Practice Clarity Starter', price: 1490, summary: 'Practice areas and professionals described clearly, within your conduct rules.', includes: ['2 practice-area page rewrites', 'Legal service and attorney markup', 'Lawyer profile alignment across directories', 'Marketing-rule review checklist', '30-day review call'] },
+  { id: 'capability-pages-starter', industry: 'manufacturing', name: 'Capability Pages Starter', price: 2490, summary: 'Turn capability sheets buried in PDFs into pages engineers and buyers can find.', includes: ['3 PDF capability sheets turned into indexable pages', 'Organization and product markup', 'Certification and materials details structured', 'Internal links from your main service pages', '30-day review call'] },
+  { id: 'ai-readiness-snapshot', industry: null, name: 'AI Readiness Snapshot', price: 750, summary: 'A documented look at how AI assistants describe your business today. Credited in full toward GEO setup or the Growth plan within 30 days.', includes: ['50 prompts sampled across 4 AI platforms', 'Accuracy findings', 'Sources AI answers rely on', 'Prioritized fix list', 'Walkthrough call'] },
+];
+
+export const starterForIndustry = (slug: string) => starters.find((s) => s.industry === slug);
+export const starterById = (id: string) => starters.find((s) => s.id === id);

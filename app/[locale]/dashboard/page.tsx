@@ -119,7 +119,7 @@ export default async function Dashboard({
     admin && tab === "orders" && q.lead
       ? (
           await pool!.query(
-            "select data from submissions where id::text=$1 and kind in ('contact','audit')",
+            "select data from submissions where id::text=$1 and kind in ('contact','audit','booking')",
             [q.lead],
           )
         ).rows[0]?.data
@@ -157,7 +157,7 @@ export default async function Dashboard({
     admin && tab === "leads"
       ? (
           await pool!.query(
-            "select * from submissions where kind in ('audit','contact') order by created_at desc",
+            "select * from submissions where kind in ('audit','contact','booking') order by created_at desc",
           )
         ).rows
       : [];
@@ -607,7 +607,7 @@ export default async function Dashboard({
         )}
         {tab === "leads" && admin && (
           <>
-            <h2>Enquiries and audits</h2>
+            <h2>Bookings, enquiries and audits</h2>
             {!leads.length && <p>No enquiries or audits recorded yet.</p>}
             {leads.map((l) => (
               <article key={l.id}>

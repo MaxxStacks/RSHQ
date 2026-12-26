@@ -17,7 +17,11 @@ export const site = {
     .split(',')
     .map((s) => s.trim())
     .filter((s) => /^https:\/\//.test(s)),
-  showPlanPrices: process.env.PUBLIC_SHOW_PLAN_PRICES === 'true',
+  // Public "from" prices are shown by default; set PUBLIC_SHOW_PLAN_PRICES=false to hide them.
+  showPlanPrices: process.env.PUBLIC_SHOW_PLAN_PRICES !== 'false',
+  // Optional external scheduler (e.g. a Cal.com or Calendly link). When set, /book embeds it
+  // above the booking request form; otherwise the form alone collects preferred times.
+  bookingUrl: /^https:\/\//.test(process.env.PUBLIC_BOOKING_URL || '') ? process.env.PUBLIC_BOOKING_URL! : '',
   areaServed: ['Canada', 'Québec', 'United States'],
 };
 

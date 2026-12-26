@@ -15,7 +15,7 @@ export interface AuditLabels {
 
 export const auditLabelsEn: AuditLabels = {
   businessName: 'Business name', website: 'Website URL', websitePh: 'https://www.yourbusiness.example', industry: 'Industry', industryPh: 'Select your industry',
-  market: 'City or market', marketPh: 'e.g. Québec City, QC', email: 'Email (optional)', emailHelp: 'Only needed if you want a strategist’s review.',
+  market: 'City or market', marketPh: 'e.g. Québec City, QC', email: 'Email', emailHelp: 'We send you a copy of the results. Used only for this audit.',
   reviewConsent: 'I would like a Rank Sniper HQ strategist to review my search, local and AI visibility and email me. I can withdraw at any time.',
   submit: 'Get My Free Visibility Audit', submitting: 'Checking your homepage…', privacy: 'We fetch only the public URL you submit. See our privacy notice.',
   results: { title: 'Automated audit results', scope: 'What was checked', pass: 'Pass', warn: 'Review', fail: 'Issue', info: 'Info', again: 'Audit another site', reviewSent: 'Your review request has been recorded. A strategist will follow up by email.' },
@@ -60,7 +60,9 @@ export function AuditForm({ labels = auditLabelsEn, locale = 'en', compact = fal
         ))}
         <p className="small notice"><strong>{labels.results.scope}:</strong> {r.scope}</p>
         {review && <p className="form-status form-status--ok" role="status">{labels.results.reviewSent}</p>}
-        {!review && <p className="small" style={{ marginTop: 14 }}><Link href={locale === 'fr' ? '/fr/contact' : '/contact'} style={{ color: 'var(--red-text)', fontWeight: 600 }}>{locale === 'fr' ? 'Parler à un stratège de ces résultats →' : 'Discuss these results with a strategist →'}</Link></p>}
+        {locale === 'fr'
+          ? (!review && <p className="small" style={{ marginTop: 14 }}><Link href="/fr/contact" style={{ color: 'var(--red-text)', fontWeight: 600 }}>Parler à un stratège de ces résultats →</Link></p>)
+          : <div style={{ display: 'flex', gap: 14, flexWrap: 'wrap', alignItems: 'center', marginTop: 18 }}><Link href={`/book?source=audit&ref=${data.id}`} className="btn btn-primary btn-sm">Review these results on a free call <Arrow /></Link><Link href="/plans" className="btn btn-outline btn-sm">See plans and pricing</Link></div>}
       </div>
     );
   }
@@ -76,8 +78,8 @@ export function AuditForm({ labels = auditLabelsEn, locale = 'en', compact = fal
           <select id={`${id}-i`} name="industry" required defaultValue="" {...inv('industry')}><option value="" disabled>{labels.industryPh}</option>{INDUSTRY_OPTIONS.map((o, k) => <option key={o} value={o}>{labels.industries?.[k] ?? o}</option>)}</select>{err('industry')}</div>
         <div className="field"><label htmlFor={`${id}-m`}>{labels.market} <span className="req" aria-hidden="true">*</span></label><input id={`${id}-m`} name="market" required placeholder={labels.marketPh} maxLength={120} autoComplete="address-level2" {...inv('market')} />{err('market')}</div>
         {!compact || review ? null : null}
+        <div className="field full"><label htmlFor={`${id}-e`}>{labels.email} <span className="req" aria-hidden="true">*</span></label><input id={`${id}-e`} name="email" type="email" required autoComplete="email" maxLength={200} {...inv('email')} /><span className="small muted">{labels.emailHelp}</span>{err('email')}</div>
         <div className="full"><label className="check"><input type="checkbox" name="reviewConsent" checked={review} onChange={(e) => setReview(e.target.checked)} /><span>{labels.reviewConsent}</span></label></div>
-        {review && <div className="field full"><label htmlFor={`${id}-e`}>{labels.email}</label><input id={`${id}-e`} name="email" type="email" autoComplete="email" maxLength={200} {...inv('email')} /><span className="small muted">{labels.emailHelp}</span>{err('email')}</div>}
         <div className="hp" aria-hidden="true"><label>Leave empty<input name="company_website" tabIndex={-1} autoComplete="off" /></label></div>
         <div className="full" style={{ display: 'flex', flexWrap: 'wrap', gap: 16, alignItems: 'center', justifyContent: 'space-between' }}>
           <button className="btn btn-primary" type="submit" disabled={state.status === 'sending'} style={{ minWidth: 280 }}>{state.status === 'sending' ? labels.submitting : labels.submit} <Arrow /></button>

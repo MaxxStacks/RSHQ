@@ -8,6 +8,8 @@ import { Media } from '@/components/ui/Media';
 import * as I from '@/components/icons';
 import { pageMeta } from '@/lib/seo';
 import { isLocale } from '@/lib/i18n';
+import { pricingBySlug, startingPrice } from '@/content/pricing';
+import { FromPrice } from '@/components/ui/Pricing';
 
 const EN = {
   metaTitle: 'Search, AI & Local Visibility Services', metaDescription: 'SEO, GEO, AEO, AIO, schema, citations, local SEO, authority and intelligence services from Rank Sniper HQ, planned as one accountable programme.',
@@ -42,6 +44,7 @@ export default async function ServicesPage({ params }: { params: Promise<{ local
                     <span className="eyebrow eyebrow--red">{s.short}{s.flagship ? (fr ? ' · Phare' : ' · Flagship') : ''}</span>
                     <h3>{fr ? blurbs[s.slug]?.name ?? s.name : s.name}</h3>
                     <p>{fr ? blurbs[s.slug]?.blurb ?? s.summary : s.summary}</p>
+                    {(() => { const pr = pricingBySlug(s.slug); return pr ? <FromPrice {...startingPrice(pr)} fr={fr} /> : null; })()}
                     <span className="card-more">{fr ? 'Détails (en anglais)' : 'Explore'} <I.Arrow /></span>
                   </div>
                 </Link>

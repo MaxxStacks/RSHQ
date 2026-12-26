@@ -3,7 +3,8 @@ import { runAudit, AuditError, normalizeUrl } from '@/lib/audit';
 import { clientIp, ipHash, json, readJson, sameOrigin } from '@/lib/request';
 import { rateLimit } from '@/lib/rate-limit';
 import { save } from '@/lib/storage';
-import { notifyLead } from '@/lib/notify';
+import { notifyLead, confirmToVisitor } from '@/lib/notify';
+import { site } from '@/lib/site';
 
 export const runtime = 'nodejs';
 export const dynamic = 'force-dynamic';
@@ -28,10 +29,22 @@ export async function POST(req: Request) {
     const result = await runAudit(v.website);
     const id = await save('audit', {
       businessName: v.businessName, website: result.finalUrl, industry: v.industry, market: v.market,
-      email: v.email || null, reviewRequested: !!v.reviewConsent, locale: v.locale || 'en',
+      email: v.email, reviewRequested: !!v.reviewConsent, locale: v.locale || 'en',
       summary: result.checks.map((c) => `${c.id}:${c.status}`).join(','),
     }, ipHash(ip), v.reviewConsent ? 'review-requested' : 'self-serve');
-    if (v.reviewConsent) await notifyLead(`Audit review requested — ${v.businessName}`, { business: v.businessName, website: result.finalUrl, industry: v.industry, market: v.market, email: v.email, ref: id });
+    const issues = result.checks.filter((c) => c.status === 'fail' || c.status === 'warn');
+    await notifyLead(`${v.reviewConsent ? 'Audit review requested' : 'New audit lead'} — ${v.businessName}`, { business: v.businessName, website: result.finalUrl, industry: v.industry, market: v.market, email: v.email, reviewRequested: v.reviewConsent ? 'yes' : 'no', issues: issues.map((c) => c.label).join('; '), ref: id }, v.email);
+    const fr = v.locale === 'fr';
+    await confirmToVisitor(v.email, fr ? `Vos résultats d’audit de visibilité — ${host}` : `Your visibility audit results — ${host}`, [
+      fr ? `Résultats de l’audit automatisé pour ${result.finalUrl} :` : `Automated audit results for ${result.finalUrl}:`,
+      '',
+      ...result.checks.map((c) => `[${c.status.toUpperCase()}] ${c.label}: ${c.detail}`),
+      '',
+      fr ? 'Pour passer ces résultats en revue avec un stratège, répondez simplement à ce courriel.' : `To review these results with a strategist, book a free 30-minute call: ${site.url}/book?source=audit&ref=${id}`,
+      '',
+      `${fr ? 'Référence' : 'Reference'}: ${id}`,
+      site.name,
+    ].join('\n'));
     return json({ id, result });
   } catch (e) {
     if (e instanceof AuditError) return json({ error: e.message, code: e.code }, 422);

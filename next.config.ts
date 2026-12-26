@@ -1,6 +1,8 @@
 import type { NextConfig } from 'next';
 
 const indexable = process.env.SITE_INDEXABLE === 'true';
+// Only the configured scheduler (PUBLIC_BOOKING_URL, e.g. Cal.com) may be framed, on /book.
+const bookingOrigin = (() => { try { const u = new URL(process.env.PUBLIC_BOOKING_URL || ''); return u.protocol === 'https:' ? u.origin : ''; } catch { return ''; } })();
 
 const security = [
   { key: 'X-Content-Type-Options', value: 'nosniff' },
@@ -18,6 +20,7 @@ const security = [
       "font-src 'self'",
       "connect-src 'self'",
       "media-src 'self'",
+      bookingOrigin ? `frame-src ${bookingOrigin}` : "frame-src 'none'",
       "frame-ancestors 'none'",
       "base-uri 'self'",
       "form-action 'self'",

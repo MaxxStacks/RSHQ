@@ -208,7 +208,7 @@ export const homeFr: HomeCopy = {
     title: 'Le bon forfait pour votre entreprise.',
     body: 'Quatre programmes à la portée clairement définie. Chaque mandat commence par une phase de découverte, et le prix est confirmé dans une proposition écrite adaptée à votre marché et à votre nombre d’établissements.',
     priceNote: 'Adapté à votre marché',
-    from: 'À partir de', perMonth: '/mois', provisional: 'Prix provisoires, sous réserve de confirmation',
+    from: 'À partir de', perMonth: '/mois', setup: 'de mise en place unique', noSetup: 'Aucuns frais de mise en place', provisional: 'Prix provisoires, sous réserve de confirmation',
     includes: 'Inclus', notIncluded: 'Non inclus', popular: 'Le plus choisi', cta: 'Demander une proposition', compare: 'Comparer les forfaits en détail',
   },
   insights: { eyebrow: 'Centre d’intelligence', title: 'Analyses et ressources d’experts.', body: 'Des guides pratiques rédigés par nos stratèges. Pas de remplissage, pas de statistiques inventées.', all: 'Toutes les analyses', read: 'Lire' },
