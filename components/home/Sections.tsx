@@ -19,6 +19,12 @@ function Head({ eyebrow, title, body, center = false, id }: { eyebrow: string; t
   );
 }
 
+// Short card titles so all six homepage industry cards stay on one line.
+const CARD_NAME: Record<'en' | 'fr', Record<string, string>> = {
+  en: { 'rv-dealerships': 'RV Dealerships', automotive: 'Auto Dealers', 'home-services': 'Home Services', healthcare: 'Healthcare', legal: 'Legal Services', manufacturing: 'Manufacturing' },
+  fr: { 'rv-dealerships': 'Concessions VR', automotive: 'Automobile', 'home-services': 'Résidentiel', healthcare: 'Santé', legal: 'Juridique', manufacturing: 'Manufacturier' },
+};
+
 function Points({ items }: { items: string[] }) {
   return <ul className="checklist">{items.map((p) => <li key={p}>{p}</li>)}</ul>;
 }
@@ -151,7 +157,7 @@ export function HomeSections({ c, auditLabels, locale }: { c: HomeCopy; auditLab
                   <div className="figure-frame" style={{ aspectRatio: '16/8', border: 0 }}><Media id={ind.media} alt="" sizes="(max-width: 900px) 100vw, 33vw" /></div>
                   <div style={{ padding: 24, display: 'grid', gap: 10 }}>
                     <Icon className="card-icon" />
-                    <h3>{ind.name}</h3>
+                    <h3>{CARD_NAME[locale][ind.slug] ?? ind.name}</h3>
                     <p>{ind.challenges[0].title}: {ind.challenges[0].body.split('. ')[0]}.</p>
                     <span className="card-more">{locale === 'fr' ? 'Voir la solution' : 'See the approach'} <I.Arrow /></span>
                   </div>
