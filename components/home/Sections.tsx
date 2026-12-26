@@ -182,14 +182,14 @@ export function HomeSections({ c, auditLabels, locale }: { c: HomeCopy; auditLab
           <Head eyebrow={c.plans.eyebrow} title={c.plans.title} body={c.plans.body} id="plans-t" />
           <div className="grid-4">
             {plans.map((p) => (
-              <article key={p.id} className={`card reveal${p.highlight ? ' panel--accent' : ''}`} style={p.highlight ? { borderColor: 'rgba(240, 0, 14,.55)', background: 'rgba(40,14,18,.6)' } : undefined} aria-labelledby={`plan-${p.id}`}>
+              <article key={p.id} className="card reveal" aria-labelledby={`plan-${p.id}`}>
                 <h3 id={`plan-${p.id}`}>{p.name}</h3>
                 {site.showPlanPrices ? <p style={{ font: '800 26px/1.1 var(--font-display)', color: '#fff', margin: '4px 0' }}>{c.plans.from} ${p.monthly.toLocaleString('en-CA')}<span className="small muted">{c.plans.perMonth}</span></p> : <p className="eyebrow" style={{ color: 'var(--titanium)', margin: '2px 0 4px' }}>{p.cadence} · {c.plans.priceNote}</p>}
                 {site.showPlanPrices && <span className="small muted">{p.setup ? `+ $${p.setup.toLocaleString('en-CA')} ${c.plans.setup}` : c.plans.noSetup}</span>}
                 <p>{p.for}</p>
                 <ul className="checklist small" style={{ margin: '8px 0 6px' }}>{p.includes.slice(0, 4).map((x) => <li key={x}>{x}</li>)}</ul>
                 <Link href={`/plans#${p.id}`} className="btn btn-text btn-sm" style={{ alignSelf: 'flex-start', minHeight: 32, marginBottom: 10 }}><span className="u">{locale === 'fr' ? 'En savoir plus' : 'Learn more'}</span></Link>
-                <Link href={locale === 'fr' ? `${L('/contact')}?topic=plans&plan=${p.id}` : `/book?plan=${p.id}`} className={`btn ${p.highlight ? 'btn-primary' : 'btn-outline'} btn-sm`} style={{ marginTop: 'auto' }}>{c.plans.cta} <I.Arrow /></Link>
+                <Link href={locale === 'fr' ? `${L('/contact')}?topic=plans&plan=${p.id}` : `/book?plan=${p.id}`} className="btn btn-outline btn-sm" style={{ marginTop: 'auto' }}>{c.plans.cta} <I.Arrow /></Link>
               </article>
             ))}
           </div>

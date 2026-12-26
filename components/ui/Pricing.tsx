@@ -4,7 +4,6 @@ import Link from 'next/link';
 import { Arrow } from '@/components/icons';
 import { money, unitLabel, PRICING_NOTE, type ServicePricing, type Tier } from '@/content/pricing';
 
-const HL = { borderColor: 'rgba(240, 0, 14,.55)', background: 'rgba(40,14,18,.6)' };
 
 function bookHref(slug: string, tier: string, addons: string[] = []) {
   const q = new URLSearchParams({ service: slug, tier });
@@ -54,7 +53,7 @@ export function ServicePricingSection({ p, serviceName, short }: { p: ServicePri
           </div>
           <div className="grid-3">
             {p.tiers.map((t) => (
-              <article key={t.id} className="card" style={t.featured ? HL : undefined} aria-labelledby={`tier-${t.id}`}>
+              <article key={t.id} className="card" aria-labelledby={`tier-${t.id}`}>
                 <h3 id={`tier-${t.id}`}>{t.name}</h3>
                 <p className="small muted" style={{ margin: 0 }}>{t.kind}</p>
                 <Price t={t} />
@@ -65,7 +64,7 @@ export function ServicePricingSection({ p, serviceName, short }: { p: ServicePri
                 <button type="button" className="btn btn-text btn-sm" style={{ alignSelf: 'flex-start', minHeight: 32 }} aria-expanded={more} aria-controls={p.tiers.map((x) => `tier-items-${x.id}`).join(' ')} onClick={() => setMore((m) => !m)}>
                   <span className="u">{more ? 'Show less' : 'Learn more'}</span>
                 </button>
-                <Link href={bookHref(p.slug, t.id)} className={`btn ${t.featured ? 'btn-primary' : 'btn-outline'} btn-sm`} style={{ marginTop: 'auto' }} onClick={() => selectable.some((s) => s.id === t.id) && setTierId(t.id)}>
+                <Link href={bookHref(p.slug, t.id)} className="btn btn-outline btn-sm" style={{ marginTop: 'auto' }} onClick={() => selectable.some((s) => s.id === t.id) && setTierId(t.id)}>
                   Book a call about {t.name} <Arrow />
                 </Link>
               </article>
@@ -133,7 +132,7 @@ export function PlanCards({ plans, show }: { plans: import('@/content/plans').Pl
   return (
     <div className="container grid-4">
       {plans.map((p) => (
-        <article key={p.id} id={p.id} className="card" style={p.highlight ? HL : undefined}>
+        <article key={p.id} id={p.id} className="card">
           <h2 className="h3">{p.name}</h2>
           {show ? (
             <div>
@@ -158,7 +157,7 @@ export function PlanCards({ plans, show }: { plans: import('@/content/plans').Pl
           <button type="button" className="btn btn-text btn-sm" style={{ alignSelf: 'flex-start', minHeight: 32 }} aria-expanded={more} aria-controls={plans.map((x) => `plan-items-${x.id}`).join(' ')} onClick={() => setMore((m) => !m)}>
             <span className="u">{more ? 'Show less' : 'Learn more'}</span>
           </button>
-          <Link href={`/book?plan=${p.id}`} className={`btn ${p.highlight ? 'btn-primary' : 'btn-outline'} btn-sm`} style={{ marginTop: 'auto' }}>Book a call about {p.name.replace('Visibility ', '')} <Arrow /></Link>
+          <Link href={`/book?plan=${p.id}`} className="btn btn-outline btn-sm" style={{ marginTop: 'auto' }}>Book a call about {p.name.replace('Visibility ', '')} <Arrow /></Link>
         </article>
       ))}
     </div>
