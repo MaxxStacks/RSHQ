@@ -217,7 +217,7 @@ export const homeEn = {
     title: 'Let’s get your business discovered.',
     body: 'Start with the free visibility audit, or speak with a strategist about your market, your competitors and where you want to be visible.',
     primary: 'Request a Visibility Audit', secondary: 'Schedule a Strategy Conversation',
-    options: [{ t: 'Free audit', b: 'Automated checks in under a minute' }, { t: 'Strategy conversation', b: 'A strategist replies by email' }, { t: 'Ask Rank Sniper AI', b: 'Answers from our published material' }],
+    options: [{ t: 'Free audit', b: 'Automated checks in under a minute' }, { t: 'Strategy conversation', b: 'A strategist replies by email' }, { t: 'Ask the Site Guide', b: 'Answers from our published material' }],
   },
 };
 

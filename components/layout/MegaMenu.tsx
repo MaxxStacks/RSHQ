@@ -1,16 +1,16 @@
 'use client';
 import { usePathname } from 'next/navigation';
-import { frenchRoutes } from '@/lib/i18n';
 import { ui } from '@/content/ui';
 import './nav.css';
 import {sceneFor} from './sceneFor';
-import Link from 'next/link';
+import Link from '@/components/ui/LocaleLink';
 import { useCallback, useRef, useState } from 'react';
 import { Logo } from '@/components/brand/Logo';
 import { Arrow, ChevronRight, Close, Search, User, Globe } from '@/components/icons';
 import { useGlobalUI } from '@/components/ui/GlobalUI';
 import { useDialog } from '@/components/ui/useDialog';
 import { serviceGroups, solutionLinks, industryLinks, resourceLinks, companyLinks, type NavGroup } from '@/content/nav';
+import { navL } from '@/content/i18n';
 
 export const CATS = ['Services', 'Solutions', 'Industries', 'Resources', 'About'] as const;
 type Cat = (typeof CATS)[number];
@@ -94,8 +94,10 @@ const frHeadings: Record<Cat,string[]> = {
   Resources: ['Apprendre','Outils','Parcourir'],
   About: ['Entreprise','Engagements','Méthode'],
 };
+const frNav = navL('fr');
+const frNavLabels: Record<string,string> = Object.fromEntries([...frNav.serviceGroups.flatMap((g) => g.links), ...frNav.industryLinks, ...frNav.solutionLinks, ...frNav.resourceLinks, ...frNav.companyLinks, ...frNav.legalLinks].map((l) => [l.href, l.label]));
 export function navLabel(href:string, fallback:string) {
-  return frLabels[href] || fallback;
+  return frLabels[href] || frNavLabels[href] || fallback;
 }
 const featured = {
   Services: {href:'/services/geo', label:'Get cited in AI answers', fr:'Apparaissez dans les réponses de l’IA'},
@@ -107,7 +109,7 @@ const featured = {
 export function Directory({cat,fr,close,dropdown=false}:{cat:Cat;fr:boolean;close:()=>void;dropdown?:boolean}) {
  const {open}=useGlobalUI()
  const t=ui[fr?'fr':'en']
- const L=(path:string)=>fr && frenchRoutes.has(path.split('#')[0])?'/fr'+path:path
+ const L=(path:string)=>fr?'/fr'+path:path
  const [item,setItem]=useState<{href:string;label:string}|null>(null)
  const preview=(link:{href:string;label:string})=>setItem(link.href==='#search'?null:link)
  const feature=item??featured[cat]
@@ -172,7 +174,7 @@ export function MegaMenu(_props: { menuImage: React.ReactNode }) {
         <div style={{ display: 'flex', gap: 12, alignItems: 'center' }}>
           <button className="icon-btn" onClick={() => open('search')} aria-label={t.search}><Search /></button>
           <Link href={fr?'/fr/visibility-audit':'/visibility-audit'} className="btn btn-outline btn-sm header-cta header-cta--audit" onClick={close}>{t.auditCta}</Link>
-          <Link href={fr?'/fr/contact':'/book'} className="btn btn-primary btn-sm header-cta" onClick={close}>{t.bookCta} <Arrow /></Link>
+          <Link href={fr?'/fr/book':'/book'} className="btn btn-primary btn-sm header-cta" onClick={close}>{t.bookCta} <Arrow /></Link>
           <button className="icon-btn" onClick={doClose} aria-label={t.closeMenu}><Close /></button>
         </div>
       </div>
@@ -190,7 +192,7 @@ export function MegaMenu(_props: { menuImage: React.ReactNode }) {
       </div>
       <div className="mega-foot">
         <div style={{ display: 'flex', gap: 28, flexWrap: 'wrap' }}>
-          <Link href="/client-access" onClick={close} style={{ display: 'flex', gap: 8, alignItems: 'center' }}><User width={16} height={16} /> {t.clientAccess}</Link>
+          <Link href={fr?'/fr/client-access':'/client-access'} onClick={close} style={{ display: 'flex', gap: 8, alignItems: 'center' }}><User width={16} height={16} /> {t.clientAccess}</Link>
           <Link href={fr?'/fr/contact':'/contact'} onClick={close}>Contact</Link>
           <span style={{ display: 'flex', gap: 8, alignItems: 'center' }}><Globe width={16} height={16} /> <a href="/" lang="en">English</a> · <a href="/fr" lang="fr">Français</a></span>
         </div>

@@ -209,7 +209,7 @@ export const homeFr: HomeCopy = {
     body: 'Quatre programmes à la portée clairement définie. Chaque mandat commence par une phase de découverte, et le prix est confirmé dans une proposition écrite adaptée à votre marché et à votre nombre d’établissements.',
     priceNote: 'Adapté à votre marché',
     from: 'À partir de', perMonth: '/mois', setup: 'de mise en place unique', noSetup: 'Aucuns frais de mise en place', provisional: 'Prix provisoires, sous réserve de confirmation',
-    includes: 'Inclus', notIncluded: 'Non inclus', popular: 'Le plus choisi', cta: 'Demander une proposition', compare: 'Comparer les forfaits en détail',
+    includes: 'Inclus', notIncluded: 'Non inclus', popular: 'Le plus choisi', cta: 'Réserver un appel sur ce forfait', compare: 'Comparer les forfaits en détail',
   },
   insights: { eyebrow: 'Centre d’intelligence', title: 'Analyses et ressources d’experts.', body: 'Des guides pratiques rédigés par nos stratèges. Pas de remplissage, pas de statistiques inventées.', all: 'Toutes les analyses', read: 'Lire' },
   faq: { eyebrow: 'FAQ', title: 'Des réponses franches à vos questions.' },
@@ -218,7 +218,7 @@ export const homeFr: HomeCopy = {
     title: 'Faisons découvrir votre entreprise.',
     body: 'Commencez par l’audit de visibilité gratuit, ou discutez avec un stratège de votre marché, de vos concurrents et des endroits où vous voulez être visible.',
     primary: 'Demander un audit de visibilité', secondary: 'Planifier un échange stratégique',
-    options: [{ t: 'Audit gratuit', b: 'Des vérifications automatisées en moins d’une minute' }, { t: 'Échange stratégique', b: 'Un stratège vous répond par courriel' }, { t: 'Demandez à Rank Sniper AI', b: 'Des réponses tirées de notre contenu publié' }],
+    options: [{ t: 'Audit gratuit', b: 'Des vérifications automatisées en moins d’une minute' }, { t: 'Échange stratégique', b: 'Un stratège vous répond par courriel' }, { t: 'Demandez au guide du site', b: 'Des réponses tirées de notre contenu publié' }],
   },
 };
 

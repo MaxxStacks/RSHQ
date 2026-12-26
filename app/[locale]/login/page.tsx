@@ -1,1 +1,2 @@
-import {redirect} from 'next/navigation';export default function Login(){redirect('/client-access')}
+import { redirect } from 'next/navigation';
+export default async function Login({ params }: { params: Promise<{ locale: string }> }) { const { locale } = await params; redirect(locale === 'fr' ? '/fr/client-access' : '/client-access'); }

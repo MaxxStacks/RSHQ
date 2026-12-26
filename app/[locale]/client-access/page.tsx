@@ -1,23 +1,56 @@
+import type { Metadata } from "next";
+import { notFound, redirect } from "next/navigation";
 import { pageMeta } from "@/lib/seo";
-import { redirect } from "next/navigation";
+import { isLocale } from "@/lib/i18n";
 import { user } from "@/lib/portal";
+import Link from "@/components/ui/LocaleLink";
 import { Arrow, Check, IcoShield } from "@/components/icons";
 import "../dashboard/portal.css";
-export const metadata = {
-  ...pageMeta({
-    title: "Client login",
-    description:
-      "Sign in to review visibility reports, approve deliverables and message your strategist.",
-    path: "/client-access",
-  }),
-  robots: { index: false, follow: false },
+
+const T = {
+  en: {
+    metaTitle: "Client login", metaDesc: "Sign in to review visibility reports, approve deliverables and message your strategist.",
+    eyebrow: "Client portal", title: "Your visibility workspace.", lede: "One secure place for your plan, deliverables and reporting, shared with your strategist.",
+    list: ["Monthly reports with every figure sourced and dated", "Review and approve deliverables before they go live", "Request work and follow each order to completion", "Message your strategist and keep the history in one place"],
+    hOwner: "Set up your admin account", hActivate: "Set your password", hReset: "Recover access", hSignIn: "Sign in",
+    subOwner: "Use the owner code from your hosting settings to create the first admin account.", subActivate: "Enter the code your strategist sent you, then choose a password.",
+    subReset: "We verify your identity before any password is changed.", subSignIn: "Use the email address your strategist invited.",
+    resetBody: "Ask your strategist for a one-time reset code. Once your identity is verified, you can set a new password with your account email.",
+    help: "Request help", haveCode: "I have a reset code →", email: "Email address", ownerCode: "Railway owner code", inviteCode: "Invitation or reset code",
+    newPw: "New password · 12 characters minimum", pw: "Password", err: "Unable to sign in. Check your details or request a new code.", forgot: "Forgot password?",
+    setPw: "Set password and sign in", signIn: "Sign in", back: "← Back to sign in", first: "First visit?", activateLink: "Activate your account", notClient: "Not a client yet?", book: "Book a strategy call",
+    preview: "Preview a sample dashboard →", note: "We will never ask for your password by email or phone.",
+  },
+  fr: {
+    metaTitle: "Connexion client", metaDesc: "Connectez-vous pour consulter vos rapports de visibilité, approuver les livrables et écrire à votre stratège.",
+    eyebrow: "Portail client", title: "Votre espace de visibilité.", lede: "Un seul endroit sécurisé pour votre plan, vos livrables et vos rapports, partagé avec votre stratège.",
+    list: ["Des rapports mensuels dont chaque chiffre est sourcé et daté", "Examinez et approuvez les livrables avant leur mise en ligne", "Demandez du travail et suivez chaque commande jusqu’à sa livraison", "Écrivez à votre stratège et gardez tout l’historique au même endroit"],
+    hOwner: "Configurer votre compte administrateur", hActivate: "Définir votre mot de passe", hReset: "Récupérer l’accès", hSignIn: "Connexion",
+    subOwner: "Utilisez le code propriétaire de vos paramètres d’hébergement pour créer le premier compte administrateur.", subActivate: "Entrez le code que votre stratège vous a envoyé, puis choisissez un mot de passe.",
+    subReset: "Nous vérifions votre identité avant toute modification de mot de passe.", subSignIn: "Utilisez l’adresse courriel à laquelle votre stratège a envoyé l’invitation.",
+    resetBody: "Demandez un code de réinitialisation à usage unique à votre stratège. Une fois votre identité vérifiée, vous pourrez définir un nouveau mot de passe avec le courriel de votre compte.",
+    help: "Demander de l’aide", haveCode: "J’ai un code de réinitialisation →", email: "Adresse courriel", ownerCode: "Code propriétaire Railway", inviteCode: "Code d’invitation ou de réinitialisation",
+    newPw: "Nouveau mot de passe · 12 caractères minimum", pw: "Mot de passe", err: "Connexion impossible. Vérifiez vos renseignements ou demandez un nouveau code.", forgot: "Mot de passe oublié?",
+    setPw: "Définir le mot de passe et se connecter", signIn: "Se connecter", back: "← Retour à la connexion", first: "Première visite?", activateLink: "Activez votre compte", notClient: "Pas encore client?", book: "Réserver un appel stratégique",
+    preview: "Aperçu d’un tableau de bord exemple →", note: "Nous ne vous demanderons jamais votre mot de passe par courriel ou par téléphone.",
+  },
 };
+
+export async function generateMetadata({ params }: { params: Promise<{ locale: string }> }): Promise<Metadata> {
+  const { locale } = await params; const t = T[locale === "fr" ? "fr" : "en"];
+  return { ...pageMeta({ title: t.metaTitle, description: t.metaDesc, path: "/client-access", locale: locale === "fr" ? "fr" : "en" }), robots: { index: false, follow: false } };
+}
+
 export default async function Login({
+  params,
   searchParams,
 }: {
+  params: Promise<{ locale: string }>;
   searchParams: Promise<{ mode?: string; error?: string }>;
 }) {
-  if (await user()) redirect("/dashboard");
+  const { locale } = await params; if (!isLocale(locale)) notFound(); const fr = locale === "fr";
+  const t = T[locale];
+  if (await user()) redirect(fr ? "/fr/dashboard" : "/dashboard");
   const { mode, error } = await searchParams;
   const owner = mode === "owner",
     activate = mode === "activate",
@@ -26,126 +59,77 @@ export default async function Login({
     <section className="portal gate">
       <div className="container gate-grid">
         <div className="gate-art">
-          <p className="eyebrow eyebrow--red">Client portal</p>
-          <h1>Your visibility workspace.</h1>
-          <p>
-            One secure place for your plan, deliverables and reporting, shared
-            with your strategist.
-          </p>
+          <p className="eyebrow eyebrow--red">{t.eyebrow}</p>
+          <h1>{t.title}</h1>
+          <p>{t.lede}</p>
           <ul className="gate-list">
-            <li><Check width={18} height={18} /> Monthly reports with every figure sourced and dated</li>
-            <li><Check width={18} height={18} /> Review and approve deliverables before they go live</li>
-            <li><Check width={18} height={18} /> Request work and follow each order to completion</li>
-            <li><Check width={18} height={18} /> Message your strategist and keep the history in one place</li>
+            {t.list.map((x) => <li key={x}><Check width={18} height={18} /> {x}</li>)}
           </ul>
           <div className="gate-figure" aria-hidden="true" />
         </div>
         <div className="gate-form">
-          <h2>
-            {owner
-              ? "Set up your admin account"
-              : activate
-                ? "Set your password"
-                : reset
-                  ? "Recover access"
-                  : "Sign in"}
-          </h2>
-          <p className="gate-sub">
-            {owner
-              ? "Use the owner code from your hosting settings to create the first admin account."
-              : activate
-                ? "Enter the code your strategist sent you, then choose a password."
-                : reset
-                  ? "We verify your identity before any password is changed."
-                  : "Use the email address your strategist invited."}
-          </p>
+          <h2>{owner ? t.hOwner : activate ? t.hActivate : reset ? t.hReset : t.hSignIn}</h2>
+          <p className="gate-sub">{owner ? t.subOwner : activate ? t.subActivate : reset ? t.subReset : t.subSignIn}</p>
           {reset ? (
             <>
-              <p>
-                Ask your strategist for a one-time reset code. Once your
-                identity is verified, you can set a new password with your
-                account email.
-              </p>
-              <a href="/contact?topic=access" className="btn btn-primary">
-                Request help <Arrow />
-              </a>
-              <a href="?mode=activate">I have a reset code →</a>
+              <p>{t.resetBody}</p>
+              <Link href="/contact?topic=access" className="btn btn-primary">
+                {t.help} <Arrow />
+              </Link>
+              <a href="?mode=activate">{t.haveCode}</a>
             </>
           ) : (
             <form method="post" action="/api/portal">
-              <input
-                type="hidden"
-                name="action"
-                value={owner ? "owner" : activate ? "activate" : "login"}
-              />
+              <input type="hidden" name="action" value={owner ? "owner" : activate ? "activate" : "login"} />
               <label>
-                Email address
-                <input
-                  type="email"
-                  name="email"
-                  autoComplete="username"
-                  required
-                />
+                {t.email}
+                <input type="email" name="email" autoComplete="username" required />
               </label>
               {(owner || activate) && (
                 <label>
-                  {owner ? "Railway owner code" : "Invitation or reset code"}
-                  <input
-                    name="code"
-                    type="password"
-                    autoComplete="one-time-code"
-                    required
-                  />
+                  {owner ? t.ownerCode : t.inviteCode}
+                  <input name="code" type="password" autoComplete="one-time-code" required />
                 </label>
               )}
               <label>
-                {owner || activate
-                  ? "New password · 12 characters minimum"
-                  : "Password"}
+                {owner || activate ? t.newPw : t.pw}
                 <input
                   type="password"
                   required
                   minLength={12}
                   maxLength={200}
                   name="password"
-                  autoComplete={
-                    owner || activate ? "new-password" : "current-password"
-                  }
+                  autoComplete={owner || activate ? "new-password" : "current-password"}
                 />
               </label>
-              {error && (
-                <p role="alert">
-                  Unable to sign in. Check your details or request a new code.
-                </p>
-              )}
+              {error && <p role="alert">{t.err}</p>}
               {!activate && !owner && (
-                <a href="?mode=reset" className="gate-forgot">Forgot password?</a>
+                <a href="?mode=reset" className="gate-forgot">{t.forgot}</a>
               )}
               <button className="btn btn-primary">
-                {activate || owner ? "Set password and sign in" : "Sign in"}{" "}
+                {activate || owner ? t.setPw : t.signIn}{" "}
                 <Arrow />
               </button>
             </form>
           )}
           <div className="gate-foot">
             {activate || owner || reset ? (
-              <a href="/client-access">← Back to sign in</a>
+              <Link href="/client-access">{t.back}</Link>
             ) : (
               <>
                 <p>
-                  First visit? <a href="?mode=activate">Activate your account</a>
+                  {t.first} <a href="?mode=activate">{t.activateLink}</a>
                 </p>
                 <p>
-                  Not a client yet? <a href="/book">Book a strategy call</a>
+                  {t.notClient} <Link href="/book">{t.book}</Link>
                 </p>
-                <a className="preview-link" href="/client-access/preview">
-                  Preview a sample dashboard →
-                </a>
+                <Link className="preview-link" href="/client-access/preview">
+                  {t.preview}
+                </Link>
               </>
             )}
             <p className="gate-note">
-              <IcoShield width={16} height={16} /> We will never ask for your
-              password by email or phone.
+              <IcoShield width={16} height={16} /> {t.note}
             </p>
           </div>
         </div>

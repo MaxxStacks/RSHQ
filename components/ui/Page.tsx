@@ -1,5 +1,5 @@
 import '@/app/interior.css';
-import Link from 'next/link';
+import Link from '@/components/ui/LocaleLink';
 import { notFound } from 'next/navigation';
 import { Arrow } from '@/components/icons';
 import { Media } from '@/components/ui/Media';
@@ -45,10 +45,12 @@ export function PageHero({ eyebrow, title, lede, media, crumbs, children, short 
   );
 }
 
-export function CtaBand({ title = 'See where your business stands today.', body = 'Run the free visibility audit for an immediate, factual check of your homepage, or talk to a strategist about your market.', locale = 'en' }: { title?: string; body?: string; locale?: Locale }) {
+export function CtaBand({ title, body, locale = 'en' }: { title?: string; body?: string; locale?: Locale }) {
+  title ??= locale === 'fr' ? 'Voyez où se situe votre entreprise aujourd’hui.' : 'See where your business stands today.';
+  body ??= locale === 'fr' ? 'Lancez l’audit de visibilité gratuit pour une vérification factuelle immédiate de votre page d’accueil, ou parlez de votre marché avec un stratège.' : 'Run the free visibility audit for an immediate, factual check of your homepage, or talk to a strategist about your market.';
   const p = locale === 'fr' ? '/fr' : '';
   return (
-    <section className="section section--tight" aria-label="Next step" style={{ isolation: 'isolate' }}>
+    <section className="section section--tight" aria-label={locale === 'fr' ? 'Prochaine étape' : 'Next step'} style={{ isolation: 'isolate' }}>
       <div className="scene-bg" aria-hidden="true" style={{ opacity: 0.85 }}><Media id="CTA-01" mobileId="CTA-01-P" alt="" sizes="100vw" /></div>
       <div className="container">
         <div style={{ maxWidth: 640 }}>
@@ -56,9 +58,7 @@ export function CtaBand({ title = 'See where your business stands today.', body 
           <p className="lede">{body}</p>
           <div style={{ display: 'flex', gap: 16, flexWrap: 'wrap', marginTop: 26 }}>
             <Link href={`${p}/visibility-audit`} className="btn btn-primary">{locale === 'fr' ? 'Demander un audit de visibilité' : 'Request a Visibility Audit'} <Arrow /></Link>
-            {locale === 'fr'
-              ? <Link href={`${p}/contact`} className="btn btn-outline">Parler à un stratège</Link>
-              : <Link href="/book" className="btn btn-outline">Book a strategy call</Link>}
+            <Link href={`${p}/book`} className="btn btn-outline">{locale === 'fr' ? 'Réserver un appel stratégique' : 'Book a strategy call'}</Link>
           </div>
         </div>
       </div>

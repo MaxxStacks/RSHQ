@@ -1,6 +1,6 @@
 'use client';
 import { useId, useState } from 'react';
-import Link from 'next/link';
+import Link from '@/components/ui/LocaleLink';
 import { Arrow, Check, Alert, Info, Close } from '@/components/icons';
 import { formValues, useSubmit } from '@/components/ui/useSubmit';
 import { INDUSTRY_OPTIONS } from '@/lib/schemas';
@@ -20,6 +20,14 @@ export const auditLabelsEn: AuditLabels = {
   submit: 'Get My Free Visibility Audit', submitting: 'Checking your homepage…', privacy: 'We fetch only the public URL you submit. See our privacy notice.',
   results: { title: 'Automated audit results', scope: 'What was checked', pass: 'Pass', warn: 'Review', fail: 'Issue', info: 'Info', again: 'Audit another site', reviewSent: 'Your review request has been recorded. A strategist will follow up by email.' },
 };
+
+const ERR_FR: Record<string, string> = {
+  'Enter your business name': 'Entrez le nom de votre entreprise', 'Enter your website address': 'Entrez l’adresse de votre site Web', 'Choose an industry': 'Choisissez un secteur d’activité',
+  'Enter your city or market': 'Entrez votre ville ou votre marché', 'Enter a valid email so we can send your results': 'Entrez un courriel valide pour que nous puissions vous envoyer vos résultats',
+  'Please correct the highlighted fields.': 'Veuillez corriger les champs en surbrillance.', 'Too many requests. Please try again later.': 'Trop de demandes. Veuillez réessayer plus tard.',
+  'Something went wrong.': 'Une erreur est survenue.', 'Network error. Please check your connection and try again.': 'Erreur réseau. Vérifiez votre connexion et réessayez.',
+};
+const frErr = (m?: string) => (m ? ERR_FR[m] ?? m : m);
 
 const ICON = { pass: Check, warn: Alert, fail: Close, info: Info };
 const COLOR = { pass: 'var(--ok)', warn: 'var(--warn)', fail: '#ff3640', info: 'var(--titanium)' };
@@ -60,14 +68,12 @@ export function AuditForm({ labels = auditLabelsEn, locale = 'en', compact = fal
         ))}
         <p className="small notice"><strong>{labels.results.scope}:</strong> {r.scope}</p>
         {review && <p className="form-status form-status--ok" role="status">{labels.results.reviewSent}</p>}
-        {locale === 'fr'
-          ? (!review && <p className="small" style={{ marginTop: 14 }}><Link href="/fr/contact" style={{ color: 'var(--red-text)', fontWeight: 600 }}>Parler à un stratège de ces résultats →</Link></p>)
-          : <div style={{ display: 'flex', gap: 14, flexWrap: 'wrap', alignItems: 'center', marginTop: 18 }}><Link href={`/book?source=audit&ref=${data.id}`} className="btn btn-primary btn-sm">Review these results on a free call <Arrow /></Link><Link href="/plans" className="btn btn-outline btn-sm">See plans and pricing</Link></div>}
+        <div style={{ display: 'flex', gap: 14, flexWrap: 'wrap', alignItems: 'center', marginTop: 18 }}><Link href={`/book?source=audit&ref=${data.id}`} className="btn btn-primary btn-sm">{locale === 'fr' ? 'Analyser ces résultats lors d’un appel gratuit' : 'Review these results on a free call'} <Arrow /></Link><Link href="/plans" className="btn btn-outline btn-sm">{locale === 'fr' ? 'Voir les plans et les prix' : 'See plans and pricing'}</Link></div>
       </div>
     );
   }
 
-  const err = (k: string) => f[k] ? <span className="err" id={`${id}-${k}-e`}>{f[k]}</span> : null;
+  const err = (k: string) => f[k] ? <span className="err" id={`${id}-${k}-e`}>{locale === 'fr' ? frErr(f[k]) : f[k]}</span> : null;
   const inv = (k: string) => ({ 'aria-invalid': !!f[k], 'aria-describedby': f[k] ? `${id}-${k}-e` : undefined });
   return (
     <form className="panel panel--accent" noValidate onSubmit={(e) => { e.preventDefault(); const v = formValues(e.currentTarget); void submit({ ...v, reviewConsent: !!v.reviewConsent, locale }); }} aria-busy={state.status === 'sending'}>
@@ -83,11 +89,11 @@ export function AuditForm({ labels = auditLabelsEn, locale = 'en', compact = fal
         <div className="hp" aria-hidden="true"><label>Leave empty<input name="company_website" tabIndex={-1} autoComplete="off" /></label></div>
         <div className="full" style={{ display: 'flex', flexWrap: 'wrap', gap: 16, alignItems: 'center', justifyContent: 'space-between' }}>
           <button className="btn btn-primary" type="submit" disabled={state.status === 'sending'} style={{ minWidth: 280 }}>{state.status === 'sending' ? labels.submitting : labels.submit} <Arrow /></button>
-          <span className="small muted"><Link href={locale === 'fr' ? '/privacy' : '/privacy'} style={{ textDecoration: 'underline' }}>{labels.privacy}</Link></span>
+          <span className="small muted"><Link href="/privacy" style={{ textDecoration: 'underline' }}>{labels.privacy}</Link></span>
         </div>
       </div>
-      {state.status === 'error' && <p className="form-status form-status--err" role="alert">{state.message}</p>}
-      {state.status === 'sending' && <p className="small muted" role="status" style={{ marginTop: 14 }}>Fetching the homepage, robots.txt and sitemap. This usually takes a few seconds.</p>}
+      {state.status === 'error' && <p className="form-status form-status--err" role="alert">{locale === 'fr' ? frErr(state.message) : state.message}</p>}
+      {state.status === 'sending' && <p className="small muted" role="status" style={{ marginTop: 14 }}>{locale === 'fr' ? 'Récupération de la page d’accueil, du fichier robots.txt et du plan du site. Cela prend habituellement quelques secondes.' : 'Fetching the homepage, robots.txt and sitemap. This usually takes a few seconds.'}</p>}
     </form>
   );
 }

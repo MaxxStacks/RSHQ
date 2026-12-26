@@ -13,13 +13,17 @@ import {
   publish,
 } from "@/lib/portal";
 
-function go(path: string) {
+function goTo(path: string) {
   return new Response(null, {
     status: 303,
     headers: { Location: path, "Cache-Control": "no-store" },
   });
 }
 export async function POST(req: Request) {
+  // Keep French visitors in French: redirects follow the language of the page that posted.
+  let fr = false;
+  try { fr = /^\/fr(\/|$)/.test(new URL(req.headers.get('referer') || '').pathname); } catch { /* no referer */ }
+  const go = (path: string) => goTo(fr && path.startsWith('/') ? `/fr${path}` : path);
   if (!sameOrigin(req)) return json({}, 403);
   const api = req.headers.get("authorization");
   if (api) {

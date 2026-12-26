@@ -1,5 +1,5 @@
 'use client';
-import Link from 'next/link';
+import Link from '@/components/ui/LocaleLink';
 import { useEffect, useRef, useState, type ReactNode } from 'react';
 import { usePathname } from 'next/navigation';
 import { Arrow, Close, Collapse, Expand, Minus, Send, Spark, User } from '@/components/icons';
@@ -10,6 +10,13 @@ type Msg = { role: 'user' | 'assistant'; content: string; links?: { label: strin
 type Mode = 'unknown' | 'local' | 'live';
 
 function starters(path: string): string[] {
+  if (/^\/fr(\/|$)/.test(path)) {
+    const q = path.slice(3) || '/';
+    if (q.startsWith('/services/geo') || q.startsWith('/services/aeo')) return ['Quelle différence entre le GEO et l’AEO?', 'Que livre concrètement le GEO?', 'Pouvez-vous garantir des recommandations de l’IA?', 'Quel forfait comprend le GEO?'];
+    if (q.startsWith('/services/local-seo') || q.startsWith('/industries')) return ['Comment fonctionne le SEO local dans mon secteur?', 'Pourquoi les citations sont-elles importantes?', 'Que vérifie l’audit?', 'Travaillez-vous en français?'];
+    if (q.startsWith('/plans')) return ['Comparer les forfaits Fondation et Croissance', 'Qu’est-ce qui n’est pas inclus dans les forfaits?', 'Comment présentez-vous les résultats?', 'À qui appartient le travail produit?'];
+    return ['Que vérifie l’audit de visibilité?', 'Comment apparaître dans Google Maps?', 'Quelle différence entre le GEO et l’AEO?', 'Que comprend chaque forfait?'];
+  }
   if (path.startsWith('/services/geo') || path.startsWith('/services/aeo')) return ['How do GEO and AEO differ?', 'What does GEO work actually deliver?', 'Can you guarantee AI recommendations?', 'Which plan includes GEO?'];
   if (path.startsWith('/services/local-seo') || path.startsWith('/industries')) return ['How does local SEO work for my industry?', 'Why do citations matter?', 'What will the audit check?', 'Do you work in French?'];
   if (path.startsWith('/plans')) return ['Compare the Foundation and Growth plans', 'What is not included in the plans?', 'How do you report results?', 'Who owns the work you produce?'];
@@ -42,6 +49,10 @@ export function Assistant() {
   const inputRef = useRef<HTMLInputElement>(null);
   const launcherRef = useRef<HTMLButtonElement>(null);
   const path = publicPath(usePathname());
+  const fr = /^\/fr(\/|$)/.test(path);
+  const t = fr
+    ? { err: 'Une erreur est survenue. Réessayez ou communiquez avec un stratège.', contact: 'Nous joindre', unreachable: 'Le guide n’a pas pu être joint. Vous pouvez parcourir nos services ou communiquer avec un stratège.', services: 'Services', open: 'Ouvrir le guide du site', name: 'Guide du site', tag: 'Trouvez ce qu’il vous faut', sub: 'Services, tarifs et prochaines étapes', label: 'Guide du site', shrink: 'Réduire le panneau', expand: 'Agrandir le panneau', min: 'Réduire le guide du site', close: 'Fermer et effacer la conversation', where: 'Où voulez-vous aller?', typing: 'Le guide répond', talk: 'Parler à un stratège', ask: 'Poser une question', ph: 'Cherchez ou demandez, p. ex. prix du SEO local', send: 'Envoyer', live: 'L’IA peut faire des erreurs. Évitez de partager des renseignements personnels.', local: 'Les réponses proviennent de nos pages publiées.', privacy: 'Confidentialité' }
+    : { err: 'Something went wrong. Please try again, or contact a strategist.', contact: 'Contact', unreachable: 'The assistant could not be reached. You can browse our services or contact a strategist.', services: 'Services', open: 'Open the site guide', name: 'Site Guide', tag: 'Find what you need', sub: 'Services, pricing and next steps', label: 'Site guide', shrink: 'Shrink panel', expand: 'Expand panel', min: 'Minimize the site guide', close: 'Close and clear conversation', where: 'Where would you like to go?', typing: 'Assistant is responding', talk: 'Talk to a strategist', ask: 'Ask a question', ph: 'Search or ask, e.g. local SEO pricing', send: 'Send', live: 'AI can make mistakes. Avoid sharing private details.', local: 'Answers come from our published pages.', privacy: 'Privacy' };
   const [compact, setCompact] = useState(true);
   useEffect(() => { const on = () => setCompact(window.scrollY < 320); on(); window.addEventListener('scroll', on, { passive: true }); return () => window.removeEventListener('scroll', on); }, []);
 
@@ -75,7 +86,7 @@ export function Assistant() {
       const ct = res.headers.get('content-type') || '';
       if (!res.ok) {
         const e = ct.includes('json') ? await res.json() : {};
-        setMsgs((m) => [...m, { role: 'assistant', content: e.error || 'Something went wrong. Please try again, or contact a strategist.', links: [{ label: 'Contact', href: '/contact' }] }]);
+        setMsgs((m) => [...m, { role: 'assistant', content: e.error || t.err, links: [{ label: t.contact, href: '/contact' }] }]);
       } else if (ct.includes('application/json')) {
         const d = await res.json();
         setMode('local');
@@ -92,36 +103,36 @@ export function Assistant() {
         }
       }
     } catch {
-      setMsgs((m) => [...m, { role: 'assistant', content: 'The assistant could not be reached. You can browse our services or contact a strategist.', links: [{ label: 'Services', href: '/services' }, { label: 'Contact', href: '/contact' }] }]);
+      setMsgs((m) => [...m, { role: 'assistant', content: t.unreachable, links: [{ label: t.services, href: '/services' }, { label: t.contact, href: '/contact' }] }]);
     } finally { setBusy(false); }
   }
 
   if (!open) {
     return (
-      <button ref={launcherRef} className={`ai-launcher${compact ? ' is-compact' : ''}`} onClick={() => setOpen(true)} aria-label="Open the site guide" aria-haspopup="dialog">
+      <button ref={launcherRef} className={`ai-launcher${compact ? ' is-compact' : ''}`} onClick={() => setOpen(true)} aria-label={t.open} aria-haspopup="dialog">
         <span className="ai-orb"><Spark /></span>
-        <span><b>Site Guide</b><small>Find what you need</small></span>
+        <span><b>{t.name}</b><small>{t.tag}</small></span>
       </button>
     );
   }
   return (
-    <section className={`ai-panel${expanded ? ' is-expanded' : ''}`} role="dialog" aria-label="Site guide" aria-modal="false">
+    <section className={`ai-panel${expanded ? ' is-expanded' : ''}`} role="dialog" aria-label={t.label} aria-modal="false">
       <div className="ai-head">
         <span className="ai-orb"><Spark /></span>
         <div>
-          <b>Site Guide</b>
-          <small>Services, pricing and next steps</small>
+          <b>{t.name}</b>
+          <small>{t.sub}</small>
         </div>
         <span className="spacer" />
-        <button className="icon-btn" onClick={() => setExpanded((v) => !v)} aria-label={expanded ? 'Shrink panel' : 'Expand panel'}>{expanded ? <Collapse /> : <Expand />}</button>
-        <button className="icon-btn" onClick={() => { setOpen(false); }} aria-label="Minimize the site guide"><Minus /></button>
-        <button className="icon-btn" onClick={() => { setMsgs([]); setOpen(false); }} aria-label="Close and clear conversation"><Close /></button>
+        <button className="icon-btn" onClick={() => setExpanded((v) => !v)} aria-label={expanded ? t.shrink : t.expand}>{expanded ? <Collapse /> : <Expand />}</button>
+        <button className="icon-btn" onClick={() => { setOpen(false); }} aria-label={t.min}><Minus /></button>
+        <button className="icon-btn" onClick={() => { setMsgs([]); setOpen(false); }} aria-label={t.close}><Close /></button>
       </div>
       <div className="ai-log" ref={logRef} aria-live="polite">
         {!msgs.length && (
           <>
             <div className="ai-scene" aria-hidden="true" />
-            <h2>Where would you like to go?</h2>
+            <h2>{t.where}</h2>
             <div className="ai-starters">{starters(path).map((s) => <button key={s} onClick={() => ask(s)}>{s}<Arrow width={16} height={16} /></button>)}</div>
           </>
         )}
@@ -131,19 +142,19 @@ export function Assistant() {
             {!!m.links?.length && <div className="ai-links">{m.links.map((l) => <Link key={l.href + l.label} href={l.href} onClick={() => setOpen(false)}>{l.label}<Arrow width={15} height={15} /></Link>)}</div>}
           </div>
         ))}
-        {busy && msgs[msgs.length - 1]?.role === 'user' && <div className="ai-msg" aria-label="Assistant is responding"><span className="ai-typing"><i /><i /><i /></span></div>}
+        {busy && msgs[msgs.length - 1]?.role === 'user' && <div className="ai-msg" aria-label={t.typing}><span className="ai-typing"><i /><i /><i /></span></div>}
         {msgs.length > 0 && !busy && (
-          <Link href="/contact" onClick={() => setOpen(false)} className="btn btn-outline btn-sm" style={{ alignSelf: 'flex-start', gap: 8 }}><User width={15} height={15} /> Talk to a strategist</Link>
+          <Link href="/contact" onClick={() => setOpen(false)} className="btn btn-outline btn-sm" style={{ alignSelf: 'flex-start', gap: 8 }}><User width={15} height={15} /> {t.talk}</Link>
         )}
       </div>
       <form className="ai-form" onSubmit={(e) => { e.preventDefault(); void ask(input); }}>
-        <label className="sr-only" htmlFor="ai-input">Ask a question</label>
-        <input id="ai-input" ref={inputRef} value={input} onChange={(e) => setInput(e.target.value)} placeholder="Search or ask, e.g. local SEO pricing" maxLength={1500} autoComplete="off" />
-        <button type="submit" disabled={busy || !input.trim()} aria-label="Send"><Send /></button>
+        <label className="sr-only" htmlFor="ai-input">{t.ask}</label>
+        <input id="ai-input" ref={inputRef} value={input} onChange={(e) => setInput(e.target.value)} placeholder={t.ph} maxLength={1500} autoComplete="off" />
+        <button type="submit" disabled={busy || !input.trim()} aria-label={t.send}><Send /></button>
       </form>
       <p className="ai-notice">
-        {mode === 'live' ? 'AI can make mistakes. Avoid sharing private details.' : 'Answers come from our published pages.'}
-        {' '}<Link href="/privacy" onClick={() => setOpen(false)}>Privacy</Link>
+        {mode === 'live' ? t.live : t.local}
+        {' '}<Link href="/privacy" onClick={() => setOpen(false)}>{t.privacy}</Link>
       </p>
     </section>
   );

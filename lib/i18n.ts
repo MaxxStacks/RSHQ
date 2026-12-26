@@ -2,9 +2,7 @@ export const locales = ['en', 'fr'] as const;
 export type Locale = (typeof locales)[number];
 export const isLocale = (v: string): v is Locale => (locales as readonly string[]).includes(v);
 
-// Only routes with a complete, reviewed French translation are published under /fr.
-// Anything not listed here returns 404 in French and carries no fr hreflang.
-export const frenchRoutes = new Set<string>(['/', '/services', '/visibility-audit', '/contact']);
+// Every public route is published in English and in French (under /fr).
 
 export const htmlLang: Record<Locale, string> = { en: 'en-CA', fr: 'fr-CA' };
 
@@ -13,8 +11,8 @@ export function localizedPath(locale: Locale, path: string) {
   return locale === 'fr' ? `/fr${p}` || '/fr' : path || '/';
 }
 
-export function hasFrench(path: string) {
-  return frenchRoutes.has(path);
+export function hasFrench(_path: string) {
+  return true;
 }
 
 /** Public path for a pathname that may carry the internal /en rewrite prefix. */

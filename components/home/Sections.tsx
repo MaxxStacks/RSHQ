@@ -1,15 +1,12 @@
 import {DemoPanel} from './DemoPanel'
 import './story.css'
-import Link from 'next/link';
+import Link from '@/components/ui/LocaleLink';
 import type { HomeCopy } from '@/content/home.en';
 import * as I from '@/components/icons';
 import { Media } from '@/components/ui/Media';
 import { AuditForm, type AuditLabels } from '@/components/forms/AuditForm';
 import { ChannelExplorer, SerpDemo, GeoDemo, AeoDemo, AioDemo, SchemaDemo, CitationDemo, LocalGrid, PlatformDemo, CompetitiveDemo } from './Demos';
-import { industries } from '@/content/industries';
-import { insights } from '@/content/insights';
-import { plans } from '@/content/plans';
-import { homeFaq } from '@/content/faq';
+import { industriesL, insightsL, plansL, homeFaqL, moneyL, kindL } from '@/content/i18n';
 import { site } from '@/lib/site';
 
 function Head({ eyebrow, title, body, center = false, id }: { eyebrow: string; title: string; body?: string; center?: boolean; id?: string }) {
@@ -46,7 +43,8 @@ function ServiceScene({ fr, id, media, c, demo, reverse = false, href, scrim }: 
 }
 
 export function HomeSections({ c, auditLabels, locale }: { c: HomeCopy; auditLabels?: AuditLabels; locale: 'en' | 'fr' }) {
-  const L = (p: string) => (locale === 'fr' && ['/services', '/visibility-audit', '/contact'].includes(p) ? `/fr${p}` : p);
+  const L = (p: string) => p; // LocaleLink adds /fr on French pages
+  const industries = industriesL(locale), insights = insightsL(locale), plans = plansL(locale), homeFaq = homeFaqL(locale);
   return (
     <div className="story">
       {/* 3 — discovery ecosystem */}
@@ -142,10 +140,9 @@ export function HomeSections({ c, auditLabels, locale }: { c: HomeCopy; auditLab
       </section>
 
       {/* 15 — industries */}
-      <section className="section" id="industries" aria-labelledby="ind-t" lang={locale === 'fr' ? 'en' : undefined}>
+      <section className="section" id="industries" aria-labelledby="ind-t">
         <div className="container">
-          {locale === 'fr' && <p className="small notice" lang="fr" style={{ marginBottom: 24 }}>Cette section est offerte en anglais pour le moment.</p>}
-          <Head eyebrow={c.industries.eyebrow} title={c.industries.title} body={c.industries.body} id="ind-t" />
+                    <Head eyebrow={c.industries.eyebrow} title={c.industries.title} body={c.industries.body} id="ind-t" />
           <div className="grid-3">
             {industries.map((ind, k) => {
               const Icon = [I.IcoRV, I.IcoCar, I.IcoHome, I.IcoHealth, I.IcoLegal, I.IcoFactory][k] ?? I.IcoBuilding;
@@ -176,20 +173,19 @@ export function HomeSections({ c, auditLabels, locale }: { c: HomeCopy; auditLab
       </section>
 
       {/* 17 — plans */}
-      <section className="section" id="plans" aria-labelledby="plans-t" lang={locale === 'fr' ? 'en' : undefined}>
+      <section className="section" id="plans" aria-labelledby="plans-t">
         <div className="container">
-          {locale === 'fr' && <p className="small notice" lang="fr" style={{ marginBottom: 24 }}>Cette section est offerte en anglais pour le moment.</p>}
-          <Head eyebrow={c.plans.eyebrow} title={c.plans.title} body={c.plans.body} id="plans-t" />
+                    <Head eyebrow={c.plans.eyebrow} title={c.plans.title} body={c.plans.body} id="plans-t" />
           <div className="grid-4">
             {plans.map((p) => (
               <article key={p.id} className="card reveal" aria-labelledby={`plan-${p.id}`}>
                 <h3 id={`plan-${p.id}`}>{p.name}</h3>
-                {site.showPlanPrices ? <p style={{ font: '800 26px/1.1 var(--font-display)', color: '#fff', margin: '4px 0' }}>{c.plans.from} ${p.monthly.toLocaleString('en-CA')}<span className="small muted">{c.plans.perMonth}</span></p> : <p className="eyebrow" style={{ color: 'var(--titanium)', margin: '2px 0 4px' }}>{p.cadence} · {c.plans.priceNote}</p>}
-                {site.showPlanPrices && <span className="small muted">{p.setup ? `+ $${p.setup.toLocaleString('en-CA')} ${c.plans.setup}` : c.plans.noSetup}</span>}
+                {site.showPlanPrices ? <p style={{ font: '800 26px/1.1 var(--font-display)', color: '#fff', margin: '4px 0' }}>{c.plans.from} {moneyL(p.monthly, locale)}<span className="small muted">{c.plans.perMonth}</span></p> : <p className="eyebrow" style={{ color: 'var(--titanium)', margin: '2px 0 4px' }}>{p.cadence} · {c.plans.priceNote}</p>}
+                {site.showPlanPrices && <span className="small muted">{p.setup ? `+ ${moneyL(p.setup, locale)} ${c.plans.setup}` : c.plans.noSetup}</span>}
                 <p>{p.for}</p>
                 <ul className="checklist small" style={{ margin: '8px 0 6px' }}>{p.includes.slice(0, 4).map((x) => <li key={x}>{x}</li>)}</ul>
                 <Link href={`/plans#${p.id}`} className="btn btn-text btn-sm" style={{ alignSelf: 'flex-start', minHeight: 32, marginBottom: 10 }}><span className="u">{locale === 'fr' ? 'En savoir plus' : 'Learn more'}</span></Link>
-                <Link href={locale === 'fr' ? `${L('/contact')}?topic=plans&plan=${p.id}` : `/book?plan=${p.id}`} className="btn btn-outline btn-sm" style={{ marginTop: 'auto' }}>{c.plans.cta} <I.Arrow /></Link>
+                <Link href={`/book?plan=${p.id}`} className="btn btn-outline btn-sm" style={{ marginTop: 'auto' }}>{c.plans.cta} <I.Arrow /></Link>
               </article>
             ))}
           </div>
@@ -198,17 +194,16 @@ export function HomeSections({ c, auditLabels, locale }: { c: HomeCopy; auditLab
       </section>
 
       {/* 18 — intelligence centre */}
-      <section className="section" id="insights" aria-labelledby="ins-t" lang={locale === 'fr' ? 'en' : undefined}>
+      <section className="section" id="insights" aria-labelledby="ins-t">
         <div className="container">
-          {locale === 'fr' && <p className="small notice" lang="fr" style={{ marginBottom: 24 }}>Cette section est offerte en anglais pour le moment.</p>}
-          <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'end', gap: 24, flexWrap: 'wrap' }}>
+                    <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'end', gap: 24, flexWrap: 'wrap' }}>
             <Head eyebrow={c.insights.eyebrow} title={c.insights.title} body={c.insights.body} id="ins-t" />
             <Link href="/insights" className="btn btn-outline" style={{ marginBottom: 64 }}>{c.insights.all} <I.Arrow /></Link>
           </div>
           <div className="grid-3">
             {insights.slice(0, 3).map((a,idx) => (
               <Link key={a.slug} href={`/insights/${a.slug}`} className="card reveal">
-                <div className="figure-frame"><Media id={['CIT-01','GEO-01','LOCAL-01'][insights.indexOf(a)]||'ECO-01'} alt=""/></div><span className="eyebrow eyebrow--red">{a.kind} · {a.readingMinutes} min</span>
+                <div className="figure-frame"><Media id={['CIT-01','GEO-01','LOCAL-01'][insights.indexOf(a)]||'ECO-01'} alt=""/></div><span className="eyebrow eyebrow--red">{kindL(a.kind, locale)} · {a.readingMinutes} min</span>
                 <h3>{a.title}</h3>
                 <p>{a.summary}</p>
                 <span className="card-more">{c.insights.read} <I.Arrow /></span>
@@ -219,13 +214,12 @@ export function HomeSections({ c, auditLabels, locale }: { c: HomeCopy; auditLab
       </section>
 
       {/* 19 — FAQ */}
-      <section className="section" id="faq" aria-labelledby="faq-t" lang={locale === 'fr' ? 'en' : undefined}>
+      <section className="section" id="faq" aria-labelledby="faq-t">
         <div className="container split" style={{ alignItems: 'start' }}>
           <div className="reveal" style={{ position: 'sticky', top: 120 }}>
-            {locale === 'fr' && <p className="small notice" lang="fr" style={{ marginBottom: 24 }}>Cette section est offerte en anglais pour le moment.</p>}
-            <p className="eyebrow eyebrow--red">{c.faq.eyebrow}</p>
+                        <p className="eyebrow eyebrow--red">{c.faq.eyebrow}</p>
             <h2 className="h2" id="faq-t" style={{ margin: '18px 0 22px' }}>{c.faq.title}</h2>
-            <nav aria-label="FAQ categories"><ul style={{ listStyle: 'none', padding: 0, display: 'grid', gap: 8 }}>{homeFaq.map((g) => <li key={g.id}><a href={`#faq-${g.id}`} className="btn-text" style={{ color: 'var(--body)' }}>{g.title}</a></li>)}</ul></nav>
+            <nav aria-label={locale === 'fr' ? 'Catégories de la FAQ' : 'FAQ categories'}><ul style={{ listStyle: 'none', padding: 0, display: 'grid', gap: 8 }}>{homeFaq.map((g) => <li key={g.id}><a href={`#faq-${g.id}`} className="btn-text" style={{ color: 'var(--body)' }}>{g.title}</a></li>)}</ul></nav>
           </div>
           <div>
             {homeFaq.map((g) => (

@@ -1,68 +1,380 @@
 import { Orders } from "@/components/Orders";
 import { visible, status, type Order } from "@/lib/orders";
-import { plans } from "@/content/plans";
-import { services } from "@/content/services";
+import { plansL, servicesL } from "@/content/i18n";
+import { isLocale } from "@/lib/i18n";
+import Link from "@/components/ui/LocaleLink";
+import type { Metadata } from "next";
 import { cookies } from "next/headers";
-import { redirect } from "next/navigation";
+import { notFound, redirect } from "next/navigation";
 import { db, user } from "@/lib/portal";
 import { Arrow } from "@/components/icons";
 import "./portal.css";
-export const metadata = {
-  title: "Dashboard | Rank Sniper HQ",
-  robots: { index: false, follow: false },
-};
-const sample = [52, 57, 55, 61, 68, 64, 73, 78]
-  .map((score, i) => ({
-    id: String(i),
-    kind: "performance",
-    created: new Date(Date.UTC(2026, i, 1)),
-    title: "Monthly visibility report",
-    body: "Search and AI visibility across four channels.",
-    metrics: {
-      seo: score + 8,
-      geo: score - 5,
-      aeo: score + 2,
-      aio: score - 5,
-      mentions: 142,
-      citations: 87,
-      keyword: "RV dealerships near Québec City",
-      rank: 2,
-      competitor: "Dealer B",
-      competitorRank: 5,
-    },
-  }))
-  .reverse();
-const labels = {
-  seo: "SEO",
-  geo: "GEO",
-  aeo: "AEO",
-  aio: "AIO",
-  mentions: "AI mentions",
-  citations: "Citations",
-  keyword: "Tracked keyword",
-  rank: "Your rank",
-  competitor: "Competitor",
-  competitorRank: "Competitor rank",
+export async function generateMetadata({
+  params,
+}: {
+  params: Promise<{ locale: string }>;
+}): Promise<Metadata> {
+  const { locale } = await params;
+  return {
+    title:
+      locale === "fr"
+        ? "Tableau de bord | Rank Sniper HQ"
+        : "Dashboard | Rank Sniper HQ",
+    robots: { index: false, follow: false },
+  };
+}
+const sample = (fr: boolean) =>
+  [52, 57, 55, 61, 68, 64, 73, 78]
+    .map((score, i) => ({
+      id: String(i),
+      kind: "performance",
+      created: new Date(Date.UTC(2026, i, 1)),
+      title: fr ? "Rapport mensuel de visibilité" : "Monthly visibility report",
+      body: fr
+        ? "Visibilité en recherche et en IA sur quatre canaux."
+        : "Search and AI visibility across four channels.",
+      metrics: {
+        seo: score + 8,
+        geo: score - 5,
+        aeo: score + 2,
+        aio: score - 5,
+        mentions: 142,
+        citations: 87,
+        keyword: fr
+          ? "VR concessionnaires près de Québec"
+          : "RV dealerships near Québec City",
+        rank: 2,
+        competitor: fr ? "Concessionnaire B" : "Dealer B",
+        competitorRank: 5,
+      },
+    }))
+    .reverse();
+const T = {
+  en: {
+    labels: {
+      seo: "SEO",
+      geo: "GEO",
+      aeo: "AEO",
+      aio: "AIO",
+      mentions: "AI mentions",
+      citations: "Citations",
+      keyword: "Tracked keyword",
+      rank: "Your rank",
+      competitor: "Competitor",
+      competitorRank: "Competitor rank",
+    } as Record<string, string>,
+    tabs: {
+      queue: "All orders",
+      orders: "orders",
+      performance: "performance",
+      reports: "reports",
+      messages: "messages",
+      billing: "Plan & billing",
+      accounts: "accounts",
+      leads: "leads",
+    } as Record<string, string>,
+    stages: {} as Record<string, string>,
+    states: {} as Record<string, string>,
+    roles: {} as Record<string, string>,
+    kinds: {} as Record<string, string>,
+    sampleEyebrow: "Sample dashboard · Illustrative data",
+    admin: "Administration",
+    team: "Strategy team",
+    client: "Client dashboard",
+    queueTitle: "Order queue",
+    workspaces: "Client workspaces",
+    login: "Client login",
+    signOut: "Sign out ↗",
+    newClient: "+ New client",
+    bizName: "Business name",
+    createWs: "Create workspace",
+    dashboard: "Dashboard",
+    formError:
+      "Check the details and try again. Each account requires a unique email address.",
+    noWs: "No client workspaces yet.",
+    allClients: "All clients",
+    allWork: "All work",
+    mine: "Assigned to me",
+    late: "Overdue",
+    queueHelp:
+      "Open an order to assign work, publish a deliverable or check approval.",
+    showingMine: "Showing work assigned to",
+    showingLate: "Showing open orders past their due date.",
+    noOrders: "No orders yet. Select a client above to create one.",
+    unassigned: "Unassigned",
+    overdue: "Overdue · ",
+    setDeadline: "Set deadline",
+    sampleOrders: "← Sample orders",
+    samplePerf: "See sample performance metrics →",
+    visScore: "Visibility score",
+    avgOf: " · Average of SEO, GEO, AEO and AIO",
+    firstReport: "Your first performance report will appear here.",
+    recentScores: "Recent visibility scores ",
+    chanPerf: "Channel performance",
+    mentions: "AI mentions",
+    citations: "Citations",
+    kwPos: "Keyword position",
+    compPos: "Competitor position",
+    publishPerf: "Publish performance data",
+    publishReport: "Publish report",
+    needsAttn: "Needs your attention",
+    pending: "pending approvals →",
+    servicePlan: "Service plan",
+    noServices: "No services assigned yet.",
+    accountCodeFor: "Account code for ",
+    apiKeyFor: "Private API key for ",
+    shareCode:
+      "Share privately with the verified recipient. Use Activate your account on the login page within 24 hours.",
+    saveKey:
+      "Save this key in your reporting system. Keep it private. Replacing it disconnects the old key.",
+    copyNow: "Copy now before leaving this page.",
+    invite: "Invite a member",
+    email: "Email",
+    access: "Access",
+    clientOnly: (n: string) => `Client · ${n} only`,
+    staffAll: "Staff · all clients",
+    genInvite: "Generate invitation",
+    perfInteg: "Performance integration",
+    connectedKey: "Connected key",
+    noKey: "No active key",
+    publishMetrics: "Publish metrics for",
+    fromSystem: "from your reporting system.",
+    replaceKey: "Replace API key",
+    createKey: "Create API key",
+    disconnect: "Disconnect",
+    disabled: "Disabled",
+    active: "Active",
+    awaiting: "Awaiting activation",
+    resetCode: "Reset password and issue code",
+    disable: "Disable account",
+    enable: "Enable account",
+    leadsTitle: "Bookings, enquiries and audits",
+    noLeads: "No enquiries or audits recorded yet.",
+    clientWs: "Client workspace",
+    prepare: "Prepare order →",
+    reopen: "Reopen lead",
+    close: "Close lead",
+    subscription: "Subscription",
+    renewal: "Renewal",
+    outside: "Outside scope · ",
+    editSub: "Edit subscription",
+    planName: "Plan name",
+    price: "Agreed price and currency",
+    cycle: "Billing frequency",
+    nextRenewal: "Next renewal",
+    services: "Services",
+    saveSub: "Save subscription",
+    reqChange: "Request a plan change →",
+    newMessage: "New message",
+    reqApproval: "Request approval",
+    addInvoice: "Add invoice",
+    invoiceNum: "Invoice number and amount",
+    deliverable: "Deliverable",
+    secureLink: "Secure document link (optional)",
+    message: "Message",
+    details: "Details",
+    sendMessage: "Send message",
+    publish: "Publish",
+    noInvoices: "No invoices yet.",
+    noReports: "No reports yet.",
+    noMessages: "No messages yet.",
+    viewDoc: "View document ↗",
+    approve: "Approve",
+    reqChanges: "Request changes",
+    markPaid: "Mark paid",
+    audit: "Visibility audit",
+  },
+  fr: {
+    labels: {
+      seo: "SEO",
+      geo: "GEO",
+      aeo: "AEO",
+      aio: "AIO",
+      mentions: "Mentions en IA",
+      citations: "Citations",
+      keyword: "Mot-clé suivi",
+      rank: "Votre rang",
+      competitor: "Concurrent",
+      competitorRank: "Rang du concurrent",
+    } as Record<string, string>,
+    tabs: {
+      queue: "Toutes les commandes",
+      orders: "commandes",
+      performance: "performance",
+      reports: "rapports",
+      messages: "messages",
+      billing: "Forfait et facturation",
+      accounts: "comptes",
+      leads: "demandes",
+    } as Record<string, string>,
+    stages: {
+      Requested: "Demandée",
+      "Changes requested": "Modifications demandées",
+      "In progress": "En cours",
+      "In review": "En révision",
+      "Ready to close": "Prête à clôturer",
+      Completed: "Terminée",
+      Cancelled: "Annulée",
+    } as Record<string, string>,
+    states: {
+      Pending: "En attente",
+      Approved: "Approuvé",
+      Changes: "Modifications demandées",
+      "Changes requested": "Modifications demandées",
+      Due: "À payer",
+      Paid: "Payée",
+    } as Record<string, string>,
+    roles: {
+      client: "client",
+      staff: "équipe",
+      admin: "administrateur",
+    } as Record<string, string>,
+    kinds: {
+      audit: "audit",
+      contact: "contact",
+      booking: "réservation",
+    } as Record<string, string>,
+    sampleEyebrow: "Exemple de tableau de bord · Données illustratives",
+    admin: "Administration",
+    team: "Équipe stratégique",
+    client: "Tableau de bord client",
+    queueTitle: "File des commandes",
+    workspaces: "Espaces clients",
+    login: "Connexion client",
+    signOut: "Se déconnecter ↗",
+    newClient: "+ Nouveau client",
+    bizName: "Nom de l’entreprise",
+    createWs: "Créer l’espace",
+    dashboard: "Tableau de bord",
+    formError:
+      "Vérifiez les renseignements et réessayez. Chaque compte exige une adresse courriel unique.",
+    noWs: "Aucun espace client pour le moment.",
+    allClients: "Tous les clients",
+    allWork: "Tout le travail",
+    mine: "Attribuées à moi",
+    late: "En retard",
+    queueHelp:
+      "Ouvrez une commande pour attribuer le travail, publier un livrable ou vérifier l’approbation.",
+    showingMine: "Travail attribué à",
+    showingLate: "Commandes ouvertes dont l’échéance est dépassée.",
+    noOrders:
+      "Aucune commande pour le moment. Sélectionnez un client ci-dessus pour en créer une.",
+    unassigned: "Non attribuée",
+    overdue: "En retard · ",
+    setDeadline: "Fixer l’échéance",
+    sampleOrders: "← Exemples de commandes",
+    samplePerf: "Voir des exemples de mesures de performance →",
+    visScore: "Score de visibilité",
+    avgOf: " · Moyenne du SEO, GEO, AEO et AIO",
+    firstReport: "Votre premier rapport de performance apparaîtra ici.",
+    recentScores: "Scores de visibilité récents ",
+    chanPerf: "Performance par canal",
+    mentions: "Mentions en IA",
+    citations: "Citations",
+    kwPos: "Position du mot-clé",
+    compPos: "Position du concurrent",
+    publishPerf: "Publier les données de performance",
+    publishReport: "Publier le rapport",
+    needsAttn: "Requiert votre attention",
+    pending: "approbations en attente →",
+    servicePlan: "Forfait de service",
+    noServices: "Aucun service attribué pour le moment.",
+    accountCodeFor: "Code de compte pour ",
+    apiKeyFor: "Clé d’API privée pour ",
+    shareCode:
+      "Transmettez-le en privé au destinataire vérifié. Il doit utiliser « Activer votre compte » sur la page de connexion dans les 24 heures.",
+    saveKey:
+      "Conservez cette clé dans votre système de rapports. Gardez-la confidentielle. Son remplacement déconnecte l’ancienne clé.",
+    copyNow: "Copiez-la maintenant avant de quitter cette page.",
+    invite: "Inviter un membre",
+    email: "Courriel",
+    access: "Accès",
+    clientOnly: (n: string) => `Client · ${n} seulement`,
+    staffAll: "Équipe · tous les clients",
+    genInvite: "Générer l’invitation",
+    perfInteg: "Intégration de la performance",
+    connectedKey: "Clé connectée",
+    noKey: "Aucune clé active",
+    publishMetrics: "Publiez les mesures de",
+    fromSystem: "depuis votre système de rapports.",
+    replaceKey: "Remplacer la clé d’API",
+    createKey: "Créer une clé d’API",
+    disconnect: "Déconnecter",
+    disabled: "Désactivé",
+    active: "Actif",
+    awaiting: "En attente d’activation",
+    resetCode: "Réinitialiser le mot de passe et émettre un code",
+    disable: "Désactiver le compte",
+    enable: "Activer le compte",
+    leadsTitle: "Réservations, demandes et audits",
+    noLeads: "Aucune demande ni aucun audit enregistré pour le moment.",
+    clientWs: "Espace client",
+    prepare: "Préparer la commande →",
+    reopen: "Rouvrir la demande",
+    close: "Fermer la demande",
+    subscription: "Abonnement",
+    renewal: "Renouvellement",
+    outside: "Hors portée · ",
+    editSub: "Modifier l’abonnement",
+    planName: "Nom du forfait",
+    price: "Prix convenu et devise",
+    cycle: "Fréquence de facturation",
+    nextRenewal: "Prochain renouvellement",
+    services: "Services",
+    saveSub: "Enregistrer l’abonnement",
+    reqChange: "Demander un changement de forfait →",
+    newMessage: "Nouveau message",
+    reqApproval: "Demander une approbation",
+    addInvoice: "Ajouter une facture",
+    invoiceNum: "Numéro et montant de la facture",
+    deliverable: "Livrable",
+    secureLink: "Lien sécurisé vers le document (facultatif)",
+    message: "Message",
+    details: "Détails",
+    sendMessage: "Envoyer le message",
+    publish: "Publier",
+    noInvoices: "Aucune facture pour le moment.",
+    noReports: "Aucun rapport pour le moment.",
+    noMessages: "Aucun message pour le moment.",
+    viewDoc: "Voir le document ↗",
+    approve: "Approuver",
+    reqChanges: "Demander des modifications",
+    markPaid: "Marquer comme payée",
+    audit: "Audit de visibilité",
+  },
 };
 const channels = ["seo", "geo", "aeo", "aio"];
-const date = (v: Date) =>
-  v.toLocaleDateString("en-CA", {
-    month: "short",
-    day: "numeric",
-    year: "numeric",
-    timeZone: "UTC",
-  });
 const average = (v: Record<string, number>) =>
   Math.round(channels.reduce((a, k) => a + v[k], 0) / 4);
 export default async function Dashboard({
   searchParams,
+  params,
 }: {
   searchParams: Promise<Record<string, string>>;
+  params: Promise<{ locale: string }>;
 }) {
+  const { locale } = await params;
+  if (!isLocale(locale)) notFound();
+  const fr = locale === "fr";
+  const t = T[locale];
+  const P = fr ? "/fr" : "";
+  const sampleData = sample(fr);
+  const labels = t.labels;
+  const planOf = (v: string) => {
+    const en = plansL("en").find((p) => p.name === v || p.id === v);
+    return en ? plansL(locale).find((p) => p.id === en.id) : undefined;
+  };
+  const date = (v: Date) =>
+    v.toLocaleDateString(fr ? "fr-CA" : "en-CA", {
+      month: "short",
+      day: "numeric",
+      year: "numeric",
+      timeZone: "UTC",
+    });
   const q = await searchParams,
     preview = q.preview === "1";
   const me = preview ? null : await user();
-  if (!preview && !me) redirect("/client-access");
+  if (!preview && !me) redirect(P + "/client-access");
   const admin = me?.role === "admin",
     team = admin || me?.role === "staff";
   const pool = preview ? null : await db();
@@ -72,7 +384,9 @@ export default async function Dashboard({
           id: "demo",
           name: "Northline RV",
           plan: "Visibility Growth",
-          services: "SEO, GEO, AEO, AI visibility",
+          services: fr
+            ? "SEO, GEO, AEO, visibilité en IA"
+            : "SEO, GEO, AEO, AI visibility",
         },
       ]
     : (
@@ -125,7 +439,7 @@ export default async function Dashboard({
         ).rows[0]?.data
       : null;
   const history = preview
-    ? sample
+    ? sampleData
     : w
       ? (
           await pool!.query(
@@ -161,6 +475,7 @@ export default async function Dashboard({
           )
         ).rows
       : [];
+  const stateOf = (v: string) => (fr ? (t.states[v] ?? v) : v);
   function form(action: string, children: React.ReactNode, item = "") {
     return (
       <form method="post" action="/api/portal">
@@ -191,45 +506,45 @@ export default async function Dashboard({
           <div>
             <p className="eyebrow eyebrow--red">
               {preview
-                ? "Sample dashboard · Illustrative data"
+                ? t.sampleEyebrow
                 : admin
-                  ? "Administration"
+                  ? t.admin
                   : team
-                    ? "Strategy team"
-                    : "Client dashboard"}
+                    ? t.team
+                    : t.client}
             </p>
-            <h1>{queue ? "Order queue" : w?.name || "Client workspaces"}</h1>
+            <h1>{queue ? t.queueTitle : w?.name || t.workspaces}</h1>
           </div>
           {preview ? (
-            <a className="btn btn-primary" href="/client-access">
-              Client login <Arrow />
-            </a>
+            <Link className="btn btn-primary" href="/client-access">
+              {t.login} <Arrow />
+            </Link>
           ) : (
-            form("logout", <button>Sign out ↗</button>)
+            form("logout", <button>{t.signOut}</button>)
           )}
         </div>
         {team && (
           <div className="switcher">
             {spaces.map((s) => (
-              <a
+              <Link
                 key={s.id}
                 aria-current={!queue && s.id === w.id}
                 href={"/dashboard?tab=orders&workspace=" + s.id}
               >
                 {s.name}
-              </a>
+              </Link>
             ))}
             {admin && (
               <details open={!w}>
-                <summary>+ New client</summary>
+                <summary>{t.newClient}</summary>
                 {form(
                   "create",
                   <>
                     <label>
-                      Business name
+                      {t.bizName}
                       <input name="name" maxLength={100} required />
                     </label>
-                    {submit("Create workspace")}
+                    {submit(t.createWs)}
                   </>,
                 )}
               </details>
@@ -237,50 +552,38 @@ export default async function Dashboard({
           </div>
         )}
         {!preview && (
-          <nav aria-label="Dashboard">
-            {tabs.map((t) => (
-              <a
-                key={t}
-                aria-current={t === tab ? "page" : undefined}
-                href={"/dashboard?tab=" + t + "&workspace=" + (w?.id || "")}
+          <nav aria-label={t.dashboard}>
+            {tabs.map((k) => (
+              <Link
+                key={k}
+                aria-current={k === tab ? "page" : undefined}
+                href={"/dashboard?tab=" + k + "&workspace=" + (w?.id || "")}
               >
-                {t === "billing"
-                  ? "Plan & billing"
-                  : t === "queue"
-                    ? "All orders"
-                    : t}
-              </a>
+                {t.tabs[k] ?? k}
+              </Link>
             ))}
           </nav>
         )}
-        {q.error && (
-          <p role="alert">
-            Check the details and try again. Each account requires a unique
-            email address.
-          </p>
-        )}
-        {!w && tab !== "leads" && <p>No client workspaces yet.</p>}
+        {q.error && <p role="alert">{t.formError}</p>}
+        {!w && tab !== "leads" && <p>{t.noWs}</p>}
         {queue && w && (
           <>
             <div className="work-line">
-              <h2>All clients</h2>
+              <h2>{t.allClients}</h2>
               <div className="row">
-                <a href="?tab=queue">All work</a>
-                <a href="?tab=queue&scope=mine">Assigned to me</a>
-                <a href="?tab=queue&scope=late">Overdue</a>
+                <a href="?tab=queue">{t.allWork}</a>
+                <a href="?tab=queue&scope=mine">{t.mine}</a>
+                <a href="?tab=queue&scope=late">{t.late}</a>
               </div>
             </div>
-            <p>
-              Open an order to assign work, publish a deliverable or check
-              approval.
-            </p>
-            {q.scope === "mine" && <p>Showing work assigned to {me.email}.</p>}
-            {q.scope === "late" && (
-              <p>Showing open orders past their due date.</p>
+            <p>{t.queueHelp}</p>
+            {q.scope === "mine" && (
+              <p>
+                {t.showingMine} {me.email}.
+              </p>
             )}
-            {!work.length && (
-              <p>No orders yet. Select a client above to create one.</p>
-            )}
+            {q.scope === "late" && <p>{t.showingLate}</p>}
+            {!work.length && <p>{t.noOrders}</p>}
             {[
               "Requested",
               "Changes requested",
@@ -308,7 +611,7 @@ export default async function Dashboard({
               return items.length ? (
                 <article key={stage}>
                   <h3>
-                    {stage} · {items.length}
+                    {t.stages[stage] ?? stage} · {items.length}
                   </h3>
                   {items.map((o) => (
                     <a
@@ -325,14 +628,14 @@ export default async function Dashboard({
                       <span>
                         #{o.number} · {o.title}
                       </span>
-                      <span>{o.owner || "Unassigned"}</span>
+                      <span>{o.owner || t.unassigned}</span>
                       <span>
                         {o.due &&
                         o.due < today &&
                         !["Completed", "Cancelled"].includes(o.phase)
-                          ? "Overdue · "
+                          ? t.overdue
                           : ""}
-                        {o.due || "Set deadline"} →
+                        {o.due || t.setDeadline} →
                       </span>
                     </a>
                   ))}
@@ -352,7 +655,9 @@ export default async function Dashboard({
               services: w.services,
               terms: w.terms,
             }}
-            services={services.map((s) => s.name)}
+            services={servicesL("en").map((s) => s.name)}
+            serviceNames={servicesL(locale).map((s) => s.name)}
+            fr={fr}
             owners={owners}
             team={team}
             preview={preview}
@@ -360,7 +665,7 @@ export default async function Dashboard({
             lead={
               lead
                 ? {
-                    title: lead.topic || "Visibility audit",
+                    title: lead.topic || t.audit,
                     brief: lead.message || lead.website || "",
                   }
                 : undefined
@@ -369,7 +674,7 @@ export default async function Dashboard({
         )}
 
         {preview && (
-          <a
+          <Link
             className="preview-link"
             href={
               tab === "performance"
@@ -377,32 +682,27 @@ export default async function Dashboard({
                 : "/client-access/preview?tab=performance"
             }
           >
-            {tab === "performance"
-              ? "← Sample orders"
-              : "See sample performance metrics →"}
-          </a>
+            {tab === "performance" ? t.sampleOrders : t.samplePerf}
+          </Link>
         )}
         {w && tab === "performance" && (
           <>
             <div className="desk-grid">
               <article className="chart">
-                <p className="eyebrow">Visibility score</p>
+                <p className="eyebrow">{t.visScore}</p>
                 <strong>
                   {latest ? average(latest) : "—"}
                   <small> / 100</small>
                 </strong>
                 <p>
-                  {latest
-                    ? date(reports[0].created) +
-                      " · Average of SEO, GEO, AEO and AIO"
-                    : "Your first performance report will appear here."}
+                  {latest ? date(reports[0].created) + t.avgOf : t.firstReport}
                 </p>
                 {trend.length > 1 && (
                   <svg
                     viewBox="0 0 600 148"
                     role="img"
                     aria-label={
-                      "Recent visibility scores " +
+                      t.recentScores +
                       trend.map((r) => average(r.metrics)).join(", ")
                     }
                   >
@@ -439,7 +739,7 @@ export default async function Dashboard({
                 )}
               </article>
               <article>
-                <h2>Channel performance</h2>
+                <h2>{t.chanPerf}</h2>
                 {channels.map((c) => (
                   <div key={c} className="channel">
                     <strong>{c.toUpperCase()}</strong>
@@ -453,15 +753,11 @@ export default async function Dashboard({
             </div>
             <div className="tiles">
               {[
-                ["AI mentions", latest?.mentions],
-                ["Citations", latest?.citations],
+                [t.mentions, latest?.mentions],
+                [t.citations, latest?.citations],
+                [t.kwPos, latest ? "#" + latest.rank : null, latest?.keyword],
                 [
-                  "Keyword position",
-                  latest ? "#" + latest.rank : null,
-                  latest?.keyword,
-                ],
-                [
-                  "Competitor position",
+                  t.compPos,
                   latest ? "#" + latest.competitorRank : null,
                   latest?.competitor,
                 ],
@@ -475,7 +771,7 @@ export default async function Dashboard({
             </div>
             {team && (
               <details>
-                <summary>Publish performance data</summary>
+                <summary>{t.publishPerf}</summary>
                 {form(
                   "performance",
                   <>
@@ -497,7 +793,7 @@ export default async function Dashboard({
                         </label>
                       ))}
                     </div>
-                    {submit("Publish report")}
+                    {submit(t.publishReport)}
                   </>,
                 )}
               </details>
@@ -505,15 +801,15 @@ export default async function Dashboard({
             {!preview && (
               <div className="desk-grid">
                 <article>
-                  <h2>Needs your attention</h2>
+                  <h2>{t.needsAttn}</h2>
                   <a href={"?tab=reports&workspace=" + w.id}>
                     {history.filter((r) => r.state === "Pending").length}{" "}
-                    pending approvals →
+                    {t.pending}
                   </a>
                 </article>
                 <article>
-                  <h2>{w.plan || "Service plan"}</h2>
-                  <p>{w.services || "No services assigned yet."}</p>
+                  <h2>{planOf(w.plan)?.name || w.plan || t.servicePlan}</h2>
+                  <p>{w.services || t.noServices}</p>
                 </article>
               </div>
             )}
@@ -525,52 +821,49 @@ export default async function Dashboard({
               <article>
                 <h2>
                   {recipient
-                    ? "Account code for " + recipient
-                    : "Private API key for " + w.name}
+                    ? t.accountCodeFor + recipient
+                    : t.apiKeyFor + w.name}
                 </h2>
                 <p>
-                  {recipient
-                    ? "Share privately with the verified recipient. Use Activate your account on the login page within 24 hours."
-                    : "Save this key in your reporting system. Keep it private. Replacing it disconnects the old key."}{" "}
-                  Copy now before leaving this page.
+                  {recipient ? t.shareCode : t.saveKey} {t.copyNow}
                 </p>
                 <code>{secret}</code>
               </article>
             )}
             <div className="desk-grid">
               <article>
-                <h2>Invite a member</h2>
+                <h2>{t.invite}</h2>
                 {form(
                   "invite",
                   <>
                     <label>
-                      Email
+                      {t.email}
                       <input type="email" required name="email" />
                     </label>
                     <label>
-                      Access
+                      {t.access}
                       <select name="role">
-                        <option value="client">Client · {w.name} only</option>
-                        <option value="staff">Staff · all clients</option>
+                        <option value="client">{t.clientOnly(w.name)}</option>
+                        <option value="staff">{t.staffAll}</option>
                       </select>
                     </label>
-                    {submit("Generate invitation")}
+                    {submit(t.genInvite)}
                   </>,
                 )}
               </article>
               <article>
-                <h2>Performance integration</h2>
+                <h2>{t.perfInteg}</h2>
                 <p>
-                  {w.connected ? "Connected key" : "No active key"} · Publish
-                  metrics for {w.name} from your reporting system.
+                  {w.connected ? t.connectedKey : t.noKey} · {t.publishMetrics}{" "}
+                  {w.name} {t.fromSystem}
                 </p>
                 {form(
                   "integration",
                   <>
-                    {submit(w.connected ? "Replace API key" : "Create API key")}
+                    {submit(w.connected ? t.replaceKey : t.createKey)}
                     {w.connected && (
                       <button name="off" value="1">
-                        Disconnect
+                        {t.disconnect}
                       </button>
                     )}
                   </>,
@@ -581,23 +874,15 @@ export default async function Dashboard({
               <article key={a.id}>
                 <h3>{a.email}</h3>
                 <p>
-                  {a.role} ·{" "}
-                  {!a.enabled
-                    ? "Disabled"
-                    : a.active
-                      ? "Active"
-                      : "Awaiting activation"}
+                  {fr ? (t.roles[a.role] ?? a.role) : a.role} ·{" "}
+                  {!a.enabled ? t.disabled : a.active ? t.active : t.awaiting}
                 </p>
                 <div className="row">
                   {a.enabled &&
-                    form(
-                      "reset",
-                      <button>Reset password and issue code</button>,
-                      a.id,
-                    )}
+                    form("reset", <button>{t.resetCode}</button>, a.id)}
                   {form(
                     "toggle",
-                    <button>{a.enabled ? "Disable" : "Enable"} account</button>,
+                    <button>{a.enabled ? t.disable : t.enable}</button>,
                     a.id,
                   )}
                 </div>
@@ -607,12 +892,13 @@ export default async function Dashboard({
         )}
         {tab === "leads" && admin && (
           <>
-            <h2>Bookings, enquiries and audits</h2>
-            {!leads.length && <p>No enquiries or audits recorded yet.</p>}
+            <h2>{t.leadsTitle}</h2>
+            {!leads.length && <p>{t.noLeads}</p>}
             {leads.map((l) => (
               <article key={l.id}>
                 <small>
-                  {date(l.created_at)} · {l.kind} · {l.status}
+                  {date(l.created_at)} ·{" "}
+                  {fr ? (t.kinds[l.kind] ?? l.kind) : l.kind} · {l.status}
                 </small>
                 <h3>{l.data.businessName || l.data.name}</h3>
                 {Object.entries(l.data).map(([k, v]) =>
@@ -623,11 +909,11 @@ export default async function Dashboard({
                   ) : null,
                 )}
                 {w && (
-                  <form method="get" action="/dashboard">
+                  <form method="get" action={P + "/dashboard"}>
                     <input type="hidden" name="tab" value="orders" />
                     <input type="hidden" name="lead" value={l.id} />
                     <label>
-                      Client workspace
+                      {t.clientWs}
                       <select name="workspace" defaultValue={w.id}>
                         {spaces.map((s) => (
                           <option key={s.id} value={s.id}>
@@ -636,14 +922,12 @@ export default async function Dashboard({
                         ))}
                       </select>
                     </label>
-                    <button className="btn btn-outline">Prepare order →</button>
+                    <button className="btn btn-outline">{t.prepare}</button>
                   </form>
                 )}
                 {form(
                   "lead",
-                  <button>
-                    {l.status === "closed" ? "Reopen" : "Close"} lead
-                  </button>,
+                  <button>{l.status === "closed" ? t.reopen : t.close}</button>,
                   l.id,
                 )}
               </article>
@@ -654,14 +938,14 @@ export default async function Dashboard({
           <>
             {tab === "billing" && (
               <article>
-                <h2>{w.plan || "Subscription"}</h2>
-                <p>{w.services || "No services assigned yet."}</p>
+                <h2>{planOf(w.plan)?.name || w.plan || t.subscription}</h2>
+                <p>{w.services || t.noServices}</p>
                 <p>
                   {w.terms?.price} {w.terms?.cycle}{" "}
-                  {w.terms?.renewal && " · Renewal " + w.terms.renewal}
+                  {w.terms?.renewal && ` · ${t.renewal} ` + w.terms.renewal}
                 </p>
-                {plans
-                  .filter((p) => p.name === w.plan || p.id === w.plan)
+                {[planOf(w.plan)]
+                  .filter((p) => !!p)
                   .map((p) => (
                     <div key={p.id}>
                       <h3>{p.cadence}</h3>
@@ -670,38 +954,41 @@ export default async function Dashboard({
                           <li key={t}>{t}</li>
                         ))}
                       </ul>
-                      <p>Outside scope · {p.notIncluded.join(", ")}</p>
+                      <p>
+                        {t.outside}
+                        {p.notIncluded.join(", ")}
+                      </p>
                     </div>
                   ))}
                 {admin ? (
                   <details>
-                    <summary>Edit subscription</summary>
+                    <summary>{t.editSub}</summary>
                     {form(
                       "plan",
                       <>
                         <label>
-                          Plan name
+                          {t.planName}
                           <input
                             name="plan"
                             list="plans"
                             defaultValue={w.plan}
                           />
                           <datalist id="plans">
-                            {plans.map((p) => (
+                            {plansL("en").map((p) => (
                               <option key={p.id} value={p.name} />
                             ))}
                           </datalist>
                         </label>
                         <label>
-                          Agreed price and currency
+                          {t.price}
                           <input name="price" defaultValue={w.terms?.price} />
                         </label>
                         <label>
-                          Billing frequency
+                          {t.cycle}
                           <input name="cycle" defaultValue={w.terms?.cycle} />
                         </label>
                         <label>
-                          Next renewal
+                          {t.nextRenewal}
                           <input
                             type="date"
                             name="renewal"
@@ -709,17 +996,15 @@ export default async function Dashboard({
                           />
                         </label>
                         <label>
-                          Services
+                          {t.services}
                           <input name="services" defaultValue={w.services} />
                         </label>
-                        {submit("Save subscription")}
+                        {submit(t.saveSub)}
                       </>,
                     )}
                   </details>
                 ) : (
-                  <a href={"?tab=messages&workspace=" + w.id}>
-                    Request a plan change →
-                  </a>
+                  <a href={"?tab=messages&workspace=" + w.id}>{t.reqChange}</a>
                 )}
               </article>
             )}
@@ -727,10 +1012,10 @@ export default async function Dashboard({
               <article>
                 <h2>
                   {tab === "messages"
-                    ? "New message"
+                    ? t.newMessage
                     : tab === "reports"
-                      ? "Request approval"
-                      : "Add invoice"}
+                      ? t.reqApproval
+                      : t.addInvoice}
                 </h2>
                 {form(
                   tab === "messages"
@@ -742,33 +1027,38 @@ export default async function Dashboard({
                     {tab !== "messages" && (
                       <>
                         <label>
-                          {tab === "billing"
-                            ? "Invoice number and amount"
-                            : "Deliverable"}
+                          {tab === "billing" ? t.invoiceNum : t.deliverable}
                           <input required name="title" />
                         </label>
                         <label>
-                          Secure document link (optional)
+                          {t.secureLink}
                           <input name="url" type="url" placeholder="https://" />
                         </label>
                       </>
                     )}
                     <label>
-                      {tab === "messages" ? "Message" : "Details"}
+                      {tab === "messages" ? t.message : t.details}
                       <textarea required name="body" maxLength={4000} />
                     </label>
-                    {submit(tab === "messages" ? "Send message" : "Publish")}
+                    {submit(tab === "messages" ? t.sendMessage : t.publish)}
                   </>,
                 )}
               </article>
             )}
             {!list.length && (
-              <p>No {tab === "billing" ? "invoices" : tab} yet.</p>
+              <p>
+                {tab === "billing"
+                  ? t.noInvoices
+                  : tab === "messages"
+                    ? t.noMessages
+                    : t.noReports}
+              </p>
             )}
             {list.map((r) => (
               <article key={r.id}>
                 <small>
-                  {date(r.created)} · {r.author} {r.state && " · " + r.state}
+                  {date(r.created)} · {r.author}{" "}
+                  {r.state && " · " + stateOf(r.state)}
                 </small>
                 <h2>{r.title}</h2>
                 <p>{r.body}</p>
@@ -781,7 +1071,7 @@ export default async function Dashboard({
                 )}
                 {r.url && (
                   <a target="_blank" rel="noreferrer" href={r.url}>
-                    View document ↗
+                    {t.viewDoc}
                   </a>
                 )}
                 {!team &&
@@ -794,17 +1084,17 @@ export default async function Dashboard({
                         name="decision"
                         value="Approve"
                       >
-                        Approve
+                        {t.approve}
                       </button>
                       <button name="decision" value="Changes">
-                        Request changes
+                        {t.reqChanges}
                       </button>
                     </div>,
                     r.id,
                   )}
                 {admin &&
                   r.state === "Due" &&
-                  form("paid", <button>Mark paid</button>, r.id)}
+                  form("paid", <button>{t.markPaid}</button>, r.id)}
               </article>
             ))}
           </>

@@ -1,6 +1,7 @@
 'use client';
 import { useEffect, useMemo, useRef, useState } from 'react';
-import { useRouter } from 'next/navigation';
+import { usePathname, useRouter } from 'next/navigation';
+import { isFrPath, localizeHref } from '@/components/ui/LocaleLink';
 import {sceneFor} from './sceneFor';
 import { Search, Arrow, Close } from '@/components/icons';
 import { useGlobalUI } from '@/components/ui/GlobalUI';
@@ -8,6 +9,7 @@ import { useDialog } from '@/components/ui/useDialog';
 import type { SearchDoc } from '@/lib/search-index';
 
 const SUGGEST = ['GEO', 'local SEO', 'schema', 'RV dealerships', 'audit', 'bilingual', 'citations', 'plans'];
+const SUGGEST_FR = ['GEO', 'SEO local', 'schéma', 'VR', 'audit', 'bilingue', 'citations', 'forfaits'];
 
 function score(doc: SearchDoc, terms: string[]) {
   let s = 0;
@@ -38,12 +40,18 @@ export function SearchPalette() {
   const [q, setQ] = useState('');
   const [active, setActive] = useState(0);
   const router = useRouter();
+  const fr = isFrPath(usePathname());
+  const [lang, setLang] = useState<'en' | 'fr' | null>(null);
+  const t = fr
+    ? { label: 'Rechercher dans le site', ph: 'Rechercher des services, secteurs, guides, outils…', close: 'Fermer la recherche', results: 'Résultats', loading: 'Chargement de l’index…', failed: 'L’index de recherche n’a pas pu être chargé. Essayez le', sitemap: 'plan du site', popular: 'Destinations populaires', none: (q: string) => `Aucune page ne correspond à « ${q} ». Essayez plutôt :`, nav: 'naviguer', open: 'ouvrir', indexed: (n: number) => `${n} pages indexées`, sug: SUGGEST_FR }
+    : { label: 'Search the site', ph: 'Search services, industries, guides, tools…', close: 'Close search', results: 'Results', loading: 'Loading index…', failed: 'The search index could not be loaded. Try the', sitemap: 'HTML sitemap', popular: 'Popular destinations', none: (q: string) => `No pages match “${q}”. Try one of these:`, nav: 'navigate', open: 'open', indexed: (n: number) => `${n} pages indexed`, sug: SUGGEST };
   useDialog(ref, open, close, { initial: 'input' });
 
   useEffect(() => {
-    if (!open || docs) return;
-    fetch('/search-index.json').then((r) => r.json()).then(setDocs).catch(() => setFailed(true));
-  }, [open, docs]);
+    const want = fr ? 'fr' : 'en';
+    if (!open || (docs && lang === want)) return;
+    fetch(fr ? '/search-index-fr.json' : '/search-index.json').then((r) => r.json()).then((d: SearchDoc[]) => { setDocs(d.map((x) => ({ ...x, href: localizeHref(x.href, fr) }))); setLang(want); }).catch(() => setFailed(true));
+  }, [open, docs, fr, lang]);
   useEffect(() => { if (!open) { setQ(''); setActive(0); } }, [open]);
 
   const terms = useMemo(() => q.toLowerCase().split(/\s+/).filter(Boolean), [q]);
@@ -72,26 +80,26 @@ export function SearchPalette() {
   let idx = -1;
   return (
     <div className="palette-backdrop" onMouseDown={(e) => { if (e.target === e.currentTarget) close(); }}>
-      <div ref={ref} className="palette" role="dialog" aria-modal="true" aria-label="Search the site">
+      <div ref={ref} className="palette" role="dialog" aria-modal="true" aria-label={t.label}>
         <div className="palette-input">
           <Search />
           <input
             value={q} onChange={(e) => setQ(e.target.value)} onKeyDown={onKey}
-            placeholder="Search services, industries, guides, tools…" aria-label="Search the site"
+            placeholder={t.ph} aria-label={t.label}
             role="combobox" aria-expanded="true" aria-controls="sr-list" aria-activedescendant={flat.length ? `sr-${active}` : undefined} aria-autocomplete="list"
           />
-          <button className="icon-btn" aria-label="Close search" onClick={close}><Close/></button>
+          <button className="icon-btn" aria-label={t.close} onClick={close}><Close/></button>
         </div>
         <div className="finder">
-        <div className="palette-results" id="sr-list" role="listbox" aria-label="Results">
-          {!docs && !failed && <div className="palette-empty">Loading index…</div>}
-          {failed && <div className="palette-empty">The search index could not be loaded. Try the <a href="/sitemap" style={{ textDecoration: 'underline' }}>HTML sitemap</a>.</div>}
-          {docs && !terms.length && <div className="palette-group">Popular destinations</div>}
+        <div className="palette-results" id="sr-list" role="listbox" aria-label={t.results}>
+          {!docs && !failed && <div className="palette-empty">{t.loading}</div>}
+          {failed && <div className="palette-empty">{t.failed} <a href={fr ? '/fr/sitemap' : '/sitemap'} style={{ textDecoration: 'underline' }}>{t.sitemap}</a>.</div>}
+          {docs && !terms.length && <div className="palette-group">{t.popular}</div>}
           {docs && terms.length > 0 && !flat.length && (
             <div className="palette-empty">
-              No pages match “{q}”. Try one of these:
+              {t.none(q)}
               <div style={{ display: 'flex', flexWrap: 'wrap', gap: 8, marginTop: 12 }}>
-                {SUGGEST.map((s) => <button key={s} className="btn btn-outline btn-sm" onClick={() => setQ(s)}>{s}</button>)}
+                {t.sug.map((s) => <button key={s} className="btn btn-outline btn-sm" onClick={() => setQ(s)}>{s}</button>)}
               </div>
             </div>
           )}
@@ -116,7 +124,7 @@ export function SearchPalette() {
           <div><span>{selected.category}</span><strong>{selected.title}</strong></div><Arrow/>
         </a>}
         </div>
-        <div className="palette-foot"><span><kbd className="kbd">↑</kbd> <kbd className="kbd">↓</kbd> navigate</span><span><kbd className="kbd">Enter</kbd> open</span><span>{docs ? `${docs.length} pages indexed` : ''}</span></div>
+        <div className="palette-foot"><span><kbd className="kbd">↑</kbd> <kbd className="kbd">↓</kbd> {t.nav}</span><span><kbd className="kbd">Enter</kbd> {t.open}</span><span>{docs ? t.indexed(docs.length) : ''}</span></div>
       </div>
     </div>
   );

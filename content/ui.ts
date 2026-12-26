@@ -22,7 +22,7 @@ const fr: UI = {
   allServices: 'Voir tous les services',
   allIndustries: 'Toutes les industries',
   auditCta: 'Demander un audit de visibilité',
-  bookCta: 'Parler à un stratège',
+  bookCta: 'Réserver un appel',
   search: 'Rechercher',
   searchHint: 'Rechercher des services, industries, guides…',
   menu: 'Ouvrir le menu complet',

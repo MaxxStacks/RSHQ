@@ -25,12 +25,17 @@ Rules you must follow:
 - When pointing to pages, use markdown links with site paths only, e.g. [Local SEO](/services/local-seo). Never link to external sites.
 - If the user wants a person, tell them to use the "Talk to a strategist" button or /contact.`;
 
-let knowledgeText: string | null = null;
-const knowledge = () => (knowledgeText ??= passages().map((p) => `## ${p.title} (${p.href})\n${p.text}`).join('\n\n'));
+const knowledgeText: Partial<Record<'en' | 'fr', string>> = {};
+const knowledge = (lang: 'en' | 'fr') => (knowledgeText[lang] ??= passages(lang).map((p) => `## ${p.title} (${p.href})\n${p.text}`).join('\n\n'));
 
 function localAnswer(question: string, page?: string) {
-  const hits = retrieve(question, 4, page);
+  const fr = /^\/fr(\/|$)/.test(page || '');
+  const hits = retrieve(question, 4, fr ? (page || '').slice(3) || '/' : page, fr ? 'fr' : 'en');
   if (!hits.length) {
+    if (fr) return {
+      text: 'Je n’ai pas trouvé cette information dans nos contenus publiés. L’audit de visibilité gratuit effectue des vérifications factuelles de votre site, et un stratège peut répondre à toute question propre à votre entreprise.',
+      links: [{ label: 'Audit de visibilité gratuit', href: '/visibility-audit' }, { label: 'Parler à un stratège', href: '/contact' }],
+    };
     return {
       text: 'I could not find that in our published material. The free visibility audit runs factual checks on your website, and a strategist can answer anything specific to your business.',
       links: [{ label: 'Free visibility audit', href: '/visibility-audit' }, { label: 'Talk to a strategist', href: '/contact' }],
@@ -39,7 +44,7 @@ function localAnswer(question: string, page?: string) {
   const [top, ...rest] = hits;
   const sentences = top.text.split(/(?<=[.!?])\s+/).slice(0, 4).join(' ');
   return {
-    text: `From our published “${top.title}” material:\n\n${sentences}`,
+    text: fr ? `D’après notre contenu publié « ${top.title} » :\n\n${sentences}` : `From our published “${top.title}” material:\n\n${sentences}`,
     links: [top, ...rest].slice(0, 4).map((h) => ({ label: h.title.length > 48 ? h.title.slice(0, 46) + '…' : h.title, href: h.href })),
   };
 }
@@ -58,6 +63,7 @@ export async function POST(req: Request) {
   const question = messages[messages.length - 1].content;
 
   if (!process.env.ANTHROPIC_API_KEY) return json({ mode: 'local', ...localAnswer(question, page) });
+  const lang = /^\/fr(\/|$)/.test(page || '') ? 'fr' : 'en';
 
   const client = new Anthropic();
   const encoder = new TextEncoder();
@@ -72,7 +78,8 @@ export async function POST(req: Request) {
           output_config: { effort: 'low' },
           system: [
             { type: 'text', text: RULES },
-            { type: 'text', text: `APPROVED KNOWLEDGE\n\n${knowledge()}`, cache_control: { type: 'ephemeral' } },
+            { type: 'text', text: `APPROVED KNOWLEDGE\n\n${knowledge(lang)}`, cache_control: { type: 'ephemeral' } },
+            ...(lang === 'fr' ? [{ type: 'text' as const, text: 'The visitor is browsing the French site. Reply in Canadian French (vouvoiement), using site paths without the /fr prefix.' }] : []),
           ],
           messages: [
             ...messages.slice(0, -1).map((m) => ({ role: m.role, content: m.content })),

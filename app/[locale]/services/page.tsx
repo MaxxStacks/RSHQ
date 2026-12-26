@@ -1,5 +1,5 @@
 import type { Metadata } from 'next';
-import Link from 'next/link';
+import Link from '@/components/ui/LocaleLink';
 import { notFound } from 'next/navigation';
 import { services } from '@/content/services';
 import { pagesFr } from '@/content/ui-pages.fr';
@@ -8,7 +8,8 @@ import { Media } from '@/components/ui/Media';
 import * as I from '@/components/icons';
 import { pageMeta } from '@/lib/seo';
 import { isLocale } from '@/lib/i18n';
-import { pricingBySlug, startingPrice } from '@/content/pricing';
+import { startingPrice } from '@/content/pricing';
+import { pricingForL } from '@/content/i18n';
 import { FromPrice } from '@/components/ui/Pricing';
 
 const EN = {
@@ -38,14 +39,14 @@ export default async function ServicesPage({ params }: { params: Promise<{ local
             <h2 className="h2 reveal" id={`g-${g}`} style={{ marginBottom: 34 }}>{t.groups[g]}</h2>
             <div className="grid-3">
               {services.filter((s) => s.group === g).map((s) => (
-                <Link key={s.slug} href={`/services/${s.slug}`} className="card reveal" style={{ padding: 0, overflow: 'hidden' }} hrefLang="en-CA">
+                <Link key={s.slug} href={`/services/${s.slug}`} className="card reveal" style={{ padding: 0, overflow: 'hidden' }}>
                   <div className="figure-frame" style={{ aspectRatio: '16/7', border: 0 }}><Media id={s.media} alt="" sizes="(max-width: 900px) 100vw, 33vw" /></div>
                   <div style={{ padding: 24, display: 'grid', gap: 10 }}>
                     <span className="eyebrow eyebrow--red">{s.short}{s.flagship ? (fr ? ' · Phare' : ' · Flagship') : ''}</span>
                     <h3>{fr ? blurbs[s.slug]?.name ?? s.name : s.name}</h3>
                     <p>{fr ? blurbs[s.slug]?.blurb ?? s.summary : s.summary}</p>
-                    {(() => { const pr = pricingBySlug(s.slug); return pr ? <FromPrice {...startingPrice(pr)} fr={fr} /> : null; })()}
-                    <span className="card-more">{fr ? 'Détails (en anglais)' : 'Explore'} <I.Arrow /></span>
+                    {(() => { const pr = pricingForL(s.slug, locale); return pr ? <FromPrice {...startingPrice(pr)} fr={fr} /> : null; })()}
+                    <span className="card-more">{fr ? 'Découvrir' : 'Explore'} <I.Arrow /></span>
                   </div>
                 </Link>
               ))}

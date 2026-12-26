@@ -1,6 +1,6 @@
 'use client';
 import { Directory,CATS } from './MegaMenu';
-import Link from 'next/link';
+import Link from '@/components/ui/LocaleLink';
 import { useEffect, useRef, useState } from 'react';
 import { usePathname } from 'next/navigation';
 import { Logo } from '@/components/brand/Logo';
@@ -8,7 +8,7 @@ import { Arrow, Chevron, Search, User } from '@/components/icons';
 import { useGlobalUI } from '@/components/ui/GlobalUI';
 import { primaryNav } from '@/content/nav';
 import { ui } from '@/content/ui';
-import { frenchRoutes, publicPath, type Locale } from '@/lib/i18n';
+import { publicPath, type Locale } from '@/lib/i18n';
 
 type Key = 'services' | 'solutions' | 'industries' | 'resources';
 
@@ -23,7 +23,7 @@ export function Header({ locale }: { locale: Locale }) {
   const hoverT = useRef<number | undefined>(undefined);
   const pathname = usePathname();
   const base = stripLocale(pathname || '/');
-  const L = (href: string) => (locale === 'fr' && frenchRoutes.has(href.split('#')[0]) ? `/fr${href === '/' ? '' : href}` : href);
+  const L = (href: string) => (locale === 'fr' ? `/fr${href === '/' ? '' : href}` : href);
 
   useEffect(() => {
     const on = () => setSolid(window.scrollY > 24);
@@ -57,7 +57,6 @@ export function Header({ locale }: { locale: Locale }) {
 
   const enter = (k: Key) => { window.clearTimeout(hoverT.current); hoverT.current = window.setTimeout(() => setDd(k), 90); };
   const leave = () => { window.clearTimeout(hoverT.current); hoverT.current = window.setTimeout(() => setDd(null), 180); };
-  const frAvailable = frenchRoutes.has(base);
   return (
     <header className={`site-header${solid ? ' is-solid' : ''}`}>
       <div className="header-inner" ref={innerRef}>
@@ -74,7 +73,7 @@ export function Header({ locale }: { locale: Locale }) {
                 </div>}
               </li>
             ) : (
-              <li key="about"><a className="nav-link" href="/about">{t.nav.about}</a></li>
+              <li key="about"><Link className="nav-link" href="/about">{t.nav.about}</Link></li>
             ))}
           </ul>
         </nav>
@@ -84,12 +83,10 @@ export function Header({ locale }: { locale: Locale }) {
           <div className="lang-switch" aria-label={t.language}>
             <a href={base === '/' ? '/' : base} lang="en" hrefLang="en-CA" aria-current={locale === 'en'}>EN</a>
             <span aria-hidden="true">/</span>
-            {frAvailable
-              ? <a href={`/fr${base === '/' ? '' : base}`} lang="fr" hrefLang="fr-CA" aria-current={locale === 'fr'}>FR</a>
-              : <a href="/fr" lang="fr" hrefLang="fr-CA" title={t.frUnavailable}>FR</a>}
+            <a href={`/fr${base === '/' ? '' : base}`} lang="fr" hrefLang="fr-CA" aria-current={locale === 'fr'}>FR</a>
           </div>
           <Link href={L('/visibility-audit')} className="btn btn-outline header-cta header-cta--audit">{t.auditCta}</Link>
-          <Link href={locale === 'fr' ? '/fr/contact' : '/book'} className="btn btn-primary header-cta">{t.bookCta} <Arrow /></Link>
+          <Link href={L('/book')} className="btn btn-primary header-cta">{t.bookCta} <Arrow /></Link>
           <button className="burger" onClick={() => open('menu')} aria-label={t.menu} aria-haspopup="dialog" aria-expanded={surface === 'menu'}><span /></button>
         </div>
       </div>

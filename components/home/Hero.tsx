@@ -1,4 +1,4 @@
-import Link from 'next/link'
+import Link from '@/components/ui/LocaleLink'
 import * as I from '@/components/icons'
 import {stripServices} from '@/content/nav'
 import type {HomeCopy} from '@/content/home.en'

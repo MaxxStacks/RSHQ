@@ -32,7 +32,7 @@ export default async function LocaleLayout({ children, params }: { children: Rea
   const t = ui[locale];
   const ld = graph(orgJsonLd(), { '@type': 'WebSite', '@id': `${site.url}/#website`, url: site.url, name: site.name, inLanguage: ['en-CA', 'fr-CA'], publisher: { '@id': `${site.url}/#organization` } });
   return (
-    <html lang={htmlLang[locale]}>
+    <html lang={htmlLang[locale]} data-scroll-behavior="smooth">
       <head>
         <link rel="preload" href="/fonts/inter-tight-latin-800-normal.woff2" as="font" type="font/woff2" crossOrigin="anonymous" />
         <link rel="preload" href="/fonts/inter-latin-400-normal.woff2" as="font" type="font/woff2" crossOrigin="anonymous" />
