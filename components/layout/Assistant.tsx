@@ -98,30 +98,30 @@ export function Assistant() {
 
   if (!open) {
     return (
-      <button ref={launcherRef} className={`ai-launcher${compact ? ' is-compact' : ''}`} onClick={() => setOpen(true)} aria-label="Open Rank Sniper AI assistant" aria-haspopup="dialog">
+      <button ref={launcherRef} className={`ai-launcher${compact ? ' is-compact' : ''}`} onClick={() => setOpen(true)} aria-label="Open the site guide" aria-haspopup="dialog">
         <span className="ai-orb"><Spark /></span>
-        <span><b>Rank Sniper AI</b><small>Ask a question</small></span>
+        <span><b>Site Guide</b><small>Find what you need</small></span>
       </button>
     );
   }
   return (
-    <section className={`ai-panel${expanded ? ' is-expanded' : ''}`} role="dialog" aria-label="Rank Sniper AI assistant" aria-modal="false">
+    <section className={`ai-panel${expanded ? ' is-expanded' : ''}`} role="dialog" aria-label="Site guide" aria-modal="false">
       <div className="ai-head">
         <span className="ai-orb"><Spark /></span>
         <div>
-          <b>Rank Sniper AI</b>
-          <small>{mode === 'live' ? 'AI assistant' : 'Site guide'}</small>
+          <b>Site Guide</b>
+          <small>Services, pricing and next steps</small>
         </div>
         <span className="spacer" />
         <button className="icon-btn" onClick={() => setExpanded((v) => !v)} aria-label={expanded ? 'Shrink panel' : 'Expand panel'}>{expanded ? <Collapse /> : <Expand />}</button>
-        <button className="icon-btn" onClick={() => { setOpen(false); }} aria-label="Minimize assistant"><Minus /></button>
+        <button className="icon-btn" onClick={() => { setOpen(false); }} aria-label="Minimize the site guide"><Minus /></button>
         <button className="icon-btn" onClick={() => { setMsgs([]); setOpen(false); }} aria-label="Close and clear conversation"><Close /></button>
       </div>
       <div className="ai-log" ref={logRef} aria-live="polite">
         {!msgs.length && (
           <>
             <div className="ai-scene" aria-hidden="true" />
-            <h2>How can I help?</h2>
+            <h2>Where would you like to go?</h2>
             <div className="ai-starters">{starters(path).map((s) => <button key={s} onClick={() => ask(s)}>{s}<Arrow width={16} height={16} /></button>)}</div>
           </>
         )}
@@ -138,7 +138,7 @@ export function Assistant() {
       </div>
       <form className="ai-form" onSubmit={(e) => { e.preventDefault(); void ask(input); }}>
         <label className="sr-only" htmlFor="ai-input">Ask a question</label>
-        <input id="ai-input" ref={inputRef} value={input} onChange={(e) => setInput(e.target.value)} placeholder="Ask a question…" maxLength={1500} autoComplete="off" />
+        <input id="ai-input" ref={inputRef} value={input} onChange={(e) => setInput(e.target.value)} placeholder="Search or ask, e.g. local SEO pricing" maxLength={1500} autoComplete="off" />
         <button type="submit" disabled={busy || !input.trim()} aria-label="Send"><Send /></button>
       </form>
       <p className="ai-notice">

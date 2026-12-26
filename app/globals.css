@@ -385,7 +385,7 @@ a.card:hover { transform: translateY(-4px); }
 @keyframes blink { 50% { opacity: 0.25; } }
 
 /* ---------- back to top + context CTA ---------- */
-.to-top { position: fixed; right: clamp(16px, 2vw, 32px); bottom: 96px; z-index: 65; width: 52px; height: 52px; display: grid; place-items: center; color: #fff; transition: opacity 0.3s, transform 0.3s var(--ease); }
+.to-top { position: fixed; right: clamp(16px, 2vw, 32px); bottom: 124px; z-index: 65; width: 52px; height: 52px; display: grid; place-items: center; color: #fff; transition: opacity 0.3s, transform 0.3s var(--ease); }
 .to-top[hidden] { display: grid; opacity: 0; pointer-events: none; transform: translateY(10px); }
 .to-top svg.ring { position: absolute; inset: 0; width: 52px; height: 52px; transform: rotate(-90deg); }
 .to-top .bg { position: absolute; inset: 5px; border-radius: 50%; background: rgba(16, 15, 16, 0.94); border: 1px solid var(--line-strong); transition: background 0.2s; }
@@ -399,21 +399,24 @@ a.card:hover { transform: translateY(-4px); }
 @media (max-width: 1100px) { .context-cta { display: none; } }
 
 /* ---------- footer ---------- */
-.site-footer { position: relative; background: #060606; border-top: 1px solid var(--line); overflow: hidden; }
+.site-footer { position: relative; background: #060606; border-top: 1px solid #5a3839; overflow: hidden; }
+.site-footer > .container { padding-top: 48px; }
 .footer-hero { position: relative; padding: clamp(52px, 5vw, 88px) 0; border-bottom: 1px solid var(--line); isolation: isolate; }
 .footer-hero .scene-bg::after { background: linear-gradient(90deg, rgba(6, 6, 6, 0.96) 0%, rgba(6, 6, 6, 0.75) 45%, rgba(6, 6, 6, 0.2) 100%), linear-gradient(180deg, #060606, transparent 25%, transparent 75%, #060606); }
 .footer-grid { display: grid; grid-template-columns: 1.3fr repeat(4, minmax(0, 1fr)); gap: clamp(28px, 3vw, 56px); padding: clamp(56px, 6vw, 96px) 0 48px; }
-.footer-grid h2 { font: 700 12px/1.2 var(--font-body); letter-spacing: 0.22em; text-transform: uppercase; color: var(--titanium); margin: 0 0 18px; }
+.footer-grid h2 { font: 700 12px/1.2 var(--font-body); letter-spacing: 0.22em; text-transform: uppercase; color: var(--titanium); margin: 0 0 18px; white-space: nowrap; }
 .footer-grid ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 9px; }
 .footer-grid a { font-size: 14.5px; color: var(--muted); transition: color 0.2s; }
 .footer-grid a:hover { color: #fff; }
 .footer-brand p { color: var(--muted); font-size: 15px; max-width: 34ch; margin: 22px 0 24px; }
 .footer-band { display: grid; grid-template-columns: 1.4fr 1fr 1fr; gap: clamp(24px, 3vw, 56px); padding: 36px 0; border-top: 1px solid var(--line); align-items: start; }
 .footer-band h2 { font: 700 17px/1.2 var(--font-display); color: #fff; margin: 0 0 6px; letter-spacing: -0.01em; }
-.newsletter-row { display: flex; gap: 0; margin-top: 14px; }
-.newsletter-row input { flex: 1; min-height: 48px; padding: 0 14px; background: #0b0b0b; border: 1px solid var(--line-strong); border-right: 0; color: #fff; }
-.newsletter-row input:focus { outline: none; border-color: var(--red); }
-.newsletter-row .btn { --bh: 48px; clip-path: none; }
+.newsletter-row { display: flex; gap: 10px; margin-top: 16px; max-width: 520px; }
+.newsletter-row input { flex: 1; min-height: 48px; padding: 0 16px; color: #fff; font-size: 15px; }
+.newsletter-row .btn { --bh: 48px; clip-path: none; padding: 0 26px; flex: none; }
+.newsletter-consent { margin-top: 14px; max-width: 520px; font-size: 13px; line-height: 1.5; color: var(--muted); }
+.newsletter-consent a { color: #fff; text-decoration: underline; text-underline-offset: 3px; }
+.footer-btn { --bh: 48px; padding: 0 26px; gap: 10px; }
 .utility-bar { border-top: 1px solid var(--line); padding: 20px 0 26px; font-size: 13px; color: var(--dim); }
 .utility-bar .container { display: flex; flex-wrap: wrap; gap: 12px 28px; justify-content: space-between; align-items: center; }
 .utility-bar nav { display: flex; flex-wrap: wrap; gap: 8px 24px; }
@@ -509,7 +512,6 @@ main > .section, main > section.section { content-visibility: auto; contain-intr
 .footer-grid a{overflow-wrap:anywhere}
 @media(max-width:640px){
  .newsletter-row{flex-direction:column;gap:10px}
- .newsletter-row input{border-right:1px solid var(--line-strong)}
  form .btn[type=submit]{min-width:0!important;width:100%;padding-inline:14px}
  .utility-bar{padding-bottom:78px}
  .footer-brand a{max-width:100%}

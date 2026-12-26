@@ -16,7 +16,7 @@ export default async function Privacy({ params }: { params: Promise<{ locale: st
         <li><strong>Visibility audit:</strong> business name, website address, industry and city or market, and, only if you request a strategist review, your email address. We fetch the public website you submit (its homepage, robots.txt and XML sitemap) to produce the results you see. Purpose: to deliver the audit and, if requested, follow up.</li>
         <li><strong>Contact form:</strong> name, email, optional company and website, topic and message, with a record of your consent. Purpose: to answer your enquiry.</li>
         <li><strong>Newsletter:</strong> email address with a record of your express consent (wording, date and source). No newsletter is sent until you confirm your subscription, and every message includes an unsubscribe mechanism, consistent with Canada’s Anti-Spam Legislation (CASL).</li>
-        <li><strong>Rank Sniper AI assistant:</strong> conversations are kept in your browser session. When live AI responses are enabled, your messages are sent to our AI service provider to generate a reply and are not stored on our servers. Do not share personal or confidential information in the assistant.</li>
+        <li><strong>Site Guide:</strong> conversations are kept in your browser session. When live AI responses are enabled, your messages are sent to our AI service provider to generate a reply and are not stored on our servers. Do not share personal or confidential information in the assistant.</li>
         <li><strong>Security data:</strong> to prevent abuse we apply rate limits using a one-way salted hash of your IP address. We do not store raw IP addresses with submissions.</li>
       </ul>
       <h2>Cookies and tracking</h2>

@@ -29,6 +29,7 @@ export function ServicePricingSection({ p, serviceName, short }: { p: ServicePri
   const [tierId, setTierId] = useState(selectable.find((t) => t.featured)?.id ?? selectable[0].id);
   const [care, setCare] = useState(false);
   const [picked, setPicked] = useState<string[]>([]);
+  const [more, setMore] = useState(false); // one toggle for the whole table keeps the cards level
   const tier = selectable.find((t) => t.id === tierId) ?? selectable[0];
 
   const est = useMemo(() => {
@@ -54,12 +55,16 @@ export function ServicePricingSection({ p, serviceName, short }: { p: ServicePri
           <div className="grid-3">
             {p.tiers.map((t) => (
               <article key={t.id} className="card" style={t.featured ? HL : undefined} aria-labelledby={`tier-${t.id}`}>
-                {t.featured && <span className="demo-tag" style={{ alignSelf: 'flex-start' }}>Most chosen</span>}
                 <h3 id={`tier-${t.id}`}>{t.name}</h3>
                 <p className="small muted" style={{ margin: 0 }}>{t.kind}</p>
                 <Price t={t} />
-                <ul className="checklist small" style={{ margin: '8px 0 6px' }}>{t.items.map((x) => <li key={x}>{x}</li>)}</ul>
+                <ul className="checklist small" style={{ margin: '8px 0 6px' }} id={`tier-items-${t.id}`}>
+                  {t.items.map((x) => <li key={x.t}><strong style={{ color: '#fff', fontWeight: 600 }}>{x.t}</strong>{more && <span className="muted" style={{ display: 'block', marginTop: 3 }}>{x.d}</span>}</li>)}
+                </ul>
                 <p className="small" style={{ color: 'var(--titanium)' }}>{t.meta}</p>
+                <button type="button" className="btn btn-text btn-sm" style={{ alignSelf: 'flex-start', minHeight: 32 }} aria-expanded={more} aria-controls={p.tiers.map((x) => `tier-items-${x.id}`).join(' ')} onClick={() => setMore((m) => !m)}>
+                  <span className="u">{more ? 'Show less' : 'Learn more'}</span>
+                </button>
                 <Link href={bookHref(p.slug, t.id)} className={`btn ${t.featured ? 'btn-primary' : 'btn-outline'} btn-sm`} style={{ marginTop: 'auto' }} onClick={() => selectable.some((s) => s.id === t.id) && setTierId(t.id)}>
                   Book a call about {t.name} <Arrow />
                 </Link>
@@ -119,4 +124,43 @@ export function ServicePricingSection({ p, serviceName, short }: { p: ServicePri
 /** Compact "from $X" line for service cards and lists. */
 export function FromPrice({ price, unit, fr = false }: { price: number; unit: Tier['unit']; fr?: boolean }) {
   return <span className="small" style={{ color: 'var(--titanium)' }}>{fr ? 'À partir de' : 'From'} <strong style={{ color: '#fff' }}>{fr ? `${price.toLocaleString('fr-CA')} $` : money(price)}</strong>{unit === 'month' ? (fr ? '/mois' : '/month') : ''}</span>;
+}
+
+/** Plan cards for /plans. One "Learn more" toggle expands every card so they stay level. */
+export function PlanCards({ plans, show }: { plans: import('@/content/plans').Plan[]; show: boolean }) {
+  const [more, setMore] = useState(false);
+  const pct = (p: { monthly: number; aLaCarte: number }) => Math.round((1 - p.monthly / p.aLaCarte) * 100);
+  return (
+    <div className="container grid-4">
+      {plans.map((p) => (
+        <article key={p.id} id={p.id} className="card" style={p.highlight ? HL : undefined}>
+          <h2 className="h3">{p.name}</h2>
+          {show ? (
+            <div>
+              <p style={{ font: '800 28px/1.1 var(--font-display)', color: '#fff', margin: 0 }}>From {money(p.monthly)}<span className="small muted">/month</span></p>
+              <p className="small muted" style={{ margin: '6px 0 0' }}>{p.setup ? `+ ${money(p.setup)} one-time setup` : 'No setup fee'}</p>
+              <p className="small" style={{ margin: '4px 0 0', color: 'var(--titanium)' }}>Worth {money(p.aLaCarte)}/month bought separately · <strong style={{ color: '#fff' }}>save {pct(p)}%</strong></p>
+            </div>
+          ) : <p className="eyebrow" style={{ color: 'var(--titanium)' }}>Pricing confirmed in your proposal</p>}
+          <p>{p.for}</p>
+          <p className="eyebrow" style={{ marginTop: 10 }}>Includes</p>
+          <ul className="checklist small" style={{ margin: 0 }} id={`plan-items-${p.id}`}>
+            {p.includes.map((x, i) => (
+              <li key={x}>
+                <strong style={{ color: '#fff', fontWeight: 600 }}>{x}</strong>
+                {more && p.details[i] && <span className="muted" style={{ display: 'block', marginTop: 3 }}>{p.details[i].d} <Link href={p.details[i].href} style={{ color: '#fff', textDecoration: 'underline' }}>Details</Link></span>}
+              </li>
+            ))}
+          </ul>
+          <p className="eyebrow" style={{ marginTop: 10 }}>Not included</p>
+          <ul className="small muted" style={{ margin: 0, paddingLeft: 18 }}>{p.notIncluded.map((x) => <li key={x}>{x}</li>)}</ul>
+          <p className="small" style={{ color: 'var(--titanium)' }}>{p.cadence}</p>
+          <button type="button" className="btn btn-text btn-sm" style={{ alignSelf: 'flex-start', minHeight: 32 }} aria-expanded={more} aria-controls={plans.map((x) => `plan-items-${x.id}`).join(' ')} onClick={() => setMore((m) => !m)}>
+            <span className="u">{more ? 'Show less' : 'Learn more'}</span>
+          </button>
+          <Link href={`/book?plan=${p.id}`} className={`btn ${p.highlight ? 'btn-primary' : 'btn-outline'} btn-sm`} style={{ marginTop: 'auto' }}>Book a call about {p.name.replace('Visibility ', '')} <Arrow /></Link>
+        </article>
+      ))}
+    </div>
+  );
 }

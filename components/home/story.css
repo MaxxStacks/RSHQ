@@ -48,9 +48,6 @@ body:has(dialog[open]){overflow:hidden}
 .story #start .display{font-size:clamp(40px,4.1vw,100px);max-width:14ch}
 .story #start .scene-bg{left:32%}
 .story #start .reveal{max-width:49%!important}
-body:has(.cinema) .footer-hero{display:none}
-.site-footer{border-top:1px solid #5a3839}
-.site-footer>.container{padding-top:48px}
 @media(min-width:1300px){
 .story #industries .grid-3{grid-template-columns:repeat(6,1fr);gap:14px}
 .story #industries .figure-frame{aspect-ratio:1.35!important}
@@ -104,7 +101,7 @@ body:has(.cinema) .footer-hero{display:none}
 body .ai-launcher,body .ai-launcher.is-compact{padding:4px;right:9px;bottom:9px}
 body .ai-launcher .ai-orb{width:34px;height:34px}
 body .ai-launcher>span:last-child{display:none}
-body .to-top{bottom:60px;right:5px;scale:.8}
+body .to-top{bottom:74px;right:5px;scale:.8}
 .story #platform .grid-4{grid-template-columns:1fr 1fr;gap:6px}
 .story #platform .panel{padding:13px}
 .story #platform .grid-4>div{padding:9px!important}

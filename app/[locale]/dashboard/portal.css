@@ -26,26 +26,88 @@
 }
 .gate-grid {
   display: grid;
-  grid-template-columns: 1.25fr 1fr;
+  grid-template-columns: 1.15fr 1fr;
   align-items: center;
-  gap: 6vw;
+  gap: clamp(40px, 6vw, 120px);
 }
-.gate-art {
-  background: #09090a url(/art/eco.webp) center bottom/100% auto no-repeat;
-  padding-bottom: 57%;
+.gate-art h1 {
+  font-size: clamp(38px, 3.6vw, 72px);
+  margin: 16px 0 18px;
 }
-.gate-art p:not(.eyebrow) {
-  max-width: 45ch;
+.gate-art > p:not(.eyebrow) {
+  max-width: 46ch;
   font-size: 17px;
+  margin: 0;
+}
+.gate-list {
+  list-style: none;
+  padding: 0;
+  margin: 26px 0 30px;
+  display: grid;
+  gap: 12px;
+  font-size: 15.5px;
+}
+.gate-list li {
+  display: flex;
+  gap: 12px;
+  align-items: flex-start;
+}
+.gate-list svg {
+  color: var(--red-text);
+  flex: none;
+  margin-top: 2px;
+}
+.gate-figure {
+  aspect-ratio: 16 / 7;
+  border-radius: 8px;
+  background: #09090a url(/art/eco.webp) center 62% / cover no-repeat;
+  border: 1px solid var(--line);
 }
 .gate-form {
-  width: min(100%, 455px);
+  width: min(100%, 470px);
+  justify-self: end;
   display: grid;
   gap: 18px;
+  background: #111113;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  padding: clamp(28px, 3vw, 44px);
+  box-shadow: 0 30px 80px #0008;
 }
 .gate-form h2 {
-  font-size: clamp(32px, 3.4vw, 67px);
-  margin: 0 0 12px;
+  font-size: clamp(30px, 2.4vw, 44px);
+  margin: 0;
+}
+.gate-sub {
+  margin: -8px 0 6px;
+  font-size: 15px;
+  color: var(--muted);
+}
+.gate-form .gate-forgot {
+  justify-self: end;
+  margin-top: -6px;
+}
+.gate-foot {
+  display: grid;
+  gap: 10px;
+  border-top: 1px solid var(--line);
+  padding-top: 20px;
+  font-size: 14px;
+}
+.gate-foot p {
+  margin: 0;
+}
+.gate-note {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  color: var(--muted);
+  font-size: 13px !important;
+  margin-top: 6px !important;
+}
+.gate-note svg {
+  color: var(--red-text);
+  flex: none;
 }
 .portal form {
   display: grid;
@@ -239,6 +301,7 @@ body:has(.desk) :is(.ai-launcher, .context-cta, .site-footer) {
   }
   .gate-form {
     margin: auto;
+    justify-self: center;
   }
   .gate-art {
     display: none;
@@ -250,6 +313,7 @@ body:has(.desk) :is(.ai-launcher, .context-cta, .site-footer) {
     content: "";
     height: clamp(100px, 18vh, 190px);
     background: url(/art/eco.webp) center 64% / cover;
+    border-radius: 6px;
   }
   .desk nav {
     gap: 14px;

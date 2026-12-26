@@ -12,7 +12,7 @@ const bodySchema = z.object({
   page: z.string().max(200).optional(),
 });
 
-const RULES = `You are Rank Sniper AI, the website assistant for Rank Sniper HQ (Search Intelligence Group), a search and AI visibility company serving Canadian businesses in English and French.
+const RULES = `You are the Site Guide, the website guide for Rank Sniper HQ (Search Intelligence Group), a search and AI visibility company serving Canadian businesses in English and French.
 
 Rules you must follow:
 - Answer ONLY from the APPROVED KNOWLEDGE below. If it does not cover the question, say so plainly and offer the free visibility audit (/visibility-audit) or a conversation with a strategist (/contact).

@@ -1,7 +1,6 @@
 import Link from 'next/link';
 import { Logo } from '@/components/brand/Logo';
-import { Arrow, Globe, Mail, Phone, User } from '@/components/icons';
-import { Media } from '@/components/ui/Media';
+import { Globe, Mail, Phone, User } from '@/components/icons';
 import { serviceGroups, industryLinks, resourceLinks, companyLinks } from '@/content/nav';
 import { site, socialLabel } from '@/lib/site';
 import { NewsletterForm } from './NewsletterForm';
@@ -14,20 +13,6 @@ export function Footer({ locale }: { locale: Locale }) {
   return (
     <footer className="site-footer" aria-labelledby="footer-title">
       <h2 id="footer-title" className="sr-only">Site footer</h2>
-      <section className="footer-hero">
-        <div className="scene-bg" aria-hidden="true"><Media id="MENU-01" alt="" sizes="100vw" /></div>
-        <div className="container split" style={{ alignItems: 'end' }}>
-          <div>
-            <p className="eyebrow eyebrow--red">Rank Sniper HQ · Search Intelligence Group</p>
-            <p className="h2" style={{ margin: '18px 0 20px' }}>Be found.<br />Be cited.<br /><em>Be recommended.</em></p>
-            <p className="lede">Search intelligence, AI visibility and digital authority for businesses that refuse to be invisible, in English and in French.</p>
-          </div>
-          <div style={{ display: 'flex', gap: 16, flexWrap: 'wrap', justifyContent: 'flex-end' }}>
-            <Link href="/visibility-audit" className="btn btn-primary">Request a Visibility Audit <Arrow /></Link>
-            <Link href="/book" className="btn btn-outline">Book a strategy call</Link>
-          </div>
-        </div>
-      </section>
       <div className="container">
         <div className="footer-grid">
           <div className="footer-brand">
@@ -40,7 +25,7 @@ export function Footer({ locale }: { locale: Locale }) {
             )}
           </div>
           <nav aria-labelledby="f-services"><h2 id="f-services">Services</h2><ul>{services.slice(0, 9).map((l) => <li key={l.href}><Link href={l.href}>{l.label.replace(/ \(.+\)$/, '')}</Link></li>)}<li><Link href="/services" style={{ color: 'var(--red-text)' }}>All services →</Link></li></ul></nav>
-          <nav aria-labelledby="f-more"><h2 id="f-more">Authority &amp; Intelligence</h2><ul>{services.slice(9).map((l) => <li key={l.href}><Link href={l.href}>{l.label}</Link></li>)}<li><Link href="/solutions">Solutions by need</Link></li></ul></nav>
+          <nav aria-labelledby="f-more"><h2 id="f-more">Authority &amp; Analysis</h2><ul>{services.slice(9).map((l) => <li key={l.href}><Link href={l.href}>{l.label}</Link></li>)}<li><Link href="/solutions">Solutions by need</Link></li></ul></nav>
           <nav aria-labelledby="f-ind"><h2 id="f-ind">Industries</h2><ul>{industryLinks.map((l) => <li key={l.href}><Link href={l.href}>{l.label}</Link></li>)}<li><Link href="/industries" style={{ color: 'var(--red-text)' }}>All industries →</Link></li></ul></nav>
           <nav aria-labelledby="f-res"><h2 id="f-res">Resources &amp; Company</h2><ul>{[...resourceLinks, ...companyLinks].filter((l, i, a) => a.findIndex((x) => x.href === l.href) === i).map((l) => <li key={l.href}><Link href={l.href}>{l.label}</Link></li>)}</ul></nav>
         </div>
@@ -53,7 +38,7 @@ export function Footer({ locale }: { locale: Locale }) {
           <div>
             <h2 style={{ display: 'flex', gap: 10, alignItems: 'center' }}><User width={18} height={18} /> Client access</h2>
             <p className="small muted">Reports, approvals and shared workspaces for active clients.</p>
-            <Link className="btn btn-outline btn-sm" href="/client-access">Client login</Link>
+            <Link className="btn btn-outline footer-btn" href="/client-access"><User width={16} height={16} /> Client login</Link>
           </div>
           <div>
             <h2 style={{ display: 'flex', gap: 10, alignItems: 'center' }}><Globe width={18} height={18} /> Language / Langue</h2>

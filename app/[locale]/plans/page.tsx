@@ -3,6 +3,7 @@ import Link from 'next/link';
 import { plans, planSaving, planAddons, commercialTerms } from '@/content/plans';
 import { CtaBand, JsonLd, PageHero, englishOnly } from '@/components/ui/Page';
 import * as I from '@/components/icons';
+import { PlanCards } from '@/components/ui/Pricing';
 import { graph, pageMeta } from '@/lib/seo';
 import { site } from '@/lib/site';
 
@@ -37,28 +38,7 @@ export default async function Plans({ params }: { params: Promise<{ locale: stri
       {show && <JsonLd data={ld} />}
       <PageHero eyebrow="Plans & pricing" title="Clear scope. Clear price." lede="Four managed programmes with public starting prices. Each starts with a strategy call and a written proposal that confirms scope, number of locations, languages and the final price before any commitment. Online checkout is intentionally not offered." media="AUTH-01" crumbs={[{ name: 'Home', path: '/' }, { name: 'Plans', path: '/plans' }]} />
       <section className="section section--tight">
-        <div className="container grid-4">
-          {plans.map((p) => (
-            <article key={p.id} id={p.id} className="card" style={p.highlight ? { borderColor: 'rgba(240, 0, 14,.55)', background: 'rgba(40,14,18,.6)' } : undefined}>
-              {p.highlight && <span className="demo-tag" style={{ alignSelf: 'flex-start' }}>Most chosen</span>}
-              <h2 className="h3">{p.name}</h2>
-              {show ? (
-                <div>
-                  <p style={{ font: '800 28px/1.1 var(--font-display)', color: '#fff', margin: 0 }}>From {$(p.monthly)}<span className="small muted">/month</span></p>
-                  <p className="small muted" style={{ margin: '6px 0 0' }}>{p.setup ? `+ ${$(p.setup)} one-time setup` : 'No setup fee'}</p>
-                  <p className="small" style={{ margin: '4px 0 0', color: 'var(--titanium)' }}>Worth {$(p.aLaCarte)}/month bought separately · <strong style={{ color: '#fff' }}>save {planSaving(p)}%</strong></p>
-                </div>
-              ) : <p className="eyebrow" style={{ color: 'var(--titanium)' }}>Pricing confirmed in your proposal</p>}
-              <p>{p.for}</p>
-              <p className="eyebrow" style={{ marginTop: 10 }}>Includes</p>
-              <ul className="checklist small" style={{ margin: 0 }}>{p.includes.map((x) => <li key={x}>{x}</li>)}</ul>
-              <p className="eyebrow" style={{ marginTop: 10 }}>Not included</p>
-              <ul className="small muted" style={{ margin: 0, paddingLeft: 18 }}>{p.notIncluded.map((x) => <li key={x}>{x}</li>)}</ul>
-              <p className="small" style={{ color: 'var(--titanium)' }}>{p.cadence}</p>
-              <Link href={`/book?plan=${p.id}`} className={`btn ${p.highlight ? 'btn-primary' : 'btn-outline'} btn-sm`} style={{ marginTop: 'auto' }}>Book a call about {p.name.replace('Visibility ', '')} <I.Arrow /></Link>
-            </article>
-          ))}
-        </div>
+        <PlanCards plans={plans} show={show} />
       </section>
 
       {show && (

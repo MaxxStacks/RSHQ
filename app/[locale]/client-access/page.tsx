@@ -1,7 +1,7 @@
 import { pageMeta } from "@/lib/seo";
 import { redirect } from "next/navigation";
 import { user } from "@/lib/portal";
-import { Arrow } from "@/components/icons";
+import { Arrow, Check, IcoShield } from "@/components/icons";
 import "../dashboard/portal.css";
 export const metadata = {
   ...pageMeta({
@@ -26,21 +26,21 @@ export default async function Login({
     <section className="portal gate">
       <div className="container gate-grid">
         <div className="gate-art">
-          <div>
-            <p className="eyebrow eyebrow--red">Rank Sniper HQ</p>
-            <h1>
-              Your visibility.
-              <br />
-              In focus.
-            </h1>
-            <p>
-              Place orders, check your plan and
-              review deliverables with your strategist.
-            </p>
-          </div>
+          <p className="eyebrow eyebrow--red">Client portal</p>
+          <h1>Your visibility workspace.</h1>
+          <p>
+            One secure place for your plan, deliverables and reporting, shared
+            with your strategist.
+          </p>
+          <ul className="gate-list">
+            <li><Check width={18} height={18} /> Monthly reports with every figure sourced and dated</li>
+            <li><Check width={18} height={18} /> Review and approve deliverables before they go live</li>
+            <li><Check width={18} height={18} /> Request work and follow each order to completion</li>
+            <li><Check width={18} height={18} /> Message your strategist and keep the history in one place</li>
+          </ul>
+          <div className="gate-figure" aria-hidden="true" />
         </div>
         <div className="gate-form">
-          <p className="eyebrow eyebrow--red">Client portal</p>
           <h2>
             {owner
               ? "Set up your admin account"
@@ -48,8 +48,17 @@ export default async function Login({
                 ? "Set your password"
                 : reset
                   ? "Recover access"
-                  : "Welcome back"}
+                  : "Sign in"}
           </h2>
+          <p className="gate-sub">
+            {owner
+              ? "Use the owner code from your hosting settings to create the first admin account."
+              : activate
+                ? "Enter the code your strategist sent you, then choose a password."
+                : reset
+                  ? "We verify your identity before any password is changed."
+                  : "Use the email address your strategist invited."}
+          </p>
           {reset ? (
             <>
               <p>
@@ -110,7 +119,7 @@ export default async function Login({
                 </p>
               )}
               {!activate && !owner && (
-                <a href="?mode=reset">Forgot password?</a>
+                <a href="?mode=reset" className="gate-forgot">Forgot password?</a>
               )}
               <button className="btn btn-primary">
                 {activate || owner ? "Set password and sign in" : "Sign in"}{" "}
@@ -118,18 +127,27 @@ export default async function Login({
               </button>
             </form>
           )}
-          {activate || owner || reset ? (
-            <a href="/client-access">← Back to login</a>
-          ) : (
-            <>
-              <p>
-                First visit? <a href="?mode=activate">Activate your account</a>
-              </p>
-              <a className="preview-link" href="/client-access/preview">
-                Preview a sample dashboard →
-              </a>
-            </>
-          )}
+          <div className="gate-foot">
+            {activate || owner || reset ? (
+              <a href="/client-access">← Back to sign in</a>
+            ) : (
+              <>
+                <p>
+                  First visit? <a href="?mode=activate">Activate your account</a>
+                </p>
+                <p>
+                  Not a client yet? <a href="/book">Book a strategy call</a>
+                </p>
+                <a className="preview-link" href="/client-access/preview">
+                  Preview a sample dashboard →
+                </a>
+              </>
+            )}
+            <p className="gate-note">
+              <IcoShield width={16} height={16} /> We will never ask for your
+              password by email or phone.
+            </p>
+          </div>
         </div>
       </div>
     </section>

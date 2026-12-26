@@ -12,7 +12,9 @@ export interface Plan {
   aLaCarte: number;
   builtFrom: { label: string; value: number }[];
   highlight?: boolean;
-  includes: string[];
+  includes: string[]; // six lines per plan so cards stay level
+  /** "Learn more" explanation for each line of `includes`, same order, plus the service page it belongs to. */
+  details: { d: string; href: string }[];
   notIncluded: string[];
   cadence: string;
 }
@@ -23,7 +25,15 @@ export const plans: Plan[] = [
     builtFrom: [{ label: 'AI Visibility Monitoring · Starter', value: 149 }, { label: 'Citation Management · Essentials', value: 99 }, { label: 'Rank tracking (50 keywords)', value: 79 }],
     aLaCarte: 327,
     for: 'Businesses that want a clear, recurring view of where they appear before committing to execution work.',
-    includes: ['Tracked search positions for an agreed keyword set', 'Recurring AI-answer sampling for agreed prompts across selected platforms', 'Google Business Profile and core listing checks', 'Monthly plain-language visibility report', 'Quarterly recommendations call'],
+    includes: ['Tracked search positions for an agreed keyword set', 'Recurring AI-answer sampling for agreed prompts across selected platforms', 'Accuracy review of how AI describes you', 'Google Business Profile and core listing checks', 'Monthly plain-language visibility report', 'Quarterly recommendations call'],
+    details: [
+      { d: 'Weekly positions for 50 agreed searches, by market.', href: '/services/seo' },
+      { d: '25 prompts sampled monthly across ChatGPT, Gemini and Perplexity, with mentions and cited sources logged.', href: '/services/ai-visibility-monitoring' },
+      { d: 'AI descriptions of your business checked for wrong or outdated facts.', href: '/services/ai-visibility-monitoring' },
+      { d: 'Your profile and 40 core listings monitored for unwanted changes.', href: '/services/citation-management' },
+      { d: 'What changed and why, with every figure labelled by source and date.', href: '/plans' },
+      { d: 'A 30-minute call each quarter with recommendations for what to do next.', href: '/book' },
+    ],
     notIncluded: ['Implementation work on your website', 'Content production', 'Listing corrections'],
     cadence: 'Monthly reporting',
   },
@@ -33,6 +43,14 @@ export const plans: Plan[] = [
     aLaCarte: 1527,
     for: 'Single-location businesses that need the technical, local and structured-data fundamentals done properly.',
     includes: ['Everything in Monitor', 'Technical SEO audit and prioritized fix plan', 'Organization / LocalBusiness and service schema implementation', 'Core citation clean-up and consistency programme', 'Google Business Profile optimization', 'On-page optimization of priority pages'],
+    details: [
+      { d: 'Search positions, AI-answer sampling, listing checks, monthly report and quarterly call.', href: '/plans#monitor' },
+      { d: 'A Starter technical audit (up to 100 URLs) with every issue ranked by impact and effort.', href: '/services/technical-seo' },
+      { d: 'Organization, WebSite, LocalBusiness and service markup, validated and monitored monthly.', href: '/services/schema' },
+      { d: 'Your 40 core listings corrected or claimed, then monitored so errors do not return.', href: '/services/citation-management' },
+      { d: 'Categories, services, posts, Q&A and photos managed, with monthly geo-grid tracking.', href: '/services/local-seo' },
+      { d: '2 priority pages improved each month for search intent, structure and internal links.', href: '/services/content-optimization' },
+    ],
     notIncluded: ['Ongoing content programme', 'Digital PR and earned-mention outreach'],
     cadence: 'Monthly execution and reporting',
   },
@@ -41,7 +59,15 @@ export const plans: Plan[] = [
     builtFrom: [{ label: 'Everything in Foundation', value: 1527 }, { label: 'GEO and AEO content (2 pieces per month)', value: 1025 }, { label: 'Entity Optimization · Essentials', value: 600 }, { label: 'AI monitoring upgrade to Standard', value: 150 }],
     aLaCarte: 3302,
     for: 'Competitive markets where search, answer engines and AI platforms all influence the buying decision.',
-    includes: ['Everything in Foundation', 'SEO, GEO and AEO content programme built from question research', 'Entity optimization across your site and key profiles', 'AI visibility monitoring with competitor comparison', 'Monthly strategy session'],
+    includes: ['Everything in Foundation', 'SEO, GEO and AEO content programme built from question research', '2 citation-ready pieces per month', 'Entity optimization across your site and key profiles', 'AI visibility monitoring with competitor comparison', 'Monthly strategy session'],
+    details: [
+      { d: 'Technical, schema, citations, Business Profile and on-page work, plus monitoring.', href: '/plans#foundation' },
+      { d: 'Content planned from the real questions your buyers ask in search and AI tools.', href: '/services/aeo' },
+      { d: 'Specific, well-sourced content that AI systems can quote and attribute.', href: '/services/geo' },
+      { d: 'Your organization described consistently, with sameAs connections and author pages.', href: '/services/entity-optimization' },
+      { d: '75 prompts across 5 AI platforms, compared with 3 competitors, with accuracy alerts.', href: '/services/ai-visibility-monitoring' },
+      { d: 'A monthly working session with your strategist to review results and priorities.', href: '/book' },
+    ],
     notIncluded: ['Bilingual EN/FR optimization (available as an add-on)', 'Multi-location rollouts beyond the agreed scope'],
     cadence: 'Monthly execution, reporting and strategy',
   },
@@ -51,6 +77,14 @@ export const plans: Plan[] = [
     aLaCarte: 6652,
     for: 'Multi-location brands and category leaders building durable authority and competitive intelligence.',
     includes: ['Everything in Growth', 'Digital authority programme: original resources and earned references', 'Reputation and review-response programme', 'Competitive intelligence reporting', 'Multi-location citation and schema governance', 'Dedicated strategist'],
+    details: [
+      { d: 'The full Growth programme across search, answers, entities and AI monitoring.', href: '/plans#growth' },
+      { d: 'A linkable asset each quarter, digital PR outreach and expert profiles. Never sold per link.', href: '/services/digital-authority' },
+      { d: 'Review monitoring and up to 20 professional responses per month, with trend tracking.', href: '/services/reputation-management' },
+      { d: 'A Standard competitive report every quarter: 5 competitors, search, maps and AI answers.', href: '/services/competitive-intelligence' },
+      { d: 'One source of truth for every branch, so listings and markup stay consistent.', href: '/solutions#multi-location' },
+      { d: 'One named strategist who knows your business and owns your roadmap.', href: '/book' },
+    ],
     notIncluded: ['Paid advertising management'],
     cadence: 'Monthly execution with dedicated strategist',
   },
