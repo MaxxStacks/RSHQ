@@ -25,6 +25,24 @@ const CARD_NAME: Record<'en' | 'fr', Record<string, string>> = {
   fr: { 'rv-dealerships': 'Concessions VR', automotive: 'Automobile', 'home-services': 'Résidentiel', healthcare: 'Santé', legal: 'Juridique', manufacturing: 'Manufacturier' },
 };
 
+// Short card titles and summaries so the homepage insight cards line up (one-line title, equal-length summary).
+const INSIGHT_CARD: Record<'en' | 'fr', Record<string, [string, string]>> = {
+  en: {
+    'seo-geo-aeo-aio-explained': ['SEO, GEO, AEO and AIO', 'What each discipline covers, where the four overlap and which one deserves your attention and budget first.'],
+    'how-ai-assistants-choose-businesses': ['How AI picks businesses', 'What AI providers have said publicly about recommendations, what is still unknown and the steps worth taking now.'],
+    'structured-data-checklist-local-businesses': ['A structured data checklist', 'The schema types most local businesses need, the properties that matter and how to validate your markup properly.'],
+    'citation-consistency-nap-accuracy': ['Why NAP accuracy matters', 'Why consistent business details across directories still matter to search and AI, and how to audit and fix them.'],
+    'bilingual-search-canada-english-french': ['Bilingual search in Canada', 'How to get found in both English and French across search engines, maps and AI assistants for Canadian markets.'],
+  },
+  fr: {
+    'seo-geo-aeo-aio-explained': ['SEO, GEO, AEO et AIO', 'Ce que couvre chaque discipline, leurs recoupements et laquelle mérite votre attention et votre budget en premier.'],
+    'how-ai-assistants-choose-businesses': ['Comment l’IA recommande', 'Ce que les fournisseurs d’IA ont dit des recommandations, ce qui reste inconnu et les gestes à poser dès maintenant.'],
+    'structured-data-checklist-local-businesses': ['Les données structurées', 'Les types de schéma utiles aux entreprises locales, les propriétés qui comptent et comment bien valider le balisage.'],
+    'citation-consistency-nap-accuracy': ['Pourquoi le NAP compte', 'Pourquoi la cohérence de vos coordonnées dans les annuaires compte encore pour la recherche, et comment la corriger.'],
+    'bilingual-search-canada-english-french': ['La recherche bilingue', 'Comment être trouvé en anglais et en français dans les moteurs, les cartes et les assistants d’IA au Canada.'],
+  },
+};
+
 function Points({ items }: { items: string[] }) {
   return <ul className="checklist">{items.map((p) => <li key={p}>{p}</li>)}</ul>;
 }
@@ -210,8 +228,8 @@ export function HomeSections({ c, auditLabels, locale }: { c: HomeCopy; auditLab
             {insights.slice(0, 3).map((a,idx) => (
               <Link key={a.slug} href={`/insights/${a.slug}`} className="card reveal">
                 <div className="figure-frame"><Media id={['CIT-01','GEO-01','LOCAL-01'][insights.indexOf(a)]||'ECO-01'} alt=""/></div><span className="eyebrow eyebrow--red">{kindL(a.kind, locale)} · {a.readingMinutes} min</span>
-                <h3>{a.title}</h3>
-                <p>{a.summary}</p>
+                <h3>{INSIGHT_CARD[locale][a.slug]?.[0] ?? a.title}</h3>
+                <p>{INSIGHT_CARD[locale][a.slug]?.[1] ?? a.summary}</p>
                 <span className="card-more">{c.insights.read} <I.Arrow /></span>
               </Link>
             ))}
