@@ -163,7 +163,16 @@ import {
   PlatformDemo,
   CompetitiveDemo,
 } from "@/components/home/Demos";
-import { industriesL, insightsL, homeFaqL, kindL } from "@/content/i18n";
+import { site } from "@/lib/site";
+import {
+  plansL,
+  moneyL,
+  commercialTermsL,
+  industriesL,
+  insightsL,
+  homeFaqL,
+  kindL,
+} from "@/content/i18n";
 
 function Head({
   eyebrow,
@@ -346,6 +355,60 @@ function PreviewSections({
 }) {
   const t = (en: string, fr: string) => (locale === "fr" ? fr : en);
   const L = (p: string) => p; // LocaleLink adds /fr on French pages
+  const offers = plansL(locale);
+  const highlights: Record<string, string[]> = {
+    monitor: [
+      t(
+        "50 search terms tracked weekly",
+        "50 recherches suivies chaque semaine",
+      ),
+      t(
+        "25 monthly prompts across 3 AI platforms",
+        "25 requêtes mensuelles sur 3 plateformes IA",
+      ),
+      t("40 listings checked for errors", "40 fiches vérifiées"),
+      t(
+        "Monthly report and quarterly call",
+        "Rapport mensuel et appel trimestriel",
+      ),
+    ],
+    foundation: [
+      t("Everything in Monitor", "Tout le forfait Suivi"),
+      t(
+        "Technical audit of up to 100 URLs",
+        "Audit technique de 100 URL maximum",
+      ),
+      t(
+        "Schema, business profile and listing fixes",
+        "Balisage, profil et fiches corrigés",
+      ),
+      t("2 pages improved each month", "2 pages optimisées par mois"),
+    ],
+    growth: [
+      t("Everything in Foundation", "Tout le forfait Fondation"),
+      t("2 new pieces of content each month", "2 nouveaux contenus par mois"),
+      t(
+        "75 prompts, 5 AI platforms, 3 competitors",
+        "75 requêtes, 5 plateformes IA, 3 concurrents",
+      ),
+      t("Monthly strategy session", "Séance stratégique mensuelle"),
+    ],
+    authority: [
+      t("Everything in Growth", "Tout le forfait Croissance"),
+      t(
+        "Up to 20 review replies a month",
+        "Jusqu’à 20 réponses aux avis par mois",
+      ),
+      t(
+        "Quarterly reports on 5 competitors",
+        "Bilan trimestriel de 5 concurrents",
+      ),
+      t(
+        "Multi-location oversight and a dedicated strategist",
+        "Suivi multisite et stratège attitré",
+      ),
+    ],
+  };
   const industries = industriesL(locale),
     insights = insightsL(locale),
     homeFaq = homeFaqL(locale);
@@ -861,241 +924,154 @@ function PreviewSections({
         <style>{`
         body:has(#plans .tiers) .ai-launcher{padding:5px;right:9px}
         body:has(#plans .tiers) .ai-launcher>span:last-child{display:none}
-        #plans{scroll-margin-top:72px;background:radial-gradient(ellipse at 50% 42%,#330e1360,transparent 59%),#09090a}
-        #plans .tierHead{text-align:center;max-width:940px;margin:0 auto 42px}
-        #plans .tierHead h2{margin:16px 0}
-        #plans .tierHead p:last-child{max-width:65ch;margin:auto;color:#bcbcc1}
-        #plans .tiers{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
-        #plans .tier{border:1px solid #ffffff26;border-radius:14px;background:linear-gradient(135deg,#1b1b1e,#101012 70%);padding:clamp(22px,2.15vw,38px);display:grid;grid-template-rows:subgrid;grid-row:span 6;gap:18px;position:relative}
-        #plans .tier.hot{border-color:#fa2339;background:radial-gradient(ellipse at 95% 0,#74111e80,transparent 58%),linear-gradient(140deg,#241217,#100f11 75%);box-shadow:0 0 46px #fa001014}
-        #plans .tier h3{font:800 clamp(25px,2vw,34px)/1.15 var(--font-display);letter-spacing:-.035em;display:flex;align-items:center;gap:12px;margin:0}
-        #plans .tier h3 svg{color:#ff3947;width:30px;height:30px}
-        #plans .tier p,#plans .managed p{margin:0;color:#c6c5cc;line-height:1.55}
-        #plans .cost{display:flex;align-items:baseline;gap:9px;flex-wrap:wrap;font-size:14px;color:#bdbcc4}
-        #plans .cost strong{font:800 clamp(46px,4.1vw,68px)/1 var(--font-display);letter-spacing:-.055em;color:white}
-        #plans .tier ul{list-style:none;display:grid;align-content:start;gap:12px;padding:0;margin:0;color:#e6e4e4;font-size:15px}
-        #plans .tier li{display:flex;gap:10px;line-height:1.45}
-        #plans .tier li:before{content:'✓';color:#ff4054;font-weight:800}
-        #plans .inc{border-top:1px solid #ffffff24;padding-top:22px;font-weight:700;font-size:15px}
-        #plans .tier .btn{width:100%;margin-top:8px;white-space:normal;text-align:center}
-        #plans .badge{position:absolute;top:-13px;right:22px;background:#df0014;border-radius:5px;padding:6px 12px;font-size:11px;text-transform:uppercase;letter-spacing:.09em;font-weight:700}
-        #plans .managed{display:flex;align-items:center;justify-content:space-between;gap:30px;padding:36px 4%;border-radius:14px;border:1px solid #ffffff29;background:linear-gradient(90deg,#0b0b0cec 10%,#0b0b0c9e 60%,#0b0b0cdd),url(/art/cta.webp) 55% 52%/cover;margin-top:24px}
-        #plans .managed h3{font:800 32px/1.1 var(--font-display);margin:8px 0}
-        #plans .managed p{max-width:56ch}
-        #plans .managed strong{font:800 34px var(--font-display);color:white}
-        #plans .managed div:last-child{flex:none;display:grid;gap:10px}
-        #plans .matrix{margin-top:22px;border-block:1px solid #ffffff28}
-        #plans summary{padding:22px 0;cursor:pointer;text-align:center;font-weight:700;list-style:none}
-        #plans summary:after{content:'＋';margin-left:12px;color:#ff3547}
-        #plans details[open] summary:after{content:'−'}
-        #plans table{width:100%;table-layout:fixed;border-collapse:collapse;margin-bottom:24px}
-        #plans th,#plans td{padding:14px 10px;border-top:1px solid #ffffff20;text-align:center;font-size:15px}
-        #plans th:first-child{text-align:left;width:37%}
-        #plans tr>:nth-child(3){background:#ec00100d}
-        #plans .enterprise{text-align:center;margin:28px 0 0;display:block}
-        @media(max-width:960px){#plans .tiers{grid-template-columns:1fr;gap:28px}#plans .tier{display:flex;flex-direction:column;gap:14px}#plans .managed{flex-direction:column;align-items:start;padding:24px}#plans .managed div:last-child{width:100%}#plans .tierHead{text-align:left}#plans th,#plans td{font-size:clamp(11px,2.75vw,15px);padding:12px 2px;overflow-wrap:anywhere}#plans .tier .btn{padding-inline:10px}}
-        `}</style>
+#plans{scroll-margin-top:72px;background:radial-gradient(ellipse at 60% 45%,#30080d80,transparent 58%),#09090b}
+#plans .heading{text-align:center;max-width:900px;margin:auto}
+#plans h2{margin:14px 0}
+#plans .heading>p:last-child{max-width:70ch;margin:auto;color:#ccc;line-height:1.6}
+#plans .tiers{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;margin:42px 0 26px}
+#plans .offer{background:#111114;border:1px solid #333337;border-radius:12px;overflow:hidden;display:grid;grid-template-rows:subgrid;grid-row:span 4;gap:20px;padding-bottom:23px}
+#plans .offer.hot{background:linear-gradient(160deg,#340a10,#141113 66%);border-color:#f01c32;box-shadow:0 8px 55px #eb001014}
+#plans .portrait{position:relative;min-height:160px;padding:22px;display:flex;align-items:end;isolation:isolate}
+#plans .portrait img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-2;transition:transform .55s}
+#plans .portrait:after{content:'';position:absolute;inset:0;background:linear-gradient(transparent 20%,#1010139c 55%,#111114);z-index:-1}
+#plans .portrait h3{font:800 clamp(23px,1.7vw,32px)/1.04 var(--font-display);letter-spacing:-.035em;margin:0;color:white}
+#plans .rate,#plans .items,#plans .offer .btn{margin-inline:clamp(16px,1.5vw,26px)}
+#plans .rate{font-size:14px;color:#b8b8be;line-height:1.6}
+#plans .rate b{font:800 clamp(36px,3vw,55px)/1.2 var(--font-display);color:white;letter-spacing:-.055em}
+#plans .rate small{display:block;font-size:13px;color:#ddd}
+#plans .items{list-style:none;padding:16px 0 0;border-top:1px solid #ffffff24;display:grid;align-content:start;gap:13px;margin-block:0}
+#plans .items li{display:flex;gap:10px;color:#ebebee;line-height:1.4;font-size:14px}
+#plans .items li:before{content:'✓';color:#ff4559;font-weight:bold}
+#plans .offer .btn{padding:14px 10px;font-size:14px;white-space:normal}
+#plans .scope{background:#111114;border:1px solid #343439;border-radius:12px;padding:clamp(18px,3vw,48px)}
+#plans .scope summary{display:flex;gap:12px;justify-content:space-between;cursor:pointer;list-style:none;font-weight:700;align-items:center;padding:18px 0}
+#plans .scope summary:after{content:'＋';color:#ff3d51}
+#plans .scope details[open] summary:after{content:'−'}
+#plans .scope details{border-top:1px solid #33333a}
+#plans .scope h3{font:800 clamp(24px,2.3vw,38px)/1.1 var(--font-display);margin:0 0 18px}
+#plans .scope ol{display:grid;grid-template-columns:1fr 1fr;list-style:none;padding:0;margin:0 0 18px;gap:20px 36px}
+#plans .scope li,#plans .scope p{color:#c9c9ce;font-size:15px;line-height:1.55}
+#plans .scope li b{display:block;color:white;margin-bottom:4px}
+#plans .scope p{border-left:2px solid #dc1127;padding-left:15px;margin:18px 0}
+#plans .terms{margin:0 0 24px;padding-left:20px}
+#plans .terms li{margin-bottom:10px}
+#plans .closing{text-align:center;margin-top:32px}
+@media(max-width:1150px){#plans .tiers{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:670px){#plans .tiers,#plans .scope ol{grid-template-columns:1fr}#plans .heading{text-align:left}#plans .offer{gap:15px}#plans .portrait{min-height:143px}#plans .scope summary{font-size:15px}}
+`}</style>
         <div className="container">
-          <div className="tierHead">
+          <div className="heading">
             <p className="eyebrow eyebrow--red">
-              {t("Plans & pricing", "Forfaits et tarifs")}
+              {t("Managed services / CAD", "Services gérés / CAD")}
             </p>
             <h2 className="h2" id="plans-t">
-              {t("Choose your plan.", "Choisissez votre forfait.")}
+              {t("What do you need us to do?", "Quel travail nous confier?")}
             </h2>
             <p>
               {t(
-                "Track your visibility, get edits ready for review or publish them with your approval. Proposed monthly prices in USD.",
-                "Suivez votre visibilité, révisez les textes proposés ou autorisez leur publication. Tarifs mensuels proposés en dollars américains.",
+                "Start with monitoring or have our team improve your site, write content and manage multiple locations. Monthly plans have a three-month minimum. We confirm scope and fees in writing.",
+                "Choisissez le suivi seul ou confiez-nous votre site, vos contenus et vos établissements. Engagement minimal de trois mois. Nous confirmons le mandat et les frais par écrit.",
               )}
             </p>
           </div>
           <div className="tiers">
-            {[
-              {
-                name: "Monitor",
-                price: 99,
-                Icon: I.IcoSEO,
-                desc: t(
-                  "For teams that make their own website changes and want to know where to start.",
-                  "Pour les équipes qui modifient leur site et veulent savoir par où commencer.",
-                ),
-                inc: t("Your monthly report", "Votre rapport mensuel"),
-                features: [
-                  t(
-                    "Sampled AI answers and mentions",
-                    "Réponses IA et mentions observées",
-                  ),
-                  t(
-                    "Competitor comparisons",
-                    "Comparaisons avec la concurrence",
-                  ),
-                  t("Links to cited sources", "Liens vers les sources citées"),
-                  t(
-                    "Prioritized website fixes",
-                    "Correctifs classés par priorité",
-                  ),
-                ],
-              },
-              {
-                name: "Optimize",
-                price: 199,
-                Icon: I.IcoAEO,
-                desc: t(
-                  "For teams that want finished drafts they can review and publish themselves.",
-                  "Pour les équipes qui souhaitent réviser et publier elles-mêmes les textes proposés.",
-                ),
-                inc: t(
-                  "Everything in Monitor, plus",
-                  "Tout le forfait Monitor, plus",
-                ),
-                features: [
-                  t(
-                    "Service page rewrites",
-                    "Réécriture des pages de services",
-                  ),
-                  t(
-                    "Answers to customer questions",
-                    "Réponses aux questions des clients",
-                  ),
-                  t("Structured data drafts", "Modèles de données structurées"),
-                  t(
-                    "Instructions for your developer",
-                    "Consignes pour votre développeur",
-                  ),
-                ],
-              },
-              {
-                name: "Autopilot",
-                price: 399,
-                Icon: I.IcoAIO,
-                desc: t(
-                  "For teams that want approved edits published directly to a supported website.",
-                  "Pour publier les modifications approuvées directement sur un site compatible.",
-                ),
-                inc: t(
-                  "Everything in Optimize, plus",
-                  "Tout le forfait Optimize, plus",
-                ),
-                features: [
-                  t("Website connection", "Connexion au site Web"),
-                  t(
-                    "Approval before each update",
-                    "Approbation avant chaque mise à jour",
-                  ),
-                  t(
-                    "Publishing on supported sites",
-                    "Publication sur les sites compatibles",
-                  ),
-                  t(
-                    "Change history and verification",
-                    "Historique et vérification",
-                  ),
-                ],
-              },
-            ].map(({ name, price, Icon, desc, inc, features }, i) => (
-              <article key={name} className={i === 1 ? "tier hot" : "tier"}>
-                {i === 1 && (
-                  <span className="badge">
-                    {t("Recommended", "Recommandé")}
-                  </span>
-                )}
-                <h3>
-                  <Icon />
-                  {name}
-                </h3>
-                <div className="cost">
-                  <strong>{t("$" + price, price + " $")}</strong> USD /{" "}
-                  {t("month", "mois")}
+            {offers.map((p, i) => (
+              <article
+                key={p.id}
+                className={"offer" + (p.highlight ? " hot" : "")}
+              >
+                <div className="portrait">
+                  <img
+                    loading="lazy"
+                    src={
+                      "/art/" +
+                      ["platform", "schema", "geo", "auth"][i] +
+                      ".webp"
+                    }
+                    alt=""
+                  />
+                  <h3>{p.name}</h3>
                 </div>
-                <p>{desc}</p>
-                <div className="inc">{inc}</div>
-                <ul>
-                  {features.map((f) => (
+                <div className="rate">
+                  {site.showPlanPrices ? (
+                    <>
+                      <small>
+                        {t(
+                          "From • CAD before tax",
+                          "À partir de • CAD avant taxes",
+                        )}
+                      </small>
+                      <b>{moneyL(p.monthly, locale)}</b> / {t("month", "mois")}
+                      <small>
+                        {p.setup
+                          ? t("One-time setup ", "Frais initiaux ") +
+                            moneyL(p.setup, locale)
+                          : t("No setup fee", "Aucuns frais initiaux")}
+                      </small>
+                    </>
+                  ) : (
+                    p.cadence
+                  )}
+                </div>
+                <ul className="items">
+                  {(highlights[p.id] || p.includes).map((f) => (
                     <li key={f}>{f}</li>
                   ))}
                 </ul>
                 <Link
-                  className={i === 1 ? "btn btn-primary" : "btn btn-outline"}
-                  href={"/contact?plan=" + name}
+                  className={
+                    p.highlight ? "btn btn-primary" : "btn btn-outline"
+                  }
+                  href={"/plans#" + p.id}
+                  aria-label={
+                    p.name + " — " + t("View plan", "Voir le forfait")
+                  }
                 >
-                  {t("Ask about ", "Découvrir ")}
-                  {name} <I.Arrow />
+                  {t("View plan", "Voir le forfait")} <I.Arrow />
                 </Link>
               </article>
             ))}
           </div>
-          <details className="matrix">
-            <summary>
-              {t("Compare all three plans", "Comparer les trois forfaits")}
-            </summary>
-            <table>
-              <thead>
-                <tr>
-                  {[
-                    t("Monthly features", "Fonctionnalités"),
-                    "Monitor",
-                    "Optimize",
-                    "Autopilot",
-                  ].map((v) => (
-                    <th scope="col" key={v}>
-                      {v}
-                    </th>
+          <div className="scope">
+            <h3>{t("What you receive", "Ce que vous recevez")}</h3>
+            {offers.map((p, i) => (
+              <details key={p.id} open={i === 0}>
+                <summary>
+                  {p.name} · {p.cadence}
+                </summary>
+                <ol>
+                  {p.includes.map((label, j) => (
+                    <li key={label}>
+                      <b>{label}</b>
+                      {p.details[j]?.d}
+                    </li>
                   ))}
-                </tr>
-              </thead>
-              <tbody>
-                {[
-[t("AI answers and sources","Réponses IA et sources"),0],
-[t("Competitor comparison","Analyse concurrentielle"),0],
-[t("Monthly action list","Priorités mensuelles"),0],
-[t("Service page copy","Textes des pages"),1],
-[t("Customer FAQs","Questions fréquentes"),1],
-[t("Structured data drafts","Données structurées"),1],
-[t("Developer instructions","Instructions techniques"),1],
-[t("Website connection","Connexion au site"),2],
-[t("Approval workflow","Approbations"),2],
-[t("Change log and verification","Historique et vérification"),2]
-].map(([feature,minimum])=><tr key={String(feature)}><th scope="row">{feature}</th>{[0,1,2].map(level=><td key={level}>{level>=Number(minimum)?t("Yes","Oui"):"—"}</td>)}</tr>)}
-<tr><th scope="row">{t("Who writes the edits?","Qui rédige?")}</th><td>{t("Your team","Votre équipe")}</td><td>RSHQ</td><td>RSHQ</td></tr>
-<tr><th scope="row">{t("Who publishes?","Qui publie?")}</th><td>{t("Your team","Votre équipe")}</td><td>{t("Your team","Votre équipe")}</td><td>{t("RSHQ after approval","RSHQ après accord")}</td></tr>
-</tbody>
-            </table>
-          </details>
-          <div className="managed">
-            <div>
-              <span className="eyebrow eyebrow--red">
-                {t("Managed service", "Service géré")}
-              </span>
-              <h3>
+                </ol>
+                <p>
+                  <b>{t("Outside this plan", "Non compris")}</b> ·{" "}
+                  {p.notIncluded.join(" · ")}
+                </p>
+              </details>
+            ))}
+            <details>
+              <summary>
                 {t(
-                  "Prefer a dedicated strategist?",
-                  "Besoin d’un stratège attitré?",
+                  "Terms, add-ons and commitments",
+                  "Conditions, options et engagements",
                 )}
-              </h3>
-              <p>
-                {t(
-                  "Our team sets priorities, reviews the work and implements approved changes for you.",
-                  "Notre équipe établit les priorités, révise le travail et applique les modifications approuvées.",
-                )}
-              </p>
-            </div>
-            <div>
-              <p>
-                {t("From", "Dès")} <strong>{t("$1,499", "1 499 $")}</strong> USD
-                / {t("month", "mois")}
-              </p>
-              <Link href="/book" className="btn btn-outline">
-                {t("Book a strategy call", "Planifier un appel")} <I.Arrow />
-              </Link>
-            </div>
+              </summary>
+              <ul className="terms">
+                {commercialTermsL(locale).map((term) => (
+                  <li key={term}>{term}</li>
+                ))}
+              </ul>
+            </details>
           </div>
-          <Link href="/contact" className="enterprise">
-            {t(
-              "Request enterprise or multi-location pricing →",
-              "Demander un tarif pour plusieurs établissements →",
-            )}
-          </Link>
+          <div className="closing">
+            <Link href="/book" className="btn btn-primary">
+              {t("Discuss your scope", "Discuter du mandat")} <I.Arrow />
+            </Link>
+          </div>
         </div>
       </section>
       {/* 18 — intelligence centre */}
