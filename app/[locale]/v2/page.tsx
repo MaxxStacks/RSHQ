@@ -859,6 +859,8 @@ function PreviewSections({
 
       <section className="section" id="plans" aria-labelledby="plans-t">
         <style>{`
+        body:has(#plans .tiers) .ai-launcher{padding:5px;right:9px}
+        body:has(#plans .tiers) .ai-launcher>span:last-child{display:none}
         #plans{scroll-margin-top:72px;background:radial-gradient(ellipse at 50% 42%,#330e1360,transparent 59%),#09090a}
         #plans .tierHead{text-align:center;max-width:940px;margin:0 auto 42px}
         #plans .tierHead h2{margin:16px 0}
@@ -1044,23 +1046,20 @@ function PreviewSections({
               </thead>
               <tbody>
                 {[
-                  t("AI mention tracking", "Suivi des mentions IA"),
-                  t("Competitor reports", "Rapports concurrentiels"),
-                  t("Page rewrites", "Révision des pages"),
-                  t("Structured data drafts", "Données structurées"),
-                  t("Approved publishing", "Publication approuvée"),
-                  t("Change log", "Historique"),
-                ].map((f, i) => (
-                  <tr key={f}>
-                    <th scope="row">{f}</th>
-                    {[0, 1, 2].map((k) => (
-                      <td key={k}>
-                        {k >= Math.floor(i / 2) ? t("Yes", "Oui") : "—"}
-                      </td>
-                    ))}
-                  </tr>
-                ))}
-              </tbody>
+[t("AI answers and sources","Réponses IA et sources"),0],
+[t("Competitor comparison","Analyse concurrentielle"),0],
+[t("Monthly action list","Priorités mensuelles"),0],
+[t("Service page copy","Textes des pages"),1],
+[t("Customer FAQs","Questions fréquentes"),1],
+[t("Structured data drafts","Données structurées"),1],
+[t("Developer instructions","Instructions techniques"),1],
+[t("Website connection","Connexion au site"),2],
+[t("Approval workflow","Approbations"),2],
+[t("Change log and verification","Historique et vérification"),2]
+].map(([feature,minimum])=><tr key={String(feature)}><th scope="row">{feature}</th>{[0,1,2].map(level=><td key={level}>{level>=Number(minimum)?t("Yes","Oui"):"—"}</td>)}</tr>)}
+<tr><th scope="row">{t("Who writes the edits?","Qui rédige?")}</th><td>{t("Your team","Votre équipe")}</td><td>RSHQ</td><td>RSHQ</td></tr>
+<tr><th scope="row">{t("Who publishes?","Qui publie?")}</th><td>{t("Your team","Votre équipe")}</td><td>{t("Your team","Votre équipe")}</td><td>{t("RSHQ after approval","RSHQ après accord")}</td></tr>
+</tbody>
             </table>
           </details>
           <div className="managed">
